@@ -8,7 +8,7 @@
 <title>CartonWeave 使用指南 · Mixed-carton packing list checker</title>
 <meta name="description" content="用两笔采购单和 8 个箱子的样表，检查 Excel 装箱单里的错货、少货和重复计重。Free local packing list checker with a worked example.">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#152f33;background:#f8faf7;font:16px/1.7 system-ui,'Microsoft YaHei',sans-serif}main,header,footer{width:min(100% - 38px,960px);margin:auto}header,footer{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;padding:23px 0;font-size:14px}header{border-bottom:1px solid #cddbd4}header b{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.35px}header a,footer a,section a{color:#006952;text-underline-offset:4px}nav{display:flex;gap:20px;align-items:center}section{padding:48px 0;border-bottom:1px solid #cddbd4}h1,h2{line-height:1.28;font-size:clamp(28px,4.6vw,45px);letter-spacing:-.04em;margin:0 0 18px;max-width:820px}h3{margin:32px 0 7px;font-size:20px}p{max-width:780px;margin:12px 0}ol{padding-left:22px;max-width:800px}li{margin:8px 0}img{display:block;width:100%;height:auto;border:1px solid #cddbd4;border-radius:12px;margin-top:32px}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.controls a{display:inline-block;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px;border:1px solid #c4d5cd;background:white}.controls a:first-child{background:#00775f;color:white;border-color:#00775f}.controls a:hover{box-shadow:0 2px 6px #143d3822;transform:translateY(-1px)}.small,footer{font-size:14px;color:#4b6663}table{border-collapse:collapse;width:min(100%,720px);font-size:15px;background:white;font-variant-numeric:tabular-nums}td,th{padding:9px 13px;border-bottom:1px solid #dfe7e3;text-align:right}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}th{background:#e9f2ef}td:last-child{font-weight:650}tr:nth-child(odd) td:last-child{color:#b6432d}tr:nth-child(even) td:last-child{color:#006b5a}code{font-size:.92em;background:#e9f2ef;padding:2px 5px;border-radius:4px}@media(max-width:520px){section{padding:30px 0}td,th{font-size:13px;padding:8px 5px}header{gap:10px}nav{gap:15px}.controls{gap:8px}.controls a{padding:9px 12px;font-size:14px}}
+*{box-sizing:border-box}body{margin:0;color:#152f33;background:#f8faf7;font:16px/1.7 system-ui,'Microsoft YaHei',sans-serif}main,header,footer{width:min(100% - 38px,960px);margin:auto}header,footer{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;padding:23px 0;font-size:14px}header{border-bottom:1px solid #cddbd4}header b{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.35px}header a,footer a,section a{color:#006952;text-underline-offset:4px}nav{display:flex;gap:20px;align-items:center}section{padding:48px 0;border-bottom:1px solid #cddbd4}h1,h2{line-height:1.28;font-size:clamp(28px,4.6vw,45px);letter-spacing:-.04em;margin:0 0 18px;max-width:820px}h3{margin:32px 0 7px;font-size:20px}p{max-width:780px;margin:12px 0}ol{padding-left:22px;max-width:800px}li{margin:8px 0}img{display:block;width:100%;height:auto;border:1px solid #cddbd4;border-radius:12px;margin-top:32px}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.controls a{display:inline-block;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px;border:1px solid #c4d5cd;background:white}.controls a:first-child{background:#00775f;color:white;border-color:#00775f}.controls a:hover{box-shadow:0 2px 6px #143d3822;transform:translateY(-1px)}.small,footer{font-size:14px;color:#4b6663}table{border-collapse:collapse;width:min(100%,720px);font-size:15px;background:white;font-variant-numeric:tabular-nums}td,th{padding:9px 13px;border-bottom:1px solid #dfe7e3;text-align:right}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}th{background:#e9f2ef}td:last-child{font-weight:650}tr:nth-child(odd) td:last-child{color:#b6432d}tr:nth-child(even) td:last-child{color:#006b5a}#tail td:last-child{color:inherit}#tail td:nth-child(2),#tail th:nth-child(2){text-align:right}code{font-size:.92em;background:#e9f2ef;padding:2px 5px;border-radius:4px}@media(max-width:520px){section{padding:30px 0}td,th{font-size:13px;padding:8px 5px}header{gap:10px}nav{gap:15px}.controls{gap:8px}.controls a{padding:9px 12px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -48,6 +48,18 @@
 <p>样张把 C02 放在 C01 前，货号也按买家给出的顺序排列。第二、三张表保留原始明细与计划。在第二张表里，把 C2 到 C6 依次改成 50、25、0、25、50，回到首页查看差异归零。这个练习仅覆盖上表中的三个货号和两个箱号。</p>
 <p class="small">逐箱核对需要在两份表中都选中箱号列。入库前请用仓库提供的最新模板检查字段和实际箱号。不要把同一份数据重复追加。参见<a href="https://suxiongglobal.com/help/">海外仓公开的备货说明</a>。此案例独立制作，不连接仓库系统。</p>
 </section>
+<section id="tail">
+<h2>整箱已报，剩下的两箱填多少？</h2>
+<p>全单 44 件。C001 的 20 件已登记，混装表只填另外 24 件。下面的虚构样表要求按 C、A、B 的顺序排列货号，先填 C003，再填 C002。按原始明细，正确数量如下。</p>
+<table><thead><tr><th>货号</th><th>C003</th><th>C002</th><th>应填合计</th><th>已报整箱</th></tr></thead><tbody>
+<tr><td>C</td><td>4</td><td>4</td><td>8</td><td>0</td></tr>
+<tr><td>A</td><td>1</td><td>3</td><td>4</td><td>20</td></tr>
+<tr><td>B</td><td>7</td><td>5</td><td>12</td><td>0</td></tr>
+</tbody></table>
+<div class="controls"><a href="CartonWeave-mixed-case-zh.xlsx" download>下载 Excel 尾箱练习</a></div>
+<p>表内特意把已报的 20 件又加到 C003。打开第一张表，把 D9 的 21 改为 1，确认差额为 0。然后把 D9、E9 改成 2、2，D10、E10 改成 6、6。两箱仍各 12 件，差额也为 0，但有 4 格不符。</p>
+<p class="small">此工作簿只供练习。日常交仓请使用当次模板，核对实物、整箱登记范围和箱号。流程参考<a href="https://seller-us.tiktok.com/university/essay?knowledge_id=6355939885090574&amp;lang=en">美国 FBT 入库说明</a>。本项目独立制作，未测试仓库上传。</p>
+</section>
 <section id="en" lang="en">
 <h2>All 192 units accounted for. Four lines still wrong.</h2>
 <p>Two buyers each ordered 96 units. Both received an allocation of 96, and the total for each SKU matches. But two S shirts went to the wrong order and two M shirts went the other way. Use the fictional data to see exactly where the differences cancel out.</p>
@@ -59,6 +71,10 @@
 <p>Try the <a href="CartonWeave-en.html#boxes">two-carton example</a>. Both cartons hold 75 units, with 50 units of each SKU across the shipment. Compare carton ID and SKU on both sheets to catch four misplaced quantities. Exchange 5 units of CAP-01 in C02 for 5 units of BAG-02 in C01 to correct the mismatch. Check the physical goods and the source records before shipping.</p>
 <div class="controls"><a href="CartonWeave-en.html#boxes">Check both boxes</a><a href="CartonWeave-buyer-matrix-en.xlsx" download>Download buyer matrix</a></div>
 <p>The workbook follows a buyer’s custom order, with C02 before C01. Set the five blue quantities on Packing to 50, 25, 0, 25 and 50. The first tab should then show zero differences. This exercise is limited to the two boxes and three SKUs shown.</p>
+<h3>Exclude full cases already recorded</h3>
+<p>Out of 44 units, 20 are already recorded in C001. Only 24 go into the two mixed cartons. The workbook deliberately counts C001 twice. Change D9 from 21 to 1 on the first sheet. Then set D9:E9 to 2 and 2, and D10:E10 to 6 and 6. Each carton still has 12 units, but four cells differ from the packing lines.</p>
+<div class="controls"><a href="CartonWeave-mixed-case-en.xlsx" download>Mixed-carton Excel exercise</a></div>
+<p class="small">Fictional data. Check physical goods and the warehouse’s current template before shipping. This exercise has no verified platform upload.</p>
 </section></main>
 <footer><span>CartonWeave 1.0.2 · 使用指南 / User guide</span><nav><a href="https://github.com/anchunking-star/cartonweave/releases/latest">备用下载 / Releases</a><a href="https://github.com/anchunking-star/cartonweave/issues">反馈 / Issues</a></nav></footer>
 </body>

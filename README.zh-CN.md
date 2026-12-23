@@ -10,6 +10,8 @@
 
 [直接试用示例](https://cartonweave.anchunking.chatgpt.site/zh?src=github#demo) · [打开工具](https://cartonweave.anchunking.chatgpt.site/zh?src=github) · [离线版下载](https://github.com/anchunking-star/cartonweave/releases/latest) · [Excel 样表](docs/CartonWeave-sample-zh.xlsx) · [English](README.md)
 
+[整箱已报的 44 件尾箱练习](https://cartonweave.anchunking.chatgpt.site/zh/mixed-cartons?src=github) · [只下载 Excel](docs/CartonWeave-mixed-case-zh.xlsx)。把首张表 D9 的 21 改为 1，多算的 20 件应归零。实际交仓请使用当次模板。这份练习和两份随包样表分开提供。
+
 ![装箱核对示例报告](docs/example-zh.png)
 
 [第二个示例](https://anchunking-star.github.io/cartonweave/CartonWeave-zh.html#boxes)中，每箱 75 件、每种货号 50 件、整票 150 件都对，按箱核对能找出装错的 10 件。1.0.2 会交叉检查已识别的每箱件数和行总数。两列矛盾时请先修正原表。

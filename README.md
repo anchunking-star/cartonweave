@@ -30,6 +30,8 @@ The 8 cartons include 6 mixed cartons. Counting the gross weight on every line g
 
 [Download the buyer matrix exercise](docs/CartonWeave-buyer-matrix-en.xlsx). It puts C02 before C01 to match the fictional buyer’s column order. Change the five blue quantities on Packing to 50, 25, 0, 25 and 50. The formula summary should reach zero differences. The workbook covers this fixed example only. Remove zero-unit rows before importing the corrected data into the checker.
 
+[Try the mixed-carton exercise](https://cartonweave.anchunking.chatgpt.site/en/mixed-cartons?src=github) · [Download the workbook](docs/CartonWeave-mixed-case-en.xlsx). Leave out a 20-unit full case already recorded, then find four cells that disagree despite matching totals. This additional workbook is separate from the two exercises in the kit.
+
 ## Check a shipment
 
 1. Open a [sample workbook](docs/CartonWeave-sample-en.xlsx) or use your own. The packing sheet needs carton, SKU and quantity. Add PO, carton gross and net weight in kg, and length, width and height in cm if available.
