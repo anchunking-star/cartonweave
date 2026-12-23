@@ -16,8 +16,8 @@
 <main><section id="zh">
 <h1>装箱单上 192 件都对，<br>为什么还有 4 处错货？</h1>
 <p>两家客户各订了 96 件，仓库也各装了 96 件。按货号汇总，S 码和 M 码的总数都对。但两张订单装错了尺码，差额刚好相抵。用这个虚构的装箱单，就能复现问题。</p>
-<div class="controls"><a href="CartonWeave-zh.html#demo">打开示例</a><a href="CartonWeave-zh.html" download>下载离线版 HTML</a><a href="CartonWeave-sample-zh.xlsx" download>下载 Excel 样表</a></div>
-<p class="small">免费，无需注册。表格在本机处理。把 HTML 保存到电脑，断网后用新版 Chrome 或 Edge 打开。中英文版本都内置了样表。</p>
+<div class="controls"><a href="CartonWeave-zh.html#demo">打开示例</a><a href="CartonWeave-offline-zh.zip" download>下载离线包（含两份 Excel）</a><a href="CartonWeave-zh.html" download>仅下载 HTML</a><a href="CartonWeave-sample-zh.xlsx" download>下载 Excel 样表</a></div>
+<p class="small">免费，无需注册。表格在本机处理。下载 ZIP 后先全部解压，断网后用新版 Chrome 或 Edge 打开 CartonWeave-zh.html。附两份练习表和中文说明。<a href="https://github.com/anchunking-star/cartonweave/releases/latest/download/CartonWeave-offline-zh.zip">备用下载</a></p>
 <p class="small">请使用 1.0.2 或更新版本。已增加同一工作表、独立单位列、箱数与箱号、每箱件数与行总数的检查。使用前请确认数值单位为千克、厘米和件。</p>
 <h3>复核这 4 处差异</h3>
 <table><thead><tr><th>采购单</th><th>货号</th><th>应发</th><th>实装</th><th>差额</th></tr></thead><tbody>
@@ -51,8 +51,8 @@
 <section id="en" lang="en">
 <h2>All 192 units accounted for. Four lines still wrong.</h2>
 <p>Two buyers each ordered 96 units. Both received an allocation of 96, and the total for each SKU matches. But two S shirts went to the wrong order and two M shirts went the other way. Use the fictional data to see exactly where the differences cancel out.</p>
-<div class="controls"><a href="CartonWeave-en.html#demo">Open the example</a><a href="CartonWeave-en.html" download>Download offline HTML</a><a href="CartonWeave-sample-en.xlsx" download>Practice workbook</a></div>
-<p class="small">Free, no account. Open the downloaded HTML in a recent Chrome or Edge browser. Both languages and the sample workbooks are included. Processing stays in your tab.</p>
+<div class="controls"><a href="CartonWeave-en.html#demo">Open the example</a><a href="CartonWeave-offline-en.zip" download>Offline kit with both workbooks</a><a href="CartonWeave-en.html" download>HTML only</a><a href="CartonWeave-sample-en.xlsx" download>Practice workbook</a></div>
+<p class="small">Free, no account. Extract the ZIP and open CartonWeave-en.html in a recent Chrome or Edge browser. Both workbooks and a short guide are included. Processing stays in your tab. <a href="https://github.com/anchunking-star/cartonweave/releases/latest/download/CartonWeave-offline-en.zip">Alternate download</a></p>
 <h3>Correct the example</h3>
 <ol><li>Open the practice workbook. Leave the order sheet as it is. For C004 in the packing sheet, change both sizes to 12 units per carton.</li><li>In C005~C006 set TEE-S to 11 and TEE-M to 13 per carton. Save a new copy.</li><li>Load that workbook in the <a href="CartonWeave-en.html">checker</a>. Match by PO and SKU using per-carton quantities. Expect 8 cartons, 192 units and no differences. Counting each carton once gives 62 kg gross.</li></ol>
 <h3>What if both cartons have the right count?</h3>

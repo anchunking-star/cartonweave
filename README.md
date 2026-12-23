@@ -1,6 +1,10 @@
 # CartonWeave
 
-**If you downloaded 1.0.0, please [update your offline file](https://github.com/anchunking-star/cartonweave/releases/latest).** Version 1.0.1 checks separate measurement unit columns, repeated selection of the same sheet, and carton counts inconsistent with the IDs. Use pieces, kg and cm. [Practice guide](https://anchunking-star.github.io/cartonweave/#en).
+[Download the offline kit](https://github.com/anchunking-star/cartonweave/releases/latest/download/CartonWeave-offline-en.zip) · [Alternate download](https://anchunking-star.github.io/cartonweave/CartonWeave-offline-en.zip) · [Practice guide](https://anchunking-star.github.io/cartonweave/#en)
+
+Extract the ZIP and open `CartonWeave-en.html` in Chrome or Edge. It includes both practice workbooks. In a GitHub source archive the files are inside `docs/`.
+
+**Update older copies to 1.0.2 or later.** This version checks recognized per-carton and line-total quantities against each other. It includes earlier fixes for separate measurement units, loading the same sheet twice and discrepancies between the carton count and IDs.
 
 **Catch a wrong shipment even when every SKU total matches.** Compare a packing list with a purchase order or a carton plan in your browser. Files stay on your computer.
 
@@ -53,7 +57,7 @@ For feedback, [open an issue](https://github.com/anchunking-star/cartonweave/iss
 
 ## Build and tests
 
-The source here builds the standalone edition. Node 20+ can rebuild both language files with `node build.mjs`. No runtime packages are needed. Use Node 22.15+ for the tests.
+The source here builds the standalone edition. Node 20+ can rebuild both language files with `node build.mjs`. No runtime packages are needed. Use Node 22.15+ for the tests. Optional Python 3.9+ commands `python bundle.py` and `python bundle.py --check` build and verify the two offline kits.
 
 ```sh
 node --test tests/matching.test.cjs tests/writer.test.cjs
