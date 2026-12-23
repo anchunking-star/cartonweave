@@ -18,7 +18,7 @@
 <p>两家客户各订了 96 件，仓库也各装了 96 件。按货号汇总，S 码和 M 码的总数都对。但两张订单装错了尺码，差额刚好相抵。用这个虚构的装箱单，就能复现问题。</p>
 <div class="controls"><a href="CartonWeave-zh.html#demo">打开示例</a><a href="CartonWeave-zh.html" download>下载离线版 HTML</a><a href="CartonWeave-sample-zh.xlsx" download>下载 Excel 样表</a></div>
 <p class="small">免费，无需注册。表格在本机处理。把 HTML 保存到电脑，断网后用新版 Chrome 或 Edge 打开。中英文版本都内置了样表。</p>
-<p class="small">已下载 1.0.0 的用户请重新下载。1.0.1 增加了同一工作表、独立重量和尺寸单位列、箱数与箱号的检查。使用前请确认数值单位为千克、厘米和件。</p>
+<p class="small">请使用 1.0.2 或更新版本。已增加同一工作表、独立单位列、箱数与箱号、每箱件数与行总数的检查。使用前请确认数值单位为千克、厘米和件。</p>
 <h3>复核这 4 处差异</h3>
 <table><thead><tr><th>采购单</th><th>货号</th><th>应发</th><th>实装</th><th>差额</th></tr></thead><tbody>
 <tr><td>PO-814</td><td>TEE-S</td><td>48</td><td>46</td><td>−2</td></tr>
@@ -34,6 +34,19 @@
 <p>只用总数核对会漏掉跨单错货。有逐箱计划时，在订单表也指定箱号，就能进一步发现同一订单内装错箱的问题。工具无法核实实物或缺失的货物记录，请以最终人工复核为准。</p>
 <img src="example-zh.png" alt="装箱核对结果，8 箱、192 件，采购单与货号交叉检查后有 4 处差异" loading="lazy">
 </section>
+<section id="warehouse">
+<h2>件数没错，分箱也对吗？</h2>
+<p>一票货 150 件，三款商品各 50 件，按计划分到两箱，每箱 75 件。装箱后这三个总数全对，逐箱检查却有四处差异。下面是可以在电脑上复现的虚构例子。</p>
+<table><thead><tr><th>箱号</th><th>货号</th><th>计划</th><th>实装</th><th>差额</th></tr></thead><tbody>
+<tr><td>C01</td><td>CAP-01</td><td>50</td><td>45</td><td>−5</td></tr>
+<tr><td>C01</td><td>BAG-02</td><td>25</td><td>30</td><td>+5</td></tr>
+<tr><td>C02</td><td>BAG-02</td><td>25</td><td>20</td><td>−5</td></tr>
+<tr><td>C02</td><td>CAP-01</td><td>0</td><td>5</td><td>+5</td></tr>
+</tbody></table>
+<p>另有 TAG-03 共 50 件，全部在 C02，与计划相符。把 C02 的 5 件 CAP-01 与 C01 的 5 件 BAG-02 对调，两箱就都符合计划了。</p>
+<div class="controls"><a href="CartonWeave-zh.html#boxes">核对这两箱</a></div>
+<p class="small">逐箱核对需要在两份表中都选中箱号列。入库前请用仓库提供的最新模板检查字段和实际箱号。不要把同一份数据重复追加。参见<a href="https://suxiongglobal.com/help/">海外仓公开的备货说明</a>。此案例独立制作，不连接仓库系统。</p>
+</section>
 <section id="en" lang="en">
 <h2>All 192 units accounted for. Four lines still wrong.</h2>
 <p>Two buyers each ordered 96 units. Both received an allocation of 96, and the total for each SKU matches. But two S shirts went to the wrong order and two M shirts went the other way. Use the fictional data to see exactly where the differences cancel out.</p>
@@ -41,8 +54,9 @@
 <p class="small">Free, no account. Open the downloaded HTML in a recent Chrome or Edge browser. Both languages and the sample workbooks are included. Processing stays in your tab.</p>
 <h3>Correct the example</h3>
 <ol><li>Open the practice workbook. Leave the order sheet as it is. For C004 in the packing sheet, change both sizes to 12 units per carton.</li><li>In C005~C006 set TEE-S to 11 and TEE-M to 13 per carton. Save a new copy.</li><li>Load that workbook in the <a href="CartonWeave-en.html">checker</a>. Match by PO and SKU using per-carton quantities. Expect 8 cartons, 192 units and no differences. Counting each carton once gives 62 kg gross.</li></ol>
-<p>Map carton IDs on both sides if you have a box plan. You can then spot units in the wrong box within one order. Check the physical goods and the source records before shipping.</p>
+<h3>What if both cartons have the right count?</h3>
+<p>Try the <a href="CartonWeave-en.html#boxes">two-carton example</a>. Both cartons hold 75 units, with 50 units of each SKU across the shipment. Compare carton ID and SKU on both sheets to catch four misplaced quantities. Exchange 5 units of CAP-01 in C02 for 5 units of BAG-02 in C01 to correct the mismatch. Check the physical goods and the source records before shipping.</p>
 </section></main>
-<footer><span>CartonWeave 1.0.1 · 使用指南 / User guide</span><nav><a href="https://github.com/anchunking-star/cartonweave/releases/latest">备用下载 / Releases</a><a href="https://github.com/anchunking-star/cartonweave/issues">反馈 / Issues</a></nav></footer>
+<footer><span>CartonWeave 1.0.2 · 使用指南 / User guide</span><nav><a href="https://github.com/anchunking-star/cartonweave/releases/latest">备用下载 / Releases</a><a href="https://github.com/anchunking-star/cartonweave/issues">反馈 / Issues</a></nav></footer>
 </body>
 </html>

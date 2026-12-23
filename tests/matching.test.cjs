@@ -331,3 +331,38 @@ test('quantity unit columns and bracketed non-piece counts are checked', () => {
   assert.equal(check('箱号,SKU,Qty/CTN\nC1~C3,A,3',o+'A,9').stat.errors,0);
   assert.ok(check(p+'C1~C2,S,1',o+'S,1',{literal:true}).stat.warnings>0);
 });
+
+test('cross-check quantity per carton and total regardless of the chosen primary column', () => {
+  for(const lang of ['zh','en']){
+    const header=lang==='zh'?['箱号','SKU','每箱件数','行合计件数']:['Carton','SKU','Qty/CTN','Total Qty'];
+    for(const qty of [2,3]){
+      const qtyMode=qty===2?'each':'total';
+      const selected={pmap:{qty},qtyMode,lang};
+      const bad=check([header,['C001~C003','A',12,24]],o+'A,'+(qty===2?36:24),selected);
+      assert.ok(bad.stat.errors>0);
+      assert.equal(bad.stat.units,0);
+      const good=check([header,['C001~C003','A',12,36]],o+'A,36',selected);
+      assert.equal(good.stat.units,36);
+      assert.equal(good.stat.errors+good.stat.warnings+good.stat.diffs,0);
+      const order=check(p+'C1,S,3',[header,['C1','S',3,4]],{omap:{qty},orderMode:qtyMode});
+      assert.ok(order.stat.errors>0);
+      const blank=check([header,['C1','A',12,null]],o+'A,12',{pmap:{qty:2}});
+      assert.ok(blank.stat.warnings>0);
+    }
+  }
+});
+
+test('box-level replenishment plan can expose four misallocations despite all totals matching',()=>{
+  const header=['*箱号','*商品SKU（请输入已通过审核的商品SKU）','*数量','单价（未填写默认为0）'];
+  const plan=[header,[1,'AA',50,1],[1,'BB',25,1],[2,'BB',25,1],[2,'CC',50,1]];
+  const packed=[header,[1,'AA',45,1],[1,'BB',30,1],[2,'AA',5,1],[2,'BB',20,1],[2,'CC',50,1]];
+  const r=check(packed,plan);
+  assert.equal(r.stat.errors+r.stat.warnings,0);
+  assert.equal(r.stat.units,150);
+  assert.ok(r.cartons.every(b=>b.units===75));
+  assert.equal(r.stat.diffs,4);
+  assert.equal(r.stat.short,10);
+  assert.equal(r.stat.over,10);
+  const simple=check(packed,[['SKU','Quantity'],['AA',50],['BB',50],['CC',50]]);
+  assert.equal(simple.stat.diffs,0);
+});

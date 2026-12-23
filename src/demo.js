@@ -30,5 +30,12 @@ const CWDemo = (() => {
     }
     return { pack: [packHead, ...items], order: [expected, ...order.map(row => row.slice())] };
   }
-  return { sample };
+  function boxSample(lang='en',balanced=false){
+    const header=lang==='zh'?['箱号','商品SKU','数量']:['Carton','SKU','Quantity'];
+    const plan=[['C01','CAP-01',50],['C01','BAG-02',25],['C02','BAG-02',25],['C02','TAG-03',50]];
+    const wrong=[['C01','CAP-01',45],['C01','BAG-02',30],['C02','CAP-01',5],['C02','BAG-02',20],['C02','TAG-03',50]];
+    const planned=lang==='zh'?['箱号','商品SKU','应发数量']:['Carton','SKU','Ordered units'];
+    return {pack:[header,...(balanced?plan:wrong).map(r=>r.slice())],order:[planned,...plan]};
+  }
+  return { sample, boxSample };
 })();

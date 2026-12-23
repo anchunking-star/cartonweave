@@ -130,8 +130,13 @@ const CWCore = (() => {
       const mode=packing?qtyMode:orderMode;
       const hasBox=packing||byBox, hasPO=map.po>=0;
       const qtyHeader=rows[head][map.qty];
-      const checks=CWImport.supplementary(rows[head]).filter(c=>c.kind==='count'
+      const supplements=CWImport.supplementary(rows[head]);
+      const checks=supplements.filter(c=>c.kind==='count'
         ? hasBox && c.i!==map.box : packing && c.targets.some(k=>map[k]>=0));
+      const sourceBasis=supplements.find(c=>c.i===map.qty)?.kind;
+      const alternates=supplements.filter(c=>hasBox && (c.kind==='each'||c.kind==='total') && c.i!==map.qty);
+      if(alternates.length && !['each','total'].includes(sourceBasis))
+        add('warn',kind,head+1,'','',z('还检测到其他数量口径，请确认所选数量列的含义。','Other quantity columns are present. Confirm the basis of the selected column.'));
       const blanks=new Set();
       let inputCount=0,emptyUnit=false,ambiguousBasis=false,ambiguousLiteral=false;
       for(let i=head+1;i<rows.length;i++){
@@ -218,6 +223,22 @@ const CWCore = (() => {
           }
         }
         const qty=mode==='total'?units/list.length:units;
+        let conflict=false;
+        for(const col of alternates){
+          const name=CWImport.col(col.i)+' · '+trim(rows[head][col.i]).slice(0,48);
+          const expectedValue=col.kind==='each'?qty:qty*list.length;
+          if(!trim(row[col.i])){
+            if(!blanks.has(col.i)){
+              add('warn',kind,r,box,sku,name+z(' 有空值，无法复核两列数量。',' has blanks. Cannot cross-check both quantity columns.'));
+              blanks.add(col.i);
+            }
+          }else if(decimal(row[col.i],'qty')!==expectedValue){
+            err(name+z(' 与所选数量列不一致。每箱件数 × 箱数应等于行总件数。',' conflicts with the selected quantity. Units per carton × cartons must equal the line total.')+
+              ' '+qty+' × '+list.length+' = '+qty*list.length+z('。请复核源表。','. Check the source.'));
+            conflict=true;
+          }
+        }
+        if(conflict)continue;
         const readings={};
         if(packing) for(const f of metrics) {
           let n=decimal(val(f),f);

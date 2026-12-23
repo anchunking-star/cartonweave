@@ -39,6 +39,8 @@ const CWImport = (() => {
   for(const heading of ['客户PO号码','客户采购号','客户采购单号码','采购单号码','采购订单号码','买家PO号','客户订单号码','客户订单编号','客户 PO No.','Cust PO','Cust PO #','Client PO','Buyer PO No.']) lists.po.add(norm(heading));
   for(const heading of ['PO# (Customer)','PO (buyer)','采购PO','采购PO号','客户采购明细号','客户采购编号','客户PO编号','客户 PO number','Customer Order Number','Customer Order ID','客户PO号码']) lists.po.add(norm(heading));
   for(const heading of ['出库单位','入库单位','基本单位','基础单位','销售单位','发货单位','采购单位','订货单位','下单单位','订单单位','装运单位','数量计量单位','UOM Qty','UOM (quantity)','Qty UOM','Quantity UOM','Sales UOM','Order UOM','Sales Unit','Unit of Qty','Unit of Quantity','Measure Unit','Base Unit','Base UOM','Units of Measurement','Order Unit of Measure','Unit of Measurement (UOM)']) lists.unit.add(norm(heading));
+  lists.sku.add(norm('商品SKU（请输入已通过审核的商品SKU）'));
+  for(const heading of ['Total of line','Line total units','Total quantity (pcs)','Total qty (pcs)','行总件数','行合计数量','行合计件数','合计数量(件)','每箱件数(件)','每箱数量(件)','件数/箱','每箱件数(PCS)','QTY per carton (pcs)']) lists.qty.add(norm(heading));
   // These columns constrain the measurements. Never treat a row with 3
   // cartons, or with grams instead of kg, as one carton measured in kg.
   function supplementary(headers) {
@@ -46,6 +48,8 @@ const CWImport = (() => {
     headers.forEach((value,i)=>{
       const h=norm(value);
       const mark=(kind,targets=[])=>columns.push({i,kind,targets});
+      if(matches('qty',h) && isEach(h))return mark('each');
+      if(matches('qty',h) && isTotal(h))return mark('total');
       if(/^(?:总?箱数|总?箱數|箱数量|箱子数量|箱数合计|包装箱数|外箱数|箱数ctns?|(?:noof|numberof|total)?(?:cartons|boxes|ctns|cases)|(?:carton|box|ctn|case)s?(?:amount|count|qty|quantity))$/.test(h))return mark('count');
       const short=h.replace(/(?:计量单位|計量單位|计重单位|单位|單位|unitsofmeasure|unitofmeasure|uom|units?)/g,'');
       if(short===h)return;
@@ -97,7 +101,7 @@ const CWImport = (() => {
     }
     return best||{head:0,...identify([],kind),score:0};
   }
-  const isEach = s=>/每箱|单箱|每外箱|(?:per|pcs|pieces|units|quantity|qty)(?:carton|ctn|box|case)/.test(norm(s));
+  const isEach = s=>/每箱|单箱|每外箱|^件数箱$|(?:per|pcs|pieces|units|quantity|qty)(?:carton|ctn|box|case)/.test(norm(s));
   const isTotal = s=>!isEach(s) && /total|合计|总计|总数|总件数|总数量|行总|lineqty|linequantity/.test(norm(s));
   function delimiterOf(s) {
     const hits={'\t':0,',':0,';':0}; let quote=false,lines=0;

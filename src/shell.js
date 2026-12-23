@@ -45,6 +45,7 @@ function cwShell(lang, hosted=false){
           <p>${t('试试两张采购单、8 个箱子的示例，找出互相抵消的 4 处数量差异。','Try two purchase orders and eight cartons. Find four differences that cancel out in the totals.')}</p></div>
           ${btn('demo',t('查看示例','Try the example'),'play','outline demo-btn')}
         </aside>
+        <div class="secondary-example">${btn('demo-boxes',t('再试一例 · 两箱各 75 件，货号总数都对，怎么还会装错箱？','Another example · Both cartons have 75 items. Which items are in the wrong box?'),'play','flat green')}</div>
       </div>
       <section id="results" aria-label="${t('核对报告','Reconciliation report')}" hidden></section>
       <section id="service">${hosted?`<div class="service-bar"><div><strong>${t('需要套用客户指定的 Excel 格式？','Need to match a buyer’s Excel format?')}</strong><p>${t('可先用模拟数据评估表头映射、混箱矩阵或固定版式。无需上传原表。','Explore column mapping, carton matrices or a fixed layout with sample data. Keep the original workbook private.')}</p></div>${btn('quote',t('查看参考价','See estimates'),'chat','outline')}</div>`:''}</section>
@@ -53,8 +54,8 @@ function cwShell(lang, hosted=false){
         <div class="guide-text">${cwHelp(zh)}</div>
       </details>
     </main>
-    <footer class="frame"><div class="foot-name">CartonWeave <span>v1.0.1</span></div><div class="footlinks">
-      ${hosted?`<a href="/CartonWeave-${lang}.html" download data-act="offline">${icon('download',15)}${t('离线版','Offline copy')}</a>`:''}
+    <footer class="frame"><div class="foot-name">CartonWeave <span>v1.0.2</span></div><div class="footlinks">
+      ${hosted?`<a href="/CartonWeave-${lang}.html?v=1.0.2" download data-act="offline">${icon('download',15)}${t('离线版','Offline copy')}</a>`:''}
       ${hosted?btn('lookup',t('查询询价','Check request'),'','flat'):''}
       ${btn('privacy',t('隐私说明','Privacy'),'','flat')}
       <a href="${repo}" target="_blank" rel="noopener noreferrer">GitHub</a>

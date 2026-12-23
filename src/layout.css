@@ -165,3 +165,7 @@ td.over,td.short{font-weight:670}
   .nav,.skip,footer,.guide,.tools,.under,#service{display:none!important}
   .tbl-wrap{max-height:none;overflow:visible}
 }
+
+.secondary-example{text-align:center;margin:9px auto 14px}
+.secondary-example .btn{white-space:normal;height:auto;min-height:36px;font-size:13px;line-height:1.55;text-align:left}
+.secondary-example svg{flex:0 0 auto}

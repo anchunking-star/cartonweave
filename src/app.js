@@ -89,6 +89,7 @@
     el('in-error').hidden=true;
     el('demo').hidden=!!(state.pack||state.order);
     el('quick-demo').hidden=el('demo').hidden;
+    document.querySelector('.secondary-example').hidden=el('demo').hidden;
     for(const mode of ['each','total']){
       document.querySelector('#inputs [data-act="'+mode+'"]').setAttribute('aria-pressed',String(state.opts.qtyMode===mode));
     }
@@ -244,7 +245,8 @@
     const key=[...result.byPO?[t('采购单','PO')]:[],...result.byBox?[t('箱号','Carton')]:[],'SKU'].join(' + ');
     const context=s.errors?t('数据不完整，暂不显示合计。修改后请重新核对。','Totals withheld until the input is corrected.'):
       !result.expected?t('未导入订单或计划表，仅检查了装箱明细。','Packing list only. No order was provided.'):
-      (s.diffs&&s.units===s.ordered?t('总件数相同，多装与少装互相抵消。','Equal totals hide overages and shortages. '):'')+
+      (state.demo==='boxes'&&s.diffs&&result.byBox?t('两箱各 75 件，每款共 50 件。将 2 号箱的 5 件 CAP-01 与 1 号箱的 5 件 BAG-02 对调，即可符合计划。','Both boxes have 75 units. Swap 5 CAP-01 in C02 for 5 BAG-02 in C01 to match the plan. '):
+      s.diffs&&s.units===s.ordered?t('总件数相同，多装与少装互相抵消。','Equal totals hide overages and shortages. '):'')+
       t('按 '+key+' 比对。差额为实装减应发。','Checked by '+key+'. Variance is packed minus ordered.');
     const stat=(label,n,k='')=>`<div class="bigstat ${k}"><div>${label}</div><strong>${nf(n)}</strong></div>`;
     const metric=(label,n,unit='')=>`<span class="met">${label}<b>${nf(n)}${n==null?'':' '+unit}</b></span>`;
@@ -337,13 +339,13 @@
     document.body.classList.add('print-mode');
     window.print();
   }
-  function demo(balanced){
-    blank();const src=CWDemo.sample(lang,balanced);
+  function demo(balanced,kindOfExample='po'){
+    blank();const src=kindOfExample==='boxes'?CWDemo.boxSample(lang,balanced):CWDemo.sample(lang,balanced);
     for(const kind of ['pack','order']){
       const rows=src[kind];
       state[kind]=block(rows,{title:name(kind),raw:rows.map(row=>row.join('\t')).join('\n')},kind);
     }
-    state.demo=true;runCheck();
+    state.demo=kindOfExample;runCheck();
   }
   function privacy(){
     const core=`<h3>${t('文件留在本机','Your spreadsheet stays here')}</h3>
@@ -418,7 +420,9 @@
       case 'restart':case 'clear':
         if(!state.demo){modal(t('清空本次核对？','Clear this check?'),`<p>${t('将移除页面中的数据和结果，电脑上的原始文件不会改变。','This will clear the inputs and current report. Original files are unchanged.')}</p>`,btn('close',t('取消','Cancel'),'','outline')+btn('new',t('确定清空','Clear all'),'trash','primary'));break}
       case 'new':blank();inputs(true);break;
-      case 'demo':case 'balanced':demo(act==='balanced');break;
+      case 'demo':demo(false);break;
+      case 'demo-boxes':demo(false,'boxes');break;
+      case 'balanced':demo(true,state.demo);break;
       case 'prev':case 'next':page+=act==='next'?1:-1;drawTable();el('table').scrollTop=0;el('tablist').scrollIntoView({block:'nearest'});break;
       case 'copy-grid':{
         const {data}=activeRows();
@@ -475,5 +479,6 @@
   });
   window.addEventListener('afterprint',()=>{document.body.classList.remove('print-mode');el('print').innerHTML=''});
   if(location.hash==='#demo')demo(false);
+  else if(location.hash==='#boxes')demo(false,'boxes');
   else if(hosted&&(location.hash==='#quote'||location.hash==='#lookup'))action(location.hash.slice(1));
 })();

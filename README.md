@@ -22,6 +22,8 @@ Two orders contain 192 T-shirts and accessories. The warehouse packed 192. Even 
 
 The 8 cartons include 6 mixed cartons. Counting the gross weight on every line gives 112 kg, while counting it once per box gives **62 kg**. The volume is 0.4176 m³.
 
+[Try a second example](https://anchunking-star.github.io/cartonweave/CartonWeave-en.html#boxes) in which 10 units are in the wrong carton even though the unit count for every carton and SKU is correct. Version 1.0.2 also cross-checks recognized per-carton and line-total quantity columns.
+
 ## Check a shipment
 
 1. Open a [sample workbook](docs/CartonWeave-sample-en.xlsx) or use your own. The packing sheet needs carton, SKU and quantity. Add PO, carton gross and net weight in kg, and length, width and height in cm if available.

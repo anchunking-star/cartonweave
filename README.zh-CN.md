@@ -10,6 +10,8 @@
 
 ![装箱核对示例报告](docs/example-zh.png)
 
+[第二个示例](https://anchunking-star.github.io/cartonweave/CartonWeave-zh.html#boxes)中，每箱 75 件、每种货号 50 件、整票 150 件都对，按箱核对能找出装错的 10 件。1.0.2 会交叉检查已识别的每箱件数和行总数。两列矛盾时请先修正原表。
+
 ## 怎样用
 
 1. 从发布页下载 `CartonWeave-zh.html`，用新版 Chrome 或 Edge 双击打开。单个文件带有中英文界面、演示数据和 Excel 模板，断网能用。
