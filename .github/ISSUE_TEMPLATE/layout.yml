@@ -1,0 +1,43 @@
+name: Suggest a spreadsheet layout / 建议一种表格格式
+description: Show the desired result with fictional headers and quantities. / 用模拟表头和件数描述期望结果。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public feature discussion. Please use a fictional example. No real files, business names, contacts, access keys, private codes, prices or shipment IDs.
+        这里是公开的格式建议区。仅填写虚构数据，请勿提供原件、客户信息、联系方式、账号、查询码、报价或真实单号。
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Which output would help? / 需要哪种输出？
+      options:
+        - One line per carton and SKU / 逐箱逐款明细
+        - Buyer-ordered quantity matrix / 买家顺序的数量矩阵
+        - Separate tables by purchase order / 采购单分表
+        - Multiple related worksheets / 多表联动
+        - Other / 其他
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Fictional input / 模拟输入
+      placeholder: "C01, A, 4 / C02, A, 6"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected columns and one result / 期望表头和一行结果
+      placeholder: "SKU | C02 | C01 | Total → A | 6 | 4 | 10"
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does this come up? / 使用频率
+      options:
+        - Once / 仅一次
+        - Monthly / 每月
+        - Weekly / 每周
+        - Daily / 每天

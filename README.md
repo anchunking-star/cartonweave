@@ -24,6 +24,8 @@ The 8 cartons include 6 mixed cartons. Counting the gross weight on every line g
 
 [Try a second example](https://anchunking-star.github.io/cartonweave/CartonWeave-en.html#boxes) in which 10 units are in the wrong carton even though the unit count for every carton and SKU is correct. Version 1.0.2 also cross-checks recognized per-carton and line-total quantity columns.
 
+[Download the buyer matrix exercise](docs/CartonWeave-buyer-matrix-en.xlsx). It puts C02 before C01 to match the fictional buyer’s column order. Change the five blue quantities on Packing to 50, 25, 0, 25 and 50. The formula summary should reach zero differences. The workbook covers this fixed example only. Remove zero-unit rows before importing the corrected data into the checker.
+
 ## Check a shipment
 
 1. Open a [sample workbook](docs/CartonWeave-sample-en.xlsx) or use your own. The packing sheet needs carton, SKU and quantity. Add PO, carton gross and net weight in kg, and length, width and height in cm if available.
