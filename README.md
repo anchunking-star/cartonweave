@@ -53,6 +53,8 @@ The 8 cartons include 6 mixed cartons. Counting the gross weight on every line g
 
 [Try the exercise](https://anchunking-star.github.io/cartonweave/warehouse-returns-en.html) · [Get the separate workbook](docs/CartonWeave-removals-en.xlsx)
 
+The exercise page includes its own copy of the workbook. Select “Save offline page” in the [guide](https://anchunking-star.github.io/cartonweave/#returns-en) to keep both in one HTML file.
+
 Two removal orders total 120 units. Only 108 shipped, and the warehouse received 108. Check cancellations and pending quantities first, then group by removal and FNSKU. On Intake, enter the six verified counts from row 15 into D4:D9. On Service bill, change cell D6 to the confirmed 84 labels. Both gap counts on Review should fall to zero. Keep original records and verify terms and dates in real work.
 
 This is a fixed exercise with fictional records. It has no seller account connection or direct import of seller reports.

@@ -50,6 +50,8 @@
 
 [网页练习](https://anchunking-star.github.io/cartonweave/warehouse-returns-zh.html) · [独立 Excel 工作簿](docs/CartonWeave-removals-zh.xlsx)
 
+网页已经内含 Excel，打开一次后可断网取表。网络不稳定时，可在[使用指南](https://anchunking-star.github.io/cartonweave/#returns)选择“保存单页离线版”。
+
 两张移除单共申请 120 件，已发 108 件，海外仓也收到 108 件。先确认已取消和处理中的数量，再把移除单号与 FNSKU 一起核对。第三张表按第 15 行的复点结果填写 D4 至 D9，第四张表把确认换标数量 D6 改为 84。首页的两项差异行数应分别归零。实际须保留原始凭据并核对时间和计费方式。
 
 只适用于本例四组虚构记录。计算在浏览器或本机表格内完成，不连接平台，未验证卖家后台导出文件能直接导入。

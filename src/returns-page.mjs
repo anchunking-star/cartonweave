@@ -19,7 +19,12 @@ export function returnsPage(lang,parts={}){
   const {origin,page,home,base,aside,foot,addon,self}=opts;
   const title=t('FBA 移除订单怎么核对海外仓实收与换标费？附 Excel 练习','FBA removal reconciliation | Warehouse receipts and relabeling fees');
   const desc=t('申请移除 120 件，实收 108 件。用退仓实例核对已发、实收和换标作业，找到合计数隐藏的四处差异。附 Excel 和 WPS 样表。','Compare removal shipments with warehouse receipts and relabeling counts. Find four discrepancies hidden by matching totals. Free Excel and WPS exercise.');
-  const download=base+'CartonWeave-removals-'+lang+'.xlsx';
+  const workbook='CartonWeave-removals-'+lang+'.xlsx';
+  // Standalone practice pages carry their own workbook, even with JavaScript disabled.
+  const download=self?base+workbook:'data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,'+
+    readFileSync(new URL('../docs/'+workbook,import.meta.url),'base64');
+  const localHint=self?'':t('本页已含 Excel，打开后可断网取表。','The workbook is built into this page. Save it offline.')+
+    ' <a class="fallback" href="'+workbook+'" download>'+t('备用直链','Separate file')+'</a>';
   const data={lines:[['RM-101','FX01',36,34],['RM-101','FX02',28,30],['RM-102','FX01',30,32],['RM-102','FX02',14,12]],
     services:[[t('清点','Counting'),8,108,108],[t('上架','Putaway'),15,96,96],[t('换标','Relabeling'),35,84,108]],
     verified:[20,16,28,30,6,8],
@@ -50,8 +55,8 @@ export function returnsPage(lang,parts={}){
   <p class="tag">${t('海外仓退仓练习','Warehouse returns')} <i></i> ${t('虚构数据','Fictional example')}</p>
   <h1>${t('申请移除 120 件，<br>只收到 108 件。<br>少了 12 件吗？','120 units requested.<br>108 received.<br>Are 12 missing?')}</h1>
   <p>${t('8 件已取消，4 件仍在处理。发运和收货都是 108 件。但两张移除单的货号明细对不上，换标费还得另查。','Eight units were canceled and four are pending. Shipped and received totals both read 108. Four item lines still disagree, and the label bill needs a separate check.')}</p>
-  <div class="actions"><a id="workbook" class="primary" download href="${download}">${icon('down')}${t('下载 Excel 练习','Get the Excel exercise')}</a><a class="jump" href="#intake">${t('网页试算','Try it here')}</a></div>
-  <small>${t('无需注册。中英文样表已在 Excel 16 和 WPS 12 桌面版复测。','No sign-in. Samples tested in desktop Excel 16 and WPS 12.')}</small>
+  <div class="actions"><a id="workbook" class="primary" download="${workbook}" href="${download}">${icon('down')}${t('下载 Excel 练习','Get the Excel exercise')}</a><a class="jump" href="#intake">${t('网页试算','Try it here')}</a></div>
+  <small>${localHint||t('无需注册。中英文样表已在 Excel 16 和 WPS 12 桌面版复测。','No sign-in. Samples tested in desktop Excel 16 and WPS 12.')}</small>
  </div>
  <figure>
   <figcaption>${t('移除申请去向','Removal status')}<strong>120 <em>${t('件','units')}</em></strong></figcaption>
