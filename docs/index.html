@@ -27,10 +27,11 @@
 <tr><td>PO-927</td><td>TEE-M</td><td>26</td><td>24</td><td>−2</td></tr>
 </tbody></table>
 <p class="small">另有 48 件货号为 00104 的配件，数量一致。差额等于实装减去应发。</p>
-<h3>自己改一次样表</h3>
+<h3 id="wps">自己改一次样表</h3>
 <ol><li>下载并打开 Excel 样表。保持订单表不变，在装箱明细里把 C004 的两个尺码都改成每箱 12 件。</li>
 <li>把 C005~C006 的 TEE-S 改成每箱 11 件，TEE-M 改成每箱 13 件。将修改后的工作簿另存为新文件。</li>
 <li>打开<a href="CartonWeave-zh.html">核对工具</a>，导入修改后的工作簿。确认采购单号列已映射，按每箱件数核对。现在应有 8 箱、192 件、零差异，毛重按箱只计一次，共 62 千克。</li></ol>
+<p class="small">Windows 版 WPS 表格 12.1.0.30321 已用这份练习复测。另存为 .xlsx，核对后导出 Excel，再用 WPS 打开报告。核对摘要应显示 0 处差异，数量核对页的 00104 仍有两个前导零。验证范围仅限该版本和样表。</p>
 <p>只用总数核对会漏掉跨单错货。有逐箱计划时，在订单表也指定箱号，就能进一步发现同一订单内装错箱的问题。工具无法核实实物或缺失的货物记录，请以最终人工复核为准。</p>
 <img src="example-zh.png" alt="装箱核对结果，8 箱、192 件，采购单与货号交叉检查后有 4 处差异" loading="lazy">
 </section>
@@ -65,8 +66,9 @@
 <p>Two buyers each ordered 96 units. Both received an allocation of 96, and the total for each SKU matches. But two S shirts went to the wrong order and two M shirts went the other way. Use the fictional data to see exactly where the differences cancel out.</p>
 <div class="controls"><a href="CartonWeave-en.html#demo">Open the example</a><a href="CartonWeave-offline-en.zip" download>Offline kit with both workbooks</a><a href="CartonWeave-en.html" download>HTML only</a><a href="CartonWeave-sample-en.xlsx" download>Practice workbook</a></div>
 <p class="small">Free, no account. Extract the ZIP and open CartonWeave-en.html in a recent Chrome or Edge browser. Both workbooks and a short guide are included. Processing stays in your tab. <a href="https://github.com/anchunking-star/cartonweave/releases/latest/download/CartonWeave-offline-en.zip">Alternate download</a></p>
-<h3>Correct the example</h3>
+<h3 id="wps-en">Correct the example</h3>
 <ol><li>Open the practice workbook. Leave the order sheet as it is. For C004 in the packing sheet, change both sizes to 12 units per carton.</li><li>In C005~C006 set TEE-S to 11 and TEE-M to 13 per carton. Save a new copy.</li><li>Load that workbook in the <a href="CartonWeave-en.html">checker</a>. Match by PO and SKU using per-carton quantities. Expect 8 cartons, 192 units and no differences. Counting each carton once gives 62 kg gross.</li></ol>
+<p class="small">Tested with this example in WPS Spreadsheets 12.1.0.30321 for Windows. Save as .xlsx, check both sheets in your browser, export the report and open it in WPS. Look for zero discrepancies on Summary and SKU 00104 on Reconciliation. Other versions and custom workbooks may differ.</p>
 <h3>What if both cartons have the right count?</h3>
 <p>Try the <a href="CartonWeave-en.html#boxes">two-carton example</a>. Both cartons hold 75 units, with 50 units of each SKU across the shipment. Compare carton ID and SKU on both sheets to catch four misplaced quantities. Exchange 5 units of CAP-01 in C02 for 5 units of BAG-02 in C01 to correct the mismatch. Check the physical goods and the source records before shipping.</p>
 <div class="controls"><a href="CartonWeave-en.html#boxes">Check both boxes</a><a href="CartonWeave-buyer-matrix-en.xlsx" download>Download buyer matrix</a></div>

@@ -49,6 +49,10 @@ The 8 cartons include 6 mixed cartons. Counting the gross weight on every line g
 - Limit per input: 10 MiB, 25,000 rows, 300 columns and 300,000 nonempty cells. Expanded data is capped at 50,000 lines combined and 20,000 cartons. The matrix is omitted over 290 boxes, 180,000 matrix positions or 40,000 packing lines. The expanded list is still available.
 - Review the goods and the required buyer format before using any report. This is an independent checking tool. It makes no submission to a carrier, customs office or seller account.
 
+## WPS Spreadsheets
+
+We tested the sample in WPS Spreadsheets 12.1.0.30321 on Windows. After saving the 192-unit workbook as `.xlsx`, we checked it offline in Chrome and Edge and opened the exported reports in WPS. The original report had four discrepancies. After the [sample corrections](https://anchunking-star.github.io/cartonweave/#wps-en) it had none. Both retained `00104` and showed 62 kg gross. The 150-unit and 44-unit exercise workbooks also recalculated in WPS. These checks cover the examples on this build only.
+
 ## Offline use and privacy
 
 Download one HTML file from [Releases](https://github.com/anchunking-star/cartonweave/releases/latest). Open it in a recent Chrome or Edge browser. Examples and spreadsheet support are included. No installation, account, network access or CDN is required. After download, you can disconnect before opening it. The browser does not persist your shipment in local storage.
