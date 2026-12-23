@@ -275,3 +275,59 @@ test('a late error stays in the displayed list even when warnings fill the limit
   assert.ok(r.issues.some(i=>i.level==='error' && i.row===807));
   assert.equal(r.issues.length+r.stat.extra,r.stat.errors+r.stat.warnings);
 });
+
+test('separate metric units never silently change scale', () => {
+  for(const [weight,size] of [['重量单位','尺寸单位'],['Weight UOM','Dimension Unit'],['Weight Unit','Dimensions UOM'],['重量單位','長度單位']]){
+    const header=['箱号','SKU','数量','毛重','净重',weight,'长','宽','高',size];
+    for(const [u,v] of [['g','mm'],['lb','cm'],['kg','in']]){
+      const r=check([header,['C1','X',2,4800,4600,u,500,400,300,v]],o+'X,2');
+      assert.ok(r.stat.errors>0,header+' '+u+' '+v);
+      assert.equal(r.stat.gross,null);
+      assert.equal(r.stat.volume,null);
+    }
+    const ok=check([header,['C1','X',2,4.8,4.6,'kg',50,40,30,'cm']],o+'X,2');
+    assert.equal(ok.stat.gross,4.8);
+    assert.equal(ok.stat.volume,0.06);
+    assert.equal(ok.stat.warnings+ok.stat.errors,0);
+    const skip=check([header,['C1','X',2,4800,4600,'g',500,400,300,'mm']],null,{pmap:{gross:-1,net:-1,l:-1,w:-1,h:-1}});
+    assert.equal(skip.stat.errors,0);
+    assert.equal(skip.stat.volume,null);
+  }
+});
+
+test('the physical count must agree with the carton IDs in each row', () => {
+  for(const label of ['箱数','箱数(CTNS)','Carton Count','No. of cartons','CTNS','Boxes']){
+    const head='箱号,SKU,每箱件数,'+label+',毛重\n';
+    const r=check(head+'C001,A,12,3,10',o+'A,12');
+    assert.ok(r.stat.errors>0,label);
+    const good=check(head+'C001~C003,A,12,3,10',o+'A,36');
+    assert.equal(good.stat.units,36);
+    assert.equal(good.stat.gross,30);
+    assert.equal(good.stat.diffs+good.stat.errors,0);
+  }
+});
+
+test('more explicit carton, purchase order and product identifiers', () => {
+  for(const col of ['C/No.','C NO','CTN ID','Case Number']){
+    const r=check(p+'C1,A,2\nC2,B,4',col+',SKU,Qty\nC2,A,2\nC1,B,4');
+    assert.ok(r.byBox,col);
+    assert.equal(r.stat.diffs,4);
+  }
+  for(const col of ['PO# (Customer)','客户PO号码','PO (buyer)','采购PO']){
+    const r=check(col+',箱号,SKU,数量\nA,C1,S,2\nB,C2,M,2',col+',SKU,数量\nB,S,2\nA,M,2');
+    assert.ok(r.byPO,col);
+    assert.equal(r.stat.diffs,4);
+  }
+  assert.ok(check(p+'C1,S,1','SKU,EAN,Qty\nS,000111,1').stat.warnings>0);
+});
+
+test('quantity unit columns and bracketed non-piece counts are checked', () => {
+  for(const unit of ['Qty UOM','出库单位','基本单位','销售单位','Order UOM','Sales Unit','Unit of Qty','Measure Unit']){
+    assert.ok(check('箱号,SKU,数量,'+unit+'\nC1,A,3,箱',o+'A,3').stat.errors>0,unit);
+  }
+  for(const header of ['Qty (cases)','Qty (DOZ)','Qty (packs)','数量[箱]','数量（箱/CTN）','数量(打)']){
+    assert.ok(check('箱号,SKU,'+header+'\nC1,A,3',o+'A,3',{pmap:{qty:2}}).stat.errors>0,header);
+  }
+  assert.equal(check('箱号,SKU,Qty/CTN\nC1~C3,A,3',o+'A,9').stat.errors,0);
+  assert.ok(check(p+'C1~C2,S,1',o+'S,1',{literal:true}).stat.warnings>0);
+});

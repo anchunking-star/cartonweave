@@ -87,9 +87,9 @@ const CWCore = (() => {
       const headers=rows[head],recognized=CWImport.identify(headers,kind);
       const skipped=headers.filter((_,i)=>!entries.some(f=>map[f]===i)).map(CWImport.norm);
       const looksLike={
-        po:/订单(?:号|编号)|采购单|采购订单|訂單號|採購單|purchaseorder|order(?:id|no|ref|number)|^(?:buyer|cust(?:omer)?|client|customer|客户|买方|外部)?po(?:$|号|编号|no|id|ref|num|code)/,
+        po:/订单(?:号|编号)|采购单|采购订单|销售订单|销售单号|訂單號|採購單|purchaseorder|salesorder|order(?:id|no|ref|number)|^(?:buyer|cust(?:omer)?|client|customer|客户|买方|采购|外部)?po(?:$|号|编号|客户|buyer|customer|no|id|ref|num|code)/,
         box:/箱(?:号|號|码|编号|序|唛)|^(?:ctn|carton|box|case|package)(?:no|id|num|range|code|ref|label)/,
-        unit:/计量单位|数量单位|單位|^uom|unitofmeasure|^qtyunit/
+        unit:/^(?:计量单位|数量单位|計量單位|單位|uom|unitofmeasure|qtyunit|qtyuom|salesunit|productunit|基本单位|出库单位)/
       };
       for(const [f,pattern] of Object.entries(looksLike)) {
         if(map[f]>=0 || (f==='po' && ignorePO && (poPack||poOrder)))continue;
@@ -99,7 +99,7 @@ const CWCore = (() => {
           z('疑似有计量单位列未映射。请先统一为件数。','A possible unit column is unmapped. Confirm that quantities are in pieces.');
         add('warn',kind,head+1,'','',msg);
       }
-      if(map.sku>=0 && skipped.some(s=>/sku|^货号$|^产品编码$|^商品编码$|^partnumber$/.test(s)))
+      if(map.sku>=0 && skipped.some(s=>/sku|^(?:货号|产品编码|商品编码|条码|条形码|partnumber|ean|barcode|upc|gtin|fnsku|asin)$/.test(s)))
         add('warn',kind,head+1,'','',z('存在多个可能的商品编码列，请确认所选 SKU 是两表共用的编码。','Several columns may identify the item. Verify that both sheets use the same SKU.'));
       if(map.box>=0 && /^ctn\.?$/i.test(trim(headers[map.box])))
         add('warn',kind,head+1,'','',z('已将 CTN 视为箱号。若该列是箱数，请改用逐箱编号。','CTN is mapped as a carton ID. If this is a count of cartons, use individual IDs.'));
@@ -108,7 +108,9 @@ const CWCore = (() => {
         if((['gross','net'].includes(f) && /磅|斤|克|盎司|吨|合计|总计|总重|总毛重|总净重|毛重总|净重总|\b(?:lbs?|pounds?|oz|g|grams?|gm|tonnes?)\b|total/.test(header.replace(/公斤|千克/g,'kg'))) ||
            (['l','w','h'].includes(f) && /毫米|英寸|英尺|米|\bin(ch(es)?)?\b|mm|\bft\b|\bm(?:eters?|etres?)?\b/.test(header.replace(/厘米/g,'cm').replace(/\bin\s+(?:cm|centimet(?:er|re)s?)\b/g,'cm'))))
           add('error',kind,head+1,'','',z('单位不匹配。请用单箱千克或厘米，或取消该列。','Use kg per carton and cm, or unmap this column.')+' '+header);
-        if((f==='qty'||f==='unit') && /\(\s*(?:箱|套|双|包|千克|公斤|克|吨|米|kg|g|lbs?|cartons?|ctns?|boxes|box|sets?|pairs?)\s*\)$/.test(header))
+        const qtySuffix=header.replace(/\s/g,'').match(/[(\[【]([^()[\]【】]+)[)\]】]$/)?.[1];
+        if((f==='qty'||f==='unit') && qtySuffix && !pieceUnit(qtySuffix) &&
+          /^(?:箱|套|双|包|袋|打|盒|瓶|托|托盘|卷|千克|公斤|克|吨|米|kg|g|lbs?|cartons?|ctns?|boxes|box|sets?|pairs?|cases?|doz(?:ens?)?|packs?|pkgs?|pallets?|rolls?|bags?)(?:[/\\\-或].+)?$/.test(qtySuffix))
           add('error',kind,head+1,'','',z('数量列单位不是件，请先换算为件数。','Convert this quantity column to pieces before checking.'));
       }
     }
@@ -128,7 +130,10 @@ const CWCore = (() => {
       const mode=packing?qtyMode:orderMode;
       const hasBox=packing||byBox, hasPO=map.po>=0;
       const qtyHeader=rows[head][map.qty];
-      let inputCount=0,emptyUnit=false,ambiguousBasis=false;
+      const checks=CWImport.supplementary(rows[head]).filter(c=>c.kind==='count'
+        ? hasBox && c.i!==map.box : packing && c.targets.some(k=>map[k]>=0));
+      const blanks=new Set();
+      let inputCount=0,emptyUnit=false,ambiguousBasis=false,ambiguousLiteral=false;
       for(let i=head+1;i<rows.length;i++){
         const row=rows[i]||[], r=i+1, val=f=>row[map[f]], id=f=>trim(val(f));
         if(!row.some(v=>trim(v)!=='')) continue;
@@ -161,6 +166,37 @@ const CWCore = (() => {
         if(!list){
           err(z('箱号无效。请写 C001~C003 或单个箱号。含连字符的单号可启用原样读取。','Check the carton ID. Use C001~C003, individual IDs, or literal mode for hyphenated labels.')); continue;
         }
+        if(literal && !ambiguousLiteral && /[~～〜至]|\.\.|\s+to\s+|\d\s*[-–—－]/i.test(narrowDigits(box))) {
+          ambiguousLiteral=true;
+          add('warn',kind,r,box,sku,z('按原样读取，形似区间的箱号只算一箱。若表示连续多箱，请关闭原样读取。','A range-like carton ID counts as one box in literal mode. Turn off literal mode to expand a range.'));
+        }
+        let invalidMeasure=false;
+        for(const {i:column,kind:rule,targets} of checks){
+          const value=trim(row[column]);
+          const label=CWImport.col(column)+' · '+trim(rows[head][column]).slice(0,45);
+          if(!value){
+            if(!blanks.has(column) && (rule==='count'||targets.some(f=>map[f]>=0&&id(f)))){
+              add('warn',kind,r,box,sku,label+z(' 有空值，请核对箱数及单位。',' has blank entries. Verify counts and units.'));
+              blanks.add(column);
+            }
+            continue;
+          }
+          if(rule==='count'){
+            if(decimal(row[column],'qty')!==list.length){
+              err(label+z(' 和箱号表示的箱数不一致。多箱请写成 C001~C003 或逐箱分行。',' differs from the number of carton IDs. Use C001~C003 or one line per carton.'));
+              invalidMeasure=true;
+            }
+            continue;
+          }
+          const allowed=rule==='kg'?/^(?:kg|kgs|kilogram|kilograms|千克|公斤|公斤kg|千克kg|kg公斤|kg千克)$/:/^(?:cm|cms|centimet(?:er|re)s?|厘米|公分|厘米cm|cm厘米|公分cm|cm公分)$/;
+          if(!allowed.test(CWImport.norm(value))){
+            err(label+' ('+value.slice(0,22)+') — '+(rule==='kg'
+              ?z('请将重量和单位一起改为千克 (kg)，或取消对应重量列。','Convert weights and units to kg or unmap the weight fields.')
+              :z('请将尺寸和单位一起改为厘米 (cm)，或取消尺寸列。','Convert dimensions and units to cm or unmap the dimension fields.')));
+            invalidMeasure=true;
+          }
+        }
+        if(invalidMeasure)continue;
         expanded+=list.length;
         if(expanded>MAX_LINES){err(z('明细展开后超过 50,000 行。请按货件拆分。','More than 50,000 expanded lines. Split by shipment.'));return}
         const units=decimal(val('qty'),'qty');
@@ -226,6 +262,8 @@ const CWCore = (() => {
     tableCheck(pack,'pack');
     if(expected) {
       tableCheck(order,'order');
+      if(pack.raw!==undefined && order.raw!==undefined && pack.raw.trim()===order.raw.trim() && pack.head===order.head)
+        add('warn','order',order.head+1,'','',z('两边输入完全相同，请确认没有误用同一份明细。','Identical input on both sides. Verify that the order and packing list are independent.'));
       if(!ignorePO&&poPack!==poOrder) add('error','order','','','',z('只有一张表映射了采购单。请补齐另一张表，或选择跨采购单汇总。','Only one sheet maps a PO. Map the other sheet or explicitly combine POs.'));
       if(ignorePO&&(poPack||poOrder)) add('warn','order','','','',z('已跨采购单汇总，采购单之间的错配可能互相抵消。','POs combined. Opposite differences across orders can cancel out.'));
     }

@@ -1,5 +1,9 @@
 # CartonWeave 混装箱核对
 
+[免登录使用与练习](https://anchunking-star.github.io/cartonweave/) · [直接下载最新版中文离线文件](https://github.com/anchunking-star/cartonweave/releases/latest/download/CartonWeave-zh.html)
+
+**1.0.0 用户请重新下载。** 1.0.1 修复了单独的重量和尺寸单位列、重复导入同一工作表和数量口径等问题。请将数值和单位同时统一为千克、厘米、件。箱数列应与每行实际箱号数一致，箱数为 3 请用 `C001~C003` 或单独列出三个箱号。
+
 两张采购单各要 96 件货，实际也各装了 96 件。合起来 192 件，按 SKU 做汇总也全对。第一张单少了 2 件 S 码，多了 2 件 M 码，第二张单刚好相反。按采购单和 SKU 一起核对，才看得出这 4 处差异。
 
 [直接试用示例](https://cartonweave.anchunking.chatgpt.site/zh?src=github#demo) · [打开工具](https://cartonweave.anchunking.chatgpt.site/zh?src=github) · [离线版下载](https://github.com/anchunking-star/cartonweave/releases/latest) · [Excel 样表](docs/CartonWeave-sample-zh.xlsx) · [English](README.md)

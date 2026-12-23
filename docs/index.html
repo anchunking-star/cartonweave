@@ -18,6 +18,7 @@
 <p>两家客户各订了 96 件，仓库也各装了 96 件。按货号汇总，S 码和 M 码的总数都对。但两张订单装错了尺码，差额刚好相抵。用这个虚构的装箱单，就能复现问题。</p>
 <div class="controls"><a href="CartonWeave-zh.html#demo">打开示例</a><a href="CartonWeave-zh.html" download>下载离线版 HTML</a><a href="CartonWeave-sample-zh.xlsx" download>下载 Excel 样表</a></div>
 <p class="small">免费，无需注册。表格在本机处理。把 HTML 保存到电脑，断网后用新版 Chrome 或 Edge 打开。中英文版本都内置了样表。</p>
+<p class="small">已下载 1.0.0 的用户请重新下载。1.0.1 增加了同一工作表、独立重量和尺寸单位列、箱数与箱号的检查。使用前请确认数值单位为千克、厘米和件。</p>
 <h3>复核这 4 处差异</h3>
 <table><thead><tr><th>采购单</th><th>货号</th><th>应发</th><th>实装</th><th>差额</th></tr></thead><tbody>
 <tr><td>PO-814</td><td>TEE-S</td><td>48</td><td>46</td><td>−2</td></tr>
@@ -42,6 +43,6 @@
 <ol><li>Open the practice workbook. Leave the order sheet as it is. For C004 in the packing sheet, change both sizes to 12 units per carton.</li><li>In C005~C006 set TEE-S to 11 and TEE-M to 13 per carton. Save a new copy.</li><li>Load that workbook in the <a href="CartonWeave-en.html">checker</a>. Match by PO and SKU using per-carton quantities. Expect 8 cartons, 192 units and no differences. Counting each carton once gives 62 kg gross.</li></ol>
 <p>Map carton IDs on both sides if you have a box plan. You can then spot units in the wrong box within one order. Check the physical goods and the source records before shipping.</p>
 </section></main>
-<footer><span>CartonWeave 1.0 · 使用指南 / User guide</span><nav><a href="https://github.com/anchunking-star/cartonweave/releases/latest">备用下载 / Releases</a><a href="https://github.com/anchunking-star/cartonweave/issues">反馈 / Issues</a></nav></footer>
+<footer><span>CartonWeave 1.0.1 · 使用指南 / User guide</span><nav><a href="https://github.com/anchunking-star/cartonweave/releases/latest">备用下载 / Releases</a><a href="https://github.com/anchunking-star/cartonweave/issues">反馈 / Issues</a></nav></footer>
 </body>
 </html>

@@ -53,7 +53,7 @@ function cwShell(lang, hosted=false){
         <div class="guide-text">${cwHelp(zh)}</div>
       </details>
     </main>
-    <footer class="frame"><div class="foot-name">CartonWeave <span>v1.0</span></div><div class="footlinks">
+    <footer class="frame"><div class="foot-name">CartonWeave <span>v1.0.1</span></div><div class="footlinks">
       ${hosted?`<a href="/CartonWeave-${lang}.html" download data-act="offline">${icon('download',15)}${t('离线版','Offline copy')}</a>`:''}
       ${hosted?btn('lookup',t('查询询价','Check request'),'','flat'):''}
       ${btn('privacy',t('隐私说明','Privacy'),'','flat')}

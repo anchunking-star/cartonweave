@@ -35,6 +35,28 @@ const CWImport = (() => {
     const parts=key.match(/^([\u3400-\u9fff]+)([a-z]+)$/) || key.match(/^([a-z]+)([\u3400-\u9fff]+)$/);
     return !!(parts && list.has(parts[1]) && list.has(parts[2]));
   }
+  for(const heading of ['C/NO.', 'C Nos', 'C/No. range', 'Carton #', 'Carton label', 'Case number', '箱号起止', '外箱编号']) lists.box.add(norm(heading));
+  for(const heading of ['客户PO号码','客户采购号','客户采购单号码','采购单号码','采购订单号码','买家PO号','客户订单号码','客户订单编号','客户 PO No.','Cust PO','Cust PO #','Client PO','Buyer PO No.']) lists.po.add(norm(heading));
+  for(const heading of ['PO# (Customer)','PO (buyer)','采购PO','采购PO号','客户采购明细号','客户采购编号','客户PO编号','客户 PO number','Customer Order Number','Customer Order ID','客户PO号码']) lists.po.add(norm(heading));
+  for(const heading of ['出库单位','入库单位','基本单位','基础单位','销售单位','发货单位','采购单位','订货单位','下单单位','订单单位','装运单位','数量计量单位','UOM Qty','UOM (quantity)','Qty UOM','Quantity UOM','Sales UOM','Order UOM','Sales Unit','Unit of Qty','Unit of Quantity','Measure Unit','Base Unit','Base UOM','Units of Measurement','Order Unit of Measure','Unit of Measurement (UOM)']) lists.unit.add(norm(heading));
+  // These columns constrain the measurements. Never treat a row with 3
+  // cartons, or with grams instead of kg, as one carton measured in kg.
+  function supplementary(headers) {
+    const columns=[];
+    headers.forEach((value,i)=>{
+      const h=norm(value);
+      const mark=(kind,targets=[])=>columns.push({i,kind,targets});
+      if(/^(?:总?箱数|总?箱數|箱数量|箱子数量|箱数合计|包装箱数|外箱数|箱数ctns?|(?:noof|numberof|total)?(?:cartons|boxes|ctns|cases)|(?:carton|box|ctn|case)s?(?:amount|count|qty|quantity))$/.test(h))return mark('count');
+      const short=h.replace(/(?:计量单位|計量單位|计重单位|单位|單位|unitsofmeasure|unitofmeasure|uom|units?)/g,'');
+      if(short===h)return;
+      const key=short.replace(/^(?:carton|package|box|ctn|外箱|单箱|整箱|包装)/,'');
+      if(/^(?:净重|淨重|net(?:weight|wt)?|nw)$/.test(key))return mark('kg',['net']);
+      if(/^(?:毛重|gross(?:weight|wt)?|gw)$/.test(key))return mark('kg',['gross']);
+      if(/^(?:重量|计重|质量|称重|重|毛净重|weight|weights|wt|mass|weight重量|重量weight)$/.test(key)||/^(?:计重单位|重量单位|重量單位)/.test(h))return mark('kg',['gross','net']);
+      if(/^(?:长宽高|长|宽|高|长度|宽度|高度|尺寸|长度尺寸|规格|長度|體積尺寸|尺寸dimension|dimension尺寸|dimensions?|dims?|size|length|width|height|lwh|lxwxh|measurement|distance)$/.test(key)||/^(?:尺寸单位|尺寸單位)/.test(h))return mark('cm',['l','w','h']);
+    });
+    return columns;
+  }
   const limits = { rows:25000, cols:300, filled:300000, bytes:10*1024*1024 };
   function fields(kind) { return kind==='pack'?Object.keys(labels):['po','box','sku','qty','unit']; }
   function mandatory(kind) { return kind==='pack'?['box','sku','qty']:['sku','qty']; }
@@ -139,5 +161,5 @@ const CWImport = (() => {
       } catch {throw Error(lang==='zh'?'请用 Excel 另存为 UTF-8 CSV。':'Save a copy as UTF-8 CSV in Excel.')}
     }
   }
-  return { norm, fields, mandatory, label, col, identify, detect, parseText, decode, isTotal, isEach, limits };
+  return { norm, fields, mandatory, label, col, identify, detect, supplementary, parseText, decode, isTotal, isEach, limits };
 })();

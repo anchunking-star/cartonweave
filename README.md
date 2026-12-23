@@ -1,5 +1,7 @@
 # CartonWeave
 
+**If you downloaded 1.0.0, please [update your offline file](https://github.com/anchunking-star/cartonweave/releases/latest).** Version 1.0.1 checks separate measurement unit columns, repeated selection of the same sheet, and carton counts inconsistent with the IDs. Use pieces, kg and cm. [Practice guide](https://anchunking-star.github.io/cartonweave/#en).
+
 **Catch a wrong shipment even when every SKU total matches.** Compare a packing list with a purchase order or a carton plan in your browser. Files stay on your computer.
 
 [Try the 192-unit example](https://cartonweave.anchunking.chatgpt.site/en?src=github#demo) · [Open the checker](https://cartonweave.anchunking.chatgpt.site/en?src=github) · [Download the offline edition](https://github.com/anchunking-star/cartonweave/releases/latest) · [中文介绍](README.zh-CN.md)

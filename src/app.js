@@ -10,6 +10,15 @@
   const state={pack:null,order:null,opts:config(),demo:false};
   let screen='input',result=null,tables=[],tab='',page=0,query='',diffOnly=false,selection=null,pasteKind=null,timer;
   let pending=0;
+  const workbookBytes=new WeakMap();
+  function sameFile(book,bytes){
+    const old=book&&workbookBytes.get(book);
+    if(!old||old.byteLength!==bytes.byteLength)return false;
+    const next=new Uint8Array(bytes);
+    for(let i=0;i<next.length;i++)if(old[i]!==next[i])return false;
+    return true;
+  }
+  const orderTab=/订单|order|计划|采购单|采购明细|应发明细|出货计划|^po(?:[ _-]?(?:lines?|items?|明细))?$/i;
   const nf=n=>n==null?'—':typeof n==='number'?n.toLocaleString(zh?'zh-CN':'en-US',{maximumFractionDigits:12}):esc(n);
   const name=kind=>kind==='pack'?t('装箱明细','Packing list'):t('订单或装箱计划','Order or box plan');
   const hint=kind=>kind==='pack'?t('箱号、SKU、数量','Carton, SKU and quantity'):t('SKU、应发数量','SKU and quantity');
@@ -158,10 +167,13 @@
     close();inputs();
   }
   function setData(kind,data) {
-    if(state.demo && state[kind]?.title!==data?.title)blank();
+    if(state.demo && state[kind]?.rows!==data?.rows)blank();
+    const previous=state[kind];
+    const unchanged=previous && previous.head===data.head && previous.map.qty===data.map.qty &&
+      (previous.rows===data.rows || (previous.raw!==undefined && data.raw!==undefined &&
+        JSON.stringify(previous.rows[previous.head])===JSON.stringify(data.rows[data.head])));
     state[kind]=data;
-    if(kind==='pack')state.opts.qtyMode=CWImport.isTotal(data.rows[data.head]?.[data.map.qty])?'total':'each';
-    if(kind==='order')state.opts.orderMode=CWImport.isTotal(data.rows[data.head]?.[data.map.qty])?'total':'each';
+    if(!unchanged)state.opts[kind==='pack'?'qtyMode':'orderMode']=CWImport.isTotal(data.rows[data.head]?.[data.map.qty])?'total':'each';
   }
   function ingestText(kind,raw,filename,notes=[]){
     const rows=CWImport.parseText(raw,lang);
@@ -182,9 +194,14 @@
         const {text,notes}=CWImport.decode(bytes,lang);
         ingestText(kind,text,f.name,notes);
       }else{
-        const book=await CWReader.open(bytes,lang);
-        const find=kind==='order'?/^(订单|order|orders|计划|采购单|po|order lines)$/i:/^(装箱|装箱明细|装箱单|pack|packing|packing list|packing lines)$/i;
-        let index=book.sheets.findIndex(s=>!s.hidden&&find.test(s.name.trim()));
+        const peer=state[kind==='pack'?'order':'pack'];
+        const reused=sameFile(peer?.book,bytes);
+        const book=reused?peer.book:await CWReader.open(bytes,lang);
+        if(!reused)workbookBytes.set(book,new Uint8Array(bytes));
+        const find=kind==='order'?orderTab:/^(装箱|装箱明细|装箱单|pack|packing|packing list|packing lines)$/i;
+        const available=(s,i)=>!s.hidden&&(!reused||i!==peer.index);
+        let index=book.sheets.findIndex((s,i)=>available(s,i)&&find.test(s.name.trim()));
+        if(index<0)index=book.sheets.findIndex(available);
         if(index<0)index=Math.max(0,book.sheets.findIndex(s=>!s.hidden));
         const {rows,notes}=await book.read(index);
         if(ticket!==pending)return;
@@ -336,7 +353,7 @@
   }
   function otherTab(){
     const data=state.pack;
-    const idx=data.book.sheets.findIndex((s,i)=>!s.hidden&&i!==data.index&&/订单|order|计划|采购单|^po$/i.test(s.name));
+    const idx=data.book.sheets.findIndex((s,i)=>!s.hidden&&i!==data.index&&orderTab.test(s.name));
     if(idx<0||state.order)return;
     const trigger=btn('other-sheet',t('使用同文件的订单表','Use order tab from this workbook'),'sheet','outline small');
     el('area-order').insertAdjacentHTML('afterbegin',`<div class="other-tab">${trigger}</div>`);
@@ -353,7 +370,15 @@
       if(op==='paste'){pasted(k,'',true);return}
       if(op==='edit'){pasted(k,state[k].raw);return}
       if(op==='map'){mapping(k);return}
-      if(op==='remove'){if(state.demo)blank();else state[k]=null;inputs();return}
+      if(op==='remove'){
+        if(state.demo||!state[k==='pack'?'order':'pack'])blank();
+        else {
+          state[k]=null;state.opts[k==='pack'?'qtyMode':'orderMode']='each';
+          state.opts.ignorePO=false;result=null;tables=[];selection=null;
+          el('print').innerHTML='';el('dialog').innerHTML='';pending++;
+        }
+        inputs();return;
+      }
     }
     switch(act){
       case 'top': if(screen==='results')inputs(true);else top();break;
