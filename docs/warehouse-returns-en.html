@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>FBA removal reconciliation | Warehouse receipts and relabeling fees | CartonWeave</title>
+<meta name="description" content="Compare removal shipments with warehouse receipts and relabeling counts. Find four discrepancies hidden by matching totals. Free Excel and WPS exercise.">
+<link rel="canonical" href="https://anchunking-star.github.io/cartonweave/warehouse-returns-en.html"><link rel="alternate" hreflang="zh-Hans" href="https://anchunking-star.github.io/cartonweave/warehouse-returns-zh.html"><link rel="alternate" hreflang="en" href="https://anchunking-star.github.io/cartonweave/warehouse-returns-en.html">
+<meta property="og:title" content="FBA removal reconciliation | Warehouse receipts and relabeling fees"><meta property="og:description" content="Compare removal shipments with warehouse receipts and relabeling counts. Find four discrepancies hidden by matching totals. Free Excel and WPS exercise."><meta property="og:url" content="https://anchunking-star.github.io/cartonweave/warehouse-returns-en.html"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2238%22%20viewBox%3D%220%200%2036%2038%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M18%201%2034%209.6%2018%2018%202%209.6z%22%20fill%3D%22%2311ab87%22%2F%3E%3Cpath%20d%3D%22M2%2012.5%2016.6%2020v16.8L2%2028.5z%22%20fill%3D%22%23103f3d%22%2F%3E%3Cpath%20d%3D%22M19.4%2020%2034%2012.5v6l-14.6%207.8z%22%20fill%3D%22%2319c79b%22%2F%3E%3Cpath%20d%3D%22M19.4%2029.5%2034%2021.7v6.8l-14.6%208.3z%22%20fill%3D%22%23087e6b%22%2F%3E%3Cpath%20d%3D%22M9.3%205.7%2025%2014%22%20stroke%3D%22%23f7fffd%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E">
+<style>*{box-sizing:border-box}
+:root{font:16px/1.6 'Segoe UI',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;color:#102f32;background:#f6f9f7;font-variant-numeric:tabular-nums;--ink:#102f32;--quiet:#486460;--line:#d7e4df;--green:#006c58;--mint:#ddf5eb;--teal:#103f3d}
+body,figure,p,h1,h2{margin:0}
+header,footer{background:white}
+header{border-bottom:1px solid var(--line)}
+main,nav,footer>div{width:min(100% - 52px,1060px);margin:0 auto}
+a{color:var(--green);text-underline-offset:4px}
+a:hover{color:#00483c}
+button{cursor:pointer;color:inherit;font:inherit;background:transparent;border:0}
+:focus-visible{outline:3px solid #248dcc;outline-offset:4px}
+nav,.links,nav a,.tag,.actions,.actions a,.offer,.offer a,figcaption,.legend,.track,.reading,.modes,footer>div{display:flex;align-items:center}
+nav,figcaption,.reading,.track,footer>div,.offer{justify-content:space-between}
+nav{min-height:70px}
+nav a{text-decoration:none;color:var(--ink);font-size:.94rem;font-weight:600;gap:8px}
+.brand{font-size:1.34rem;font-weight:720;letter-spacing:-.03em}
+.brand svg{width:31px}
+.links{gap:21px}
+.locale{padding-left:18px;border-left:1px solid var(--line)}
+.lead,.block{display:grid;align-items:center;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,78px)}
+.lead{padding:50px 0 38px}
+.tag{gap:12px;color:var(--green);font-size:.85rem;font-weight:680;letter-spacing:.03em}
+.tag i{width:3px;height:3px;border-radius:50%;background:currentColor}
+h1{font-size:clamp(36px,3.9vw,52px);line-height:1.12;font-weight:710;letter-spacing:-.044em;margin:13px 0 18px}
+:lang(zh-CN) h1{line-height:1.2;letter-spacing:-.03em}
+.lead p:not(.tag),.intro p{color:#385652;max-width:520px;line-height:1.7}
+.actions{margin:23px 0 10px;gap:20px;flex-wrap:wrap}
+.actions a,.offer a{display:inline-flex;gap:8px;font-weight:640;text-decoration:none;min-height:44px}
+.jump{font-size:.93rem}
+.primary{background:#00745f;padding:11px 18px;border-radius:9px;color:white}
+.primary:hover{background:#075547;color:#fff}
+small,.steps p,footer small{font-size:.875rem}
+small{color:var(--quiet)}
+figure{background:var(--teal);color:#f5fffc;border-radius:20px;padding:28px 31px;overflow:hidden;box-shadow:0 14px 32px rgba(0,49,38,.06)}
+figcaption{font-weight:620;font-size:1rem;gap:5px}
+figcaption strong{font-size:1.55rem;line-height:1.1}
+figcaption em{font-size:.84rem;font-style:normal;font-weight:500;color:#cee6dd}
+.bar,.legend{display:flex;gap:4px}
+.bar{height:10px;margin:17px 0 11px;border-radius:3px;overflow:hidden}
+.bar i,.legend div:before{background:#71e3bc;flex:108}
+.bar i:nth-child(2),.legend div:nth-child(2):before{background:#b7cfca;flex:8}
+.bar i:last-child,.legend div:last-child:before{background:#ffc579;flex:4}
+.legend{justify-content:space-between;font-size:.84rem;color:#d8ede7}
+.legend div{display:flex;align-items:center;gap:6px}
+.legend div:before{content:"";width:7px;height:7px;border-radius:2px;min-width:7px}
+.legend b{color:white}
+.track{border-block:1px solid #416662;margin:24px 0 20px;padding:18px 0 21px}
+.track svg{width:40%;max-width:156px}
+.track span,.reading span{color:#cde6df;font-size:.89rem}
+.track span:last-child,.reading span:last-child{text-align:right}
+.track b,.reading b{display:block;font-weight:650;line-height:1.15;margin-top:6px}
+.track b{font-size:2.3rem;color:white}
+.reading b{font-size:1.65rem;color:#adf0d7}
+.block{grid-template-columns:minmax(0,.96fr) minmax(0,1.34fr);padding:32px;background:#fff;border:1px solid var(--line);border-radius:17px;margin-bottom:20px;scroll-margin-top:18px;gap:clamp(25px,4.5vw,58px)}
+h2{font-size:clamp(22px,2.25vw,29px);line-height:1.28;letter-spacing:-.025em;font-weight:670}
+.intro h2{margin:0 0 10px}
+.intro p.hint{color:var(--quiet);font-size:.88rem;margin-top:16px;border-left:3px solid #b9ded0;padding-left:13px}
+.modes{border-radius:9px;background:#edf3f0;padding:4px;gap:4px}
+.modes button{font-size:.9rem;font-weight:620;padding:8px 4px;flex:1;line-height:1.3;border-radius:7px;color:var(--quiet)}
+.modes button:hover{background:#f8fcfa;color:var(--ink)}
+.modes button[aria-pressed=true]{background:#fff;color:var(--green);box-shadow:0 1px 6px #143e3512}
+table{text-align:right;width:100%;border-collapse:collapse;margin:15px 0;font-size:.94rem}
+th,td{padding:8px 9px;border-bottom:1px solid #e2ece8}
+th:first-child{text-align:left}
+thead th{font-size:.84rem;color:var(--quiet);font-weight:620;background:#f5f9f7}
+tbody th{font-weight:620}
+tbody td:last-child{font-weight:640;color:var(--green)}
+tbody td:last-child.warn{color:#aa3e13}
+tfoot{font-weight:670;color:var(--teal);background:#eef7f4}
+.result{background:#edf9f2;color:#105a40;padding:11px 14px;border-radius:8px;font-size:.91rem;line-height:1.45}
+.result.warn{background:#fff3e4;color:#893910}
+.steps{max-width:840px;margin:50px 0;color:#334f4c}
+.steps h2,.offer h2{color:var(--ink);font-size:1.42rem}
+ol{padding-left:1.45em}
+li{margin:10px 0}
+li::marker{color:var(--green);font-weight:640}
+.steps p{margin-top:12px;color:var(--quiet)}
+.offer{gap:28px;padding:28px 32px;border-radius:17px;background:#ddf1e8}
+.offer p{margin:8px 0;color:#2c534c}
+.offer a{white-space:nowrap;flex-shrink:0}
+footer{border-top:1px solid var(--line)}
+footer>div{padding:25px 0;gap:30px}
+footer span{color:var(--green);font-weight:700;font-size:1.08rem}
+footer small{max-width:775px}
+@media(max-width:920px){
+ .lead{grid-template-columns:1.1fr 1fr;gap:21px}
+ figure,.block{padding:22px}
+ .legend{font-size:.75rem}
+ .actions{gap:13px}
+ .primary{font-size:.94rem;padding:10px 14px}
+ .intro p{font-size:.94rem}
+ th,td{padding:8px 5px}
+}
+@media(max-width:770px){
+ nav,main,footer>div{width:min(100% - 32px,590px)}
+ nav{min-height:60px}
+ .brand{font-size:1.12rem}
+ .brand svg{width:26px}
+ .links{gap:13px}
+ .back,.locale{font-size:.85rem}
+ .locale{padding-left:12px;gap:6px}
+ .lead,.block{display:block}
+ .lead{padding:29px 0 24px}
+ h1{font-size:clamp(32px,7.3vw,43px)}
+ .lead p:not(.tag){font-size:.96rem}
+ .actions{margin:17px 0 6px}
+ figure{margin-top:22px;padding:20px 24px}
+ .track{margin:14px 0;padding:12px 0}
+ .track b{font-size:1.9rem}
+ .reading b{font-size:1.42rem}
+ .block,.offer{padding:22px 17px;border-radius:13px}
+ .intro h2{display:block;font-size:1.23rem}
+ .intro p,.intro p.hint{margin-top:10px}
+ .calc{margin-top:20px}
+ .steps{margin:30px 0}
+ .offer,footer>div{display:block}
+ .offer a{margin-top:16px;white-space:normal}
+ footer small{display:block;margin-top:7px}
+}
+@media(max-width:440px){
+ .back{display:none}
+ main,nav,footer>div{width:calc(100% - 24px)}
+ .locale{border:none}
+ figure{padding:18px}
+ .block{padding:19px 13px}
+ .actions{gap:13px}
+ .jump{font-size:.84rem;gap:4px!important}
+ .primary{font-size:.9rem;padding:9px 12px}
+ .modes button{font-size:.875rem;padding:9px 1px}
+ th,td{padding:8px 3px}
+ table{font-size:.875rem}
+ thead th{font-size:.74rem}
+ .legend div{gap:4px}
+ .intro h2{font-size:1.15rem}
+}
+@media(max-width:370px){
+ figure{padding:15px}
+ .legend{font-size:.69rem}
+ .modes button{font-size:.875rem}
+ table{font-size:.82rem}
+ .intro h2{font-size:1.04rem}
+}
+@media print{
+ header,.actions,.modes,.offer,footer{display:none}
+ .lead,.block{padding:9px;border:none;break-inside:avoid}
+ .lead{display:block}
+ figure{display:none}
+ .block{display:grid}
+ body{background:white;font-size:13px}
+ h1{font-size:26px}
+ h1 br{display:none}
+}
+</style>
+</head><body>
+<header><nav><a class="brand" data-home href="index.html#en"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="38" viewBox="0 0 36 38" fill="none" aria-hidden="true"><path d="M18 1 34 9.6 18 18 2 9.6z" fill="#11ab87"/><path d="M2 12.5 16.6 20v16.8L2 28.5z" fill="#103f3d"/><path d="M19.4 20 34 12.5v6l-14.6 7.8z" fill="#19c79b"/><path d="M19.4 29.5 34 21.7v6.8l-14.6 8.3z" fill="#087e6b"/><path d="M9.3 5.7 25 14" stroke="#f7fffd" stroke-width="2.2"/></svg>CartonWeave</a>
+<div class="links"><a class="back" data-home href="index.html#en">Packing lists</a><a class="locale" lang="zh" data-other href="warehouse-returns-zh.html"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 6-6 12 0 18 6-6 6-12 0-18Z"/></svg>中文</a></div></nav></header>
+<main>
+<section class="lead">
+ <div>
+  <p class="tag">Warehouse returns <i></i> Fictional example</p>
+  <h1>120 units requested.<br>108 received.<br>Are 12 missing?</h1>
+  <p>Eight units were canceled and four are pending. Shipped and received totals both read 108. Four item lines still disagree, and the label bill needs a separate check.</p>
+  <div class="actions"><a id="workbook" class="primary" download href="CartonWeave-removals-en.xlsx"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Get the Excel exercise</a><a class="jump" href="#intake">Try it here</a></div>
+  <small>No sign-in. Samples tested in desktop Excel 16 and WPS 12.</small>
+ </div>
+ <figure>
+  <figcaption>Removal status<strong>120 <em>units</em></strong></figcaption>
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="legend">
+  <div><span>Shipped</span><b>108</b></div><div><span>Canceled</span><b>8</b></div><div><span>Pending</span><b>4</b></div>
+  </div>
+  <div class="track"><span>Shipped<b>108</b></span><svg aria-hidden="true" viewBox="0 0 135 42" fill="none"><path d="M1 22h132" stroke="#82bcae" stroke-width="1.6" stroke-dasharray="3 4"/><rect x="49" y="2" width="37" height="37" rx="12" fill="#bbeedc"/><path d="M56 15 67.5 9 79 15v12l-11.5 6L56 27ZM56 15l11.5 6L79 15M67.5 21v12M62 12l11 6v6" stroke="#105646" stroke-linejoin="round" stroke-width="1.65"/><path d="m127 17 6 5-6 5" stroke="#82bcae" stroke-width="1.6"/></svg><span>Received<b id="hero-total">108</b></span></div>
+  <div class="reading"><span>Intake gaps<b id="hero-count">4</b></span><span>Net bill gap<b id="hero-bill">$8.40</b></span></div>
+ </figure>
+</section>
+<section id="intake" class="block">
+ <div class="intro">
+ <h2>Right total, right items?</h2>
+ <p>One shop, receiving warehouse and stock condition. Totals by order or item alone agree. Pair each removal ID with the FNSKU to see the four gaps.</p>
+ <p class="hint">See Intake in the workbook. Six verified counts are 20, 16, 28, 30, 6 and 8 units.</p>
+ </div>
+ <div class="calc">
+ <div class="modes" role="group" aria-label="Intake records"><button data-receive="0" aria-pressed="true">First entry</button><button data-receive="1" aria-pressed="false">After recount</button></div>
+ <table id="receipts" aria-label="Compare by removal and item"><thead><tr><th scope="col">Order</th><th scope="col">FNSKU</th><th scope="col">Sent</th><th scope="col">In</th><th scope="col">Gap</th></tr></thead><tbody><tr><th scope="row">RM-101</th><td>FX01</td><td>36</td><td>34</td><td>−2</td></tr><tr><th scope="row">RM-101</th><td>FX02</td><td>28</td><td>30</td><td>+2</td></tr><tr><th scope="row">RM-102</th><td>FX01</td><td>30</td><td>32</td><td>+2</td></tr><tr><th scope="row">RM-102</th><td>FX02</td><td>14</td><td>12</td><td>−2</td></tr></tbody>
+ <tfoot><tr><th colspan="2" scope="row">Total</th><td>108</td><td id="in-total">108</td><td id="in-diff">0</td></tr></tfoot></table>
+ <p class="result" id="receipt-result" role="status">Four gaps cancel out. Check both items on each removal.</p>
+ </div>
+</section>
+<section class="block" id="services">
+ <div class="intro">
+ <h2>Did all 108 units need labels?</h2>
+ <p>The work log shows 84 labels. The original bill shows 108. At a fictional $0.35 each, check the records for the other 24 units.</p>
+ <p class="hint">Try “Offsetting”. Counting and putaway can disagree even when both totals are identical.</p>
+ </div>
+ <div class="calc">
+ <div class="modes" role="group" aria-label="Service bill scenarios"><button data-bill="0" aria-pressed="true">Original</button><button data-bill="1" aria-pressed="false">Corrected</button><button data-bill="2" aria-pressed="false">Offsetting</button></div>
+ <table id="charges" aria-label="Compare billed and recorded services"><thead><tr><th scope="col">Service</th><th scope="col">Rate</th><th scope="col">Log</th><th scope="col">Bill</th><th scope="col">Gap</th></tr></thead><tbody><tr><th scope="row">Counting</th><td>$0.08</td><td>108</td><td>108</td><td>$0.00</td></tr><tr><th scope="row">Putaway</th><td>$0.15</td><td>96</td><td>96</td><td>$0.00</td></tr><tr><th scope="row">Relabeling</th><td>$0.35</td><td>84</td><td>108</td><td>$8.40</td></tr></tbody>
+ <tfoot><tr><th colspan="4" scope="row">Bill less recorded work</th><td id="fee-gap">$8.40</td></tr></tfoot></table>
+ <p class="result" id="bill-result" role="status">24 more labels billed than recorded. Check the $8.40 gap.</p>
+ </div>
+</section>
+<noscript>Download the workbook to see the formulas. The scenario buttons need JavaScript.</noscript>
+
+<section class="steps">
+ <h2>Check the workbook yourself</h2>
+ <ol>
+ <li>Open Dispatch. Subtract canceled and pending units from requests in this example. It has no disposals. In real work, separate disposals and align shop, market, stock condition and cutoff.</li>
+ <li>Sum shipped items by removal and FNSKU. A tracking ID may cover several products. Keep each shipment line. Without a carton map, the data cannot locate a discrepancy in a specific box.</li>
+ <li>Enter the six counts from row 15 into D4:D9 on Intake. Assuming both sides confirmed 84 labels, enter 84 in D6 on Service bill. Both gap counts should be zero.</li>
+ <li>Now set D4 and D5 on Service bill to 123 and 88. The counting and putaway gaps are +$1.20 and −$1.20. Two lines still need review despite a zero net gap.</li>
+ </ol>
+ <p>Report fields · <a href="https://developer-docs.amazon/sp-api/docs/report-type-values-fba" rel="noreferrer">Amazon FBA removal order and shipment detail reports</a></p>
+ <p>Independent exercise with invented rates and records. Only the four example pairs are covered. No seller account connection. Gaps do not establish a loss or overcharge. Check evidence, billing terms and dates.</p>
+</section></main>
+<footer><div><span>CartonWeave</span><small>This exercise runs in your browser. Use the downloaded workbook offline.</small></div></footer>
+<script>const demo={"lines":[["RM-101","FX01",36,34],["RM-101","FX02",28,30],["RM-102","FX01",30,32],["RM-102","FX02",14,12]],"services":[["Counting",8,108,108],["Putaway",15,96,96],["Relabeling",35,84,108]],"verified":[20,16,28,30,6,8],"inputs":[[108,96,108],[108,96,84],[123,88,84]]};
+(() => {
+ const by=id=>document.getElementById(id);
+ const t=(cn,en)=>document.documentElement.lang==='en'?en:cn;
+ const signed=x=>(x>0?'+':x<0?'−':'')+Math.abs(x);
+ const dollars=cents=>(cents<0?'−':'')+'$'+(Math.abs(cents)/100).toFixed(2);
+ const adjust=(el,value)=>el.classList.toggle('warn',!!value);
+ function switcher(name,draw){
+   const controls=Array.from(document.querySelectorAll('[data-'+name+']'));
+   for(const button of controls)button.addEventListener('click',()=>{
+     for(const node of controls)node.setAttribute('aria-pressed',String(button===node));
+     draw(Number(button.dataset[name]));
+   });
+   draw(0);
+ }
+ switcher('receive',mode=>{
+  const v=demo.verified,after=[v[0]+v[1],v[2],v[3],v[4]+v[5]];
+  let diffs=0,total=0,sent=0;
+  demo.lines.forEach((line,i)=>{
+   const packed=line[2],entered=mode===1?after[i]:line[3];
+   const row=by('receipts').tBodies[0].rows[i];
+   row.cells[3].textContent=entered;
+   const delta=entered-packed;
+   row.cells[4].textContent=signed(delta);
+   adjust(row.cells[4],delta);
+   total+=entered;sent+=packed;diffs+=Number(delta!==0);
+  });
+  by('hero-total').textContent=total;
+  by('in-total').textContent=total;
+  by('in-diff').textContent=signed(total-sent);
+  by('hero-count').textContent=diffs;
+  by('receipt-result').textContent=diffs?
+    t('4 处差异互相抵消。请核对每张移除单上的货号。','Four gaps cancel out. Check both items on each removal.'):
+    t('复点后 4 组数量都对上了。换标费需要单独核对。','All four pairs now match. Check the label charges separately.');
+  adjust(by('receipt-result'),diffs);
+ });
+ switcher('bill',mode=>{
+  let total=0,diffs=0;
+  demo.services.forEach((line,i)=>{
+   const billed=demo.inputs[mode][i],gap=(billed-line[2])*line[1];
+   const row=by('charges').tBodies[0].rows[i];
+   row.cells[3].textContent=billed;
+   row.cells[4].textContent=dollars(gap);
+   adjust(row.cells[4],gap);
+   total+=gap;diffs+=Number(gap!==0);
+  });
+  by('hero-bill').textContent=dollars(total);
+  by('fee-gap').textContent=dollars(total);
+  by('bill-result').textContent=diffs===0?
+    t('这三项的计费数量与作业记录相符。','All three billed quantities match the work logs.'):
+    total===0?t('总金额相同。清点差 15 件，上架差 8 件，两项仍需核对。','Same total, two gaps. Counting is 15 over and putaway is 8 under.'):
+    t('换标计费比记录多 24 件。请核实这 8.40 美元的依据。','24 more labels billed than recorded. Check the $8.40 gap.');
+  adjust(by('bill-result'),diffs);
+ });
+})();
+
+</script>
+</body></html>

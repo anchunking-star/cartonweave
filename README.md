@@ -49,6 +49,14 @@ The 8 cartons include 6 mixed cartons. Counting the gross weight on every line g
 - Limit per input: 10 MiB, 25,000 rows, 300 columns and 300,000 nonempty cells. Expanded data is capped at 50,000 lines combined and 20,000 cartons. The matrix is omitted over 290 boxes, 180,000 matrix positions or 40,000 packing lines. The expanded list is still available.
 - Review the goods and the required buyer format before using any report. This is an independent checking tool. It makes no submission to a carrier, customs office or seller account.
 
+## Warehouse returns and relabeling
+
+[Try the exercise](https://anchunking-star.github.io/cartonweave/warehouse-returns-en.html) · [Get the separate workbook](docs/CartonWeave-removals-en.xlsx)
+
+Two removal orders total 120 units. Only 108 shipped, and the warehouse received 108. Check cancellations and pending quantities first, then group by removal and FNSKU. On Intake, enter the six verified counts from row 15 into D4:D9. On Service bill, change cell D6 to the confirmed 84 labels. Both gap counts on Review should fall to zero. Keep original records and verify terms and dates in real work.
+
+This is a fixed exercise with fictional records. It has no seller account connection or direct import of seller reports.
+
 ## WPS Spreadsheets
 
 We tested the sample in WPS Spreadsheets 12.1.0.30321 on Windows. After saving the 192-unit workbook as `.xlsx`, we checked it offline in Chrome and Edge and opened the exported reports in WPS. The original report had four discrepancies. After the [sample corrections](https://anchunking-star.github.io/cartonweave/#wps-en) it had none. Both retained `00104` and showed 62 kg gross. The 150-unit and 44-unit exercise workbooks also recalculated in WPS. These checks cover the examples on this build only.
@@ -68,6 +76,7 @@ The source here builds the standalone edition. Node 20+ can rebuild both languag
 ```sh
 node --test tests/matching.test.cjs tests/writer.test.cjs
 node --test tests/reader.test.cjs
+node src/returns-page.mjs
 ```
 
 Reader tests require Playwright available to Node and a local Chrome browser. Set `CW_BROWSER=msedge` for Edge. Set `CWWRITER_STRESS=1` to include the one-million-cell export test.
