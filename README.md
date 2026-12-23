@@ -1,0 +1,59 @@
+# CartonWeave
+
+**Catch a wrong shipment even when every SKU total matches.** Compare a packing list with a purchase order or a carton plan in your browser. Files stay on your computer.
+
+[Try the 192-unit example](https://cartonweave.anchunking.chatgpt.site/en?src=github#demo) · [Open the checker](https://cartonweave.anchunking.chatgpt.site/en?src=github) · [Download the offline edition](https://github.com/anchunking-star/cartonweave/releases/latest) · [中文介绍](README.zh-CN.md)
+
+![Example report showing two overages and two shortages](docs/example-en.png)
+
+## What the example reveals
+
+Two orders contain 192 T-shirts and accessories. The warehouse packed 192. Even a pivot by SKU passes. For PO-814, two size S shirts are missing and two M shirts are extra. PO-927 has the opposite discrepancy. The checker shows each difference and the source rows. The demo uses fictional data.
+
+| Order | SKU | Ordered | Packed | Variance |
+| --- | --- | ---: | ---: | ---: |
+| PO-814 | TEE-S | 48 | 46 | −2 |
+| PO-814 | TEE-M | 48 | 50 | +2 |
+| PO-927 | TEE-S | 22 | 24 | +2 |
+| PO-927 | TEE-M | 26 | 24 | −2 |
+| PO-927 | 00104 | 48 | 48 | 0 |
+
+The 8 cartons include 6 mixed cartons. Counting the gross weight on every line gives 112 kg, while counting it once per box gives **62 kg**. The volume is 0.4176 m³.
+
+## Check a shipment
+
+1. Open a [sample workbook](docs/CartonWeave-sample-en.xlsx) or use your own. The packing sheet needs carton, SKU and quantity. Add PO, carton gross and net weight in kg, and length, width and height in cm if available.
+2. Select an XLSX, CSV or TSV, or paste a range from your spreadsheet with headers. Review field assignments. A workbook with sheets named Packing and Order can be loaded once.
+3. Add the order sheet. Its minimum fields are SKU and ordered units. Match PO on both sides to prevent cross-order cancellation. Map carton IDs on the order side to check specific boxes. Without an order you get a packing summary.
+4. Check discrepancies, inspect the carton matrix and export a static Excel snapshot. The worksheet names and header labels follow the selected language.
+
+### Input rules
+
+- One shipment at a time. One physical carton has one ID. Repeat that ID on separate SKU rows. Prefix IDs if different shipments number their cartons independently.
+- `C001~C003` represents three cartons. Choose **Per carton** or **Split total**. Uneven splits need separate lines. Use literal mode for codes that look like ranges.
+- Quantities are positive whole units. The tool does not convert dozens, cases or weights into pieces. Measurements describe each whole carton. A conflicting measurement prevents a clean report.
+- IDs retain leading zeros and case. Format IDs as text before entering them in Excel. Remove subtotal rows and fill any merged labels. Totals cannot restore rounded IDs or detect unlisted cartons.
+- Formula results come from the last saved calculation. Use recalculated values from a trusted file. The reader does not execute spreadsheet code, connect to marketplaces or modify the original.
+- Limit per input: 10 MiB, 25,000 rows, 300 columns and 300,000 nonempty cells. Expanded data is capped at 50,000 lines combined and 20,000 cartons. The matrix is omitted over 290 boxes, 180,000 matrix positions or 40,000 packing lines. The expanded list is still available.
+- Review the goods and the required buyer format before using any report. This is an independent checking tool. It makes no submission to a carrier, customs office or seller account.
+
+## Offline use and privacy
+
+Download one HTML file from [Releases](https://github.com/anchunking-star/cartonweave/releases/latest). Open it in a recent Chrome or Edge browser. Examples and spreadsheet support are included. No installation, account, network access or CDN is required. After download, you can disconnect before opening it. The browser does not persist your shipment in local storage.
+
+The [hosted version](https://cartonweave.anchunking.chatgpt.site/en?src=github) also offers optional estimates for adapting an Excel layout. The free checker has no paid unlocks. Only preset selections go into a request. No original workbook or contact details are requested.
+
+For feedback, [open an issue](https://github.com/anchunking-star/cartonweave/issues/new/choose) using a small fictional example. Issues are public. Do not post real shipments, customer names, credentials or private request codes.
+
+## Build and tests
+
+The source here builds the standalone edition. Node 20+ can rebuild both language files with `node build.mjs`. No runtime packages are needed. Use Node 22.15+ for the tests.
+
+```sh
+node --test tests/matching.test.cjs tests/writer.test.cjs
+node --test tests/reader.test.cjs
+```
+
+Reader tests require Playwright available to Node and a local Chrome browser. Set `CW_BROWSER=msedge` for Edge. Set `CWWRITER_STRESS=1` to include the one-million-cell export test.
+
+The application, documentation and tests were developed with OpenAI Codex. The example is synthetic. Test results do not measure customer adoption.

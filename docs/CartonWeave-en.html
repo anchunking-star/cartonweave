@@ -1,0 +1,2490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#00765f">
+  <title>Packing list checker for mixed cartons and POs | CartonWeave</title>
+  <meta name="description" content="Compare a packing list to POs or a box plan. Catch shortages and misplaced SKUs, count each box once and export an Excel report. No file upload or login.">
+  <meta property="og:title" content="Packing list checker for mixed cartons and POs | CartonWeave">
+  <meta property="og:description" content="Compare a packing list to POs or a box plan. Catch shortages and misplaced SKUs, count each box once and export an Excel report. No file upload or login.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2238%22%20viewBox%3D%220%200%2036%2038%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M18%201%2034%209.6%2018%2018%202%209.6z%22%20fill%3D%22%2311ab87%22%2F%3E%3Cpath%20d%3D%22M2%2012.5%2016.6%2020v16.8L2%2028.5z%22%20fill%3D%22%23103f3d%22%2F%3E%3Cpath%20d%3D%22M19.4%2020%2034%2012.5v6l-14.6%207.8z%22%20fill%3D%22%2319c79b%22%2F%3E%3Cpath%20d%3D%22M19.4%2029.5%2034%2021.7v6.8l-14.6%208.3z%22%20fill%3D%22%23087e6b%22%2F%3E%3Cpath%20d%3D%22M9.3%205.7%2025%2014%22%20stroke%3D%22%23f7fffd%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E">
+
+  <style>:root{
+  --ink:#102f32;--body:#354f52;--muted:#536d70;--pale:#f4f8f7;--line:#dce6e4;--accent:#00765f;--dark:#005e4d;--mint:#dff4ed;--paper:#fff;
+  --red:#af3924;--amber:#914915;--warm:#fff4e7;--r:18px;--shade:0 1px 2px #14343104,0 8px 28px #173f3906;
+  font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  color:var(--ink);background:#f5f8f7;font-synthesis:none;font-size:100%;line-height:1.55;scroll-behavior:smooth;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,figure,fieldset{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer;touch-action:manipulation}
+button{border:0;background:transparent;padding:0}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #109f86;outline-offset:3px}
+main:focus,h1:focus{outline:none}
+h1,h2,h3{font-weight:690;line-height:1.25;letter-spacing:-.028em}
+h1{font-size:clamp(2.15rem,3.5vw,2.68rem);letter-spacing:-.045em}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:.004em}
+h2{font-size:1.16rem}h3{font-size:1rem}
+p{color:var(--muted)}
+.ico{flex:none;vertical-align:middle;display:inline-block}
+.frame{width:min(calc(100% - 112px),1120px);margin:auto}
+.skip{position:absolute;top:-100px;padding:10px 24px;background:white;z-index:3}
+.skip:focus{top:0}
+.nav{background:white;border-bottom:1px solid var(--line)}
+.navin,.brand,nav,.btn,.text-link,.card-head,.qty,.segment,.under,.drop,.sample,.service-bar,.footlinks,footer,.dialog-top,.dialog-actions,.selector,.group,.results-head,.result-toolbar,.tools,.pages,.tag,.mini,.result-warning,.file-head,.fileinfo,.msg,.tablist,.notice{display:flex;align-items:center}
+.navin,.card-head,.service-bar,footer,.dialog-top,.results-head,.result-toolbar,.file-head,.pages{justify-content:space-between}
+.navin{height:76px;gap:12px}
+.brand{gap:10px;color:var(--ink);font-size:1.38rem;letter-spacing:-.055em;font-weight:750;line-height:1}
+.brand:hover{text-decoration:none}
+nav{gap:24px}
+.btn,.text-link,.footlinks a{gap:8px;font-weight:570;font-size:.925rem;justify-content:center;white-space:nowrap;line-height:1.35}
+.btn{border:1px solid transparent;min-height:42px;border-radius:10px;padding:9px 16px;transition:color .15s,background .15s,border-color .15s,box-shadow .15s}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{cursor:not-allowed}
+.primary{background:var(--accent);color:white;box-shadow:0 1px 2px #02524221}
+.primary:hover:not(:disabled){background:var(--dark)}
+.outline{background:white;border-color:#c8dbd6;color:#15554b}
+.outline:hover:not(:disabled){background:#f6fffb;border-color:#89bcb0}
+.btn.small{min-height:38px;padding:8px 14px}
+.btn.flat,.text-link{min-height:34px;padding:2px 0;border:0;border-radius:5px;color:var(--body);background:transparent}
+.btn.flat:hover,.text-link:hover,.btn.green{color:var(--accent)}
+.btn.soft{color:var(--muted)}
+.btn.green:hover{text-decoration:underline;text-underline-offset:4px}
+.btn.icon-only{width:36px;min-height:36px;padding:0;color:var(--muted)}
+.btn.icon-only:hover{background:#ecf3f1;color:#163b39}
+.btn.contact{color:var(--dark);border-color:#b3d3c9}
+main.frame{padding-top:42px}
+.lead{margin:10px 0 26px}
+.lead p{font-size:1.03rem}
+.entry-panel{padding:26px 28px 23px;background:white;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shade)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{position:relative;min-width:0}
+.card-head{margin-bottom:13px;gap:8px;min-height:36px}
+.card h2{display:flex;gap:9px;align-items:center}
+.card h2 .ico{color:#346c63}
+.opt{font-size:.78rem;color:var(--muted);font-weight:500;letter-spacing:.005em;background:#edf2f1;border-radius:6px;padding:4px 7px}
+.drop,.loaded{border-radius:13px;min-height:209px;text-align:center;margin:0;width:100%}
+.drop{border:1.6px dashed #b8cfca;flex-direction:column;justify-content:center;background:#f9fcfb;padding:20px 10px;outline-offset:2px;transition:background .18s,border-color .18s}
+.drop:hover,.data-area.hover .drop,.data-area.hover .loaded{border-color:#15977a;background:#ecfaf6}
+.dropicon{width:48px;height:48px;background:#e2f3ed;color:var(--accent);border-radius:14px;display:grid;place-items:center;margin-bottom:12px}
+.drop-title{font-size:1.025rem;color:#2d484b;font-weight:520}
+.drop-title b{color:#00775d;font-weight:650}
+.drop-hint{color:var(--muted);font-size:.91rem;margin-top:4px}
+.drop-formats,.meta{color:#627779;font-size:.815rem}
+.drop-formats{margin-top:9px}
+.drop-formats i{display:inline-block;width:1px;height:10px;background:#bccdca;margin:0 7px}
+.control-strip{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #e4ecea;padding-top:22px;margin-top:26px}
+.qty{gap:14px;font-size:.94rem;color:var(--body)}
+.segment{background:#eef3f2;padding:4px;border-radius:10px;gap:3px}
+.btn.seg{padding:7px 15px;min-height:34px;border-radius:7px;color:#577173;font-weight:520;font-size:.9rem}
+.btn.seg[aria-pressed="true"]{background:white;color:var(--dark);box-shadow:0 1px 4px #06372c21;font-weight:640}
+.qty .soft{margin-left:6px}
+.start{min-height:48px;padding:12px 25px;font-size:1.02rem;min-width:173px;gap:10px}
+.under{gap:15px;min-height:36px;margin:9px 0 20px 2px;flex-wrap:wrap}
+.under .text-link,.under .btn,.under .text-link:hover{font-size:.875rem;font-weight:480;color:var(--muted);gap:7px}
+.under .text-link .ico{color:var(--accent)}
+.under .text-link:hover,.under .btn:hover{color:var(--accent)}
+.under-dot{font-size:.82rem;color:#b1c4c2}
+.grow{flex:1}
+.sample{border:1px solid #d4e9e2;background:#e7f5f0;padding:13px 32px 13px 18px;gap:24px;border-radius:var(--r);position:relative;overflow:hidden}
+.parcel-art{width:169px;flex:none}
+.sample-text{flex:1}
+.sample h2{font-size:1.23rem;font-weight:675}
+.sample p,.service-bar p{font-size:.94rem;color:#476761;margin-top:6px}
+.sample .demo-btn{min-width:124px;min-height:44px;border-color:#bad7ce}
+.service-bar{margin:24px 0 0;padding:20px 2px;gap:24px}
+.service-bar strong{font-size:1rem}
+.service-bar p{color:var(--muted);margin-top:4px}
+.guide{margin:16px 0;border-top:1px solid var(--line)}
+.guide summary{padding:18px 1px;font-weight:585;display:flex;align-items:center;justify-content:space-between;list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open] summary .ico{transform:rotate(180deg)}
+.guide-text{max-width:76ch;margin-bottom:22px}
+.guide-text h3,.dialog-body h3{margin-top:18px;margin-bottom:5px}
+.guide-text h3:first-child,.dialog-body h3:first-child{margin-top:0}
+.guide-text p,.dialog-body p{font-size:.96rem;line-height:1.72}
+footer.frame{padding:22px 0 34px;border-top:1px solid var(--line);gap:16px;color:var(--muted)}
+.foot-name{font-weight:650;font-size:.89rem}
+.foot-name span{font-weight:400;margin-left:6px}
+.footlinks{gap:22px;flex-wrap:wrap}
+.footlinks a,.footlinks .btn{display:inline-flex;font-weight:475;font-size:.88rem;color:var(--muted)}
+.footlinks a:hover{color:var(--accent)}
+/* Input state and dialogs */
+.loaded{background:#f8fbfa;border:1px solid #cfe2db;padding:18px 18px 14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.file-head,.fileinfo,.group,.mini,.tools,.tag,.pages{gap:9px}
+.fileinfo{min-width:0;font-size:.99rem}
+.fileinfo strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.fileinfo .file-name{min-width:0}
+.fileinfo .ico,.mini.good .ico{color:var(--accent)}
+.mini{align-items:flex-start;font-size:.89rem;color:var(--body)}
+.mini .ico{margin-top:2px}
+.mini.bad{color:var(--amber)}
+.msg{gap:9px}
+.err,.notice{border-radius:10px;font-size:.92rem;margin-top:14px;padding:10px 13px;line-height:1.51;overflow-wrap:anywhere;white-space:pre-line}
+.err{color:#a13527;background:#fff0ea}
+.notice{background:var(--warm);color:var(--amber);gap:10px;align-items:flex-start}
+.notice .ico{margin-top:2px}
+.notice.neutral{background:#ecf5f2;color:#285d56}
+.error-text{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:13px 22px;background:#163f3e;color:white;max-width:min(560px,94vw);width:max-content;font-size:.95rem;z-index:4;border-radius:12px;box-shadow:0 8px 28px #0f37332e}
+dialog{border:0;outline:0;padding:0;color:var(--ink);background:none;max-width:calc(100vw - 26px);max-height:none;border-radius:18px;box-shadow:0 25px 80px #0a282734}
+dialog::backdrop{background:#0a2d2d66;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-card{background:white;width:min(590px,calc(100vw - 26px));max-height:90vh;max-height:90dvh;display:flex;flex-direction:column}
+.dialog-card.wide{width:min(816px,calc(100vw - 26px))}
+.dialog-top,.dialog-actions{padding:17px 24px;gap:12px}
+.dialog-top{border-bottom:1px solid var(--line)}
+.dialog-top h2{font-size:1.23rem}
+.dialog-actions{justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line)}
+.dialog-body{padding:21px 24px;overflow:auto;overscroll-behavior:contain}
+.dialog-body ul{padding-left:1.2em;color:var(--muted)}
+.dialog-body li{margin-bottom:7px}
+.dialog-body .entry{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:.91rem;color:var(--body);font-weight:570}
+input:not([type=checkbox],[type=radio]),textarea,select{display:block;max-width:100%;border:1px solid #c8d8d6;border-radius:9px;background:white;padding:10px 12px;line-height:1.45;outline-offset:1px;font-size:1rem}
+textarea{margin-top:15px;resize:vertical;min-height:145px;width:100%;white-space:pre;tab-size:12;font-family:ui-monospace,monospace}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:17px;height:17px;flex:none}
+.selector{position:relative;min-width:0;max-width:100%}
+select{width:100%;appearance:none;padding:10px 35px 10px 11px;color:var(--ink);font-weight:500}
+.selector .ico{position:absolute;right:12px;pointer-events:none}
+.checkfield{display:flex;align-items:flex-start;gap:9px;cursor:pointer;margin:15px 0}
+.checkfield small,.dialog-body small{display:block;color:var(--muted);font-size:.88rem;margin-top:3px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.first-col{grid-column:1/-1}
+.required{color:var(--red)}
+.dialog-body .group{flex-wrap:wrap}
+.tight{margin-top:12px}
+.code{font:550 1.05rem ui-monospace,Consolas,monospace;display:block;background:var(--pale);padding:14px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere;user-select:all;margin:12px 0}
+#print{display:none}
+
+/* Reconciliation, tables and the narrow screen layout */
+.lead{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.quick-demo{display:none}
+@media(max-height:835px),(max-width:760px){.quick-demo{display:inline-flex}}
+@media(max-width:760px){.lead{align-items:start;display:block}.quick-demo{margin:2px 0 -6px;font-size:.9rem}.lead p{max-width:90%}}
+.active-set{box-shadow:inset 0 -2px var(--accent)}
+.other-tab{margin-bottom:8px}
+.other-tab+.drop{min-height:163px}
+.results-head{margin:16px 0 24px;gap:14px;flex-wrap:wrap}
+.filetitles{min-width:0;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.filetitles>span{max-width:min(520px,89vw);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.demo-tag{background:#e0f3ed;color:#135949;display:inline-flex;padding:2px 10px;border-radius:8px;gap:14px;align-items:center}
+.demo-tag .btn{font-size:.86rem;text-decoration:underline;text-underline-offset:3px}
+.tools{flex-wrap:wrap}
+.report-card{background:white;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shade);overflow:hidden}
+.result-warning{padding:19px 24px;gap:14px;background:#e3f5ee;color:var(--dark)}
+.result-warning .ico{align-self:flex-start}
+.result-warning h2{font-size:1.15rem}
+.result-warning p{font-size:.935rem;margin-top:4px;color:inherit}
+.result-warning.review,.result-warning.diff{background:var(--warm);color:var(--amber)}
+.result-warning.error{background:#fff0ed;color:var(--red)}
+.statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:25px 0}
+.bigstat{padding:0 12px 0 30px}
+.bigstat+.bigstat{border-left:1px solid var(--line)}
+.bigstat div{color:var(--muted);font-size:.89rem}
+.bigstat strong{font-weight:660;letter-spacing:-.04em;line-height:1.25;font-size:1.95rem;display:block;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.short{color:#b83f25}.over{color:#92500c}
+.matched{color:#166852}
+.metr{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;border-top:1px solid #ebf0ef;margin:0 28px;padding:16px 0}
+.met{color:var(--muted);font-size:.885rem;display:flex;gap:8px;align-items:center}
+.met b{font-weight:630;color:#224543}
+.report-table{margin-top:22px}
+.tablist{overflow-x:auto;border-bottom:1px solid var(--line);padding:0 18px;gap:12px}
+.tab{border-radius:0;padding:17px 10px 14px;border-bottom:3px solid transparent;color:var(--muted);font-size:.97rem;font-weight:550}
+.tab[aria-pressed="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:660}
+.result-toolbar,.pages{padding:14px 24px;flex-wrap:wrap;gap:10px}
+.search{display:flex;align-items:center;position:relative;min-width:0}
+.search .ico{position:absolute;left:12px;color:var(--muted)}
+.search input[type=search]{padding:9px 10px 9px 38px;width:285px;font-size:.92rem}
+.result-toolbar .checkfield{margin:0;font-size:.92rem}
+.pages{color:var(--muted);font-size:.89rem}
+.tbl-wrap{overflow:auto;max-height:61vh}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-size:.91rem;line-height:1.4}
+th,td{padding:13px 17px;border-bottom:1px solid #e4ecea;white-space:nowrap}
+th{font-weight:620;color:#385654;background:#f0f6f4;position:sticky;top:0;z-index:1}
+td{color:var(--body);max-width:360px;white-space:normal;overflow-wrap:anywhere;min-width:80px}
+td:first-child,th:first-child{padding-left:25px}
+td.num{font-variant-numeric:tabular-nums}
+td.long{min-width:300px;max-width:none}
+tbody tr:hover td{background:#f8fbfa}
+.small-table{border:1px solid var(--line);border-radius:8px}
+.small-table th,.small-table td,.small-table td:first-child,.small-table th:first-child{font-size:.87rem;padding:8px 12px;white-space:nowrap;max-width:none}
+.small-table tr:last-child td{border-bottom:0}
+.pill{display:inline-block;white-space:nowrap;font-size:.85rem;padding:3px 8px;font-weight:625;border-radius:7px}
+.pill.short{background:#fff0ec}
+.pill.over{background:#fff4df}
+.pill.matched{background:#e6f6f0}
+td.over,td.short{font-weight:670}
+.no-data{padding:32px;text-align:center}
+@media(min-width:1550px){
+  .frame{width:1190px}main.frame{padding-top:54px}
+  .drop,.loaded{min-height:238px}.sample{padding-block:22px}
+}
+@media(max-width:1080px){
+  .frame{width:calc(100% - 64px)}nav{gap:18px}
+  .entry-panel{padding:20px}.pair{gap:20px}
+  .card h2{font-size:1.09rem}.btn.paste{font-size:.9rem}
+  .sample{padding:16px 24px 16px 12px;gap:16px}.parcel-art{width:138px}
+  .qty{gap:10px}.qty .soft{margin-left:0}
+  .btn.start{min-width:142px;padding:11px 18px}
+}
+@media(max-width:900px){
+  .navin{height:68px}.frame{width:calc(100% - 44px)}
+  .no-xs{display:none}.card h2 .ico{display:none}
+  .card h2{font-size:1rem;gap:5px}.opt{padding:3px 5px}
+  .btn.paste .ico{display:none}.qty{flex-wrap:wrap}.control-strip{gap:14px}
+  .btn.seg{padding:7px 11px}.drop-hint{font-size:.86rem}
+  .sample{padding:17px;gap:14px}.sample h2{font-size:1.09rem}
+  .bigstat{padding-left:19px}.bigstat strong{font-size:1.72rem}
+  .metr{margin:0 18px;gap:10px 18px}
+}
+@media(max-width:760px){
+  .frame{width:calc(100% - 36px)}main.frame{padding-top:28px}
+  h1{font-size:1.95rem}.lead{margin:8px 0 18px}.lead p{font-size:.96rem}
+  .brand{font-size:1.14rem;gap:6px}.brand svg{width:29px;height:31px}
+  .navin{height:62px}nav{gap:15px}.btn.contact{font-size:.87rem;padding:7px 10px}
+  .btn.language .ico{display:none}.btn.nav-help{font-size:0;gap:0}.btn.nav-help svg{width:21px;height:21px}
+  .pair{grid-template-columns:minmax(0,1fr);gap:17px}
+  .card-head{margin-bottom:8px;min-height:30px}
+  .card h2{font-size:1.07rem;gap:8px}.card h2 .ico,.btn.paste .ico{display:inline-block}
+  .drop{min-height:132px;padding:13px 8px}.dropicon{width:32px;height:32px;margin-bottom:5px;border-radius:9px}
+  .dropicon .ico{width:20px;height:20px}.drop-formats{font-size:.78rem;margin-top:5px}
+  .drop-hint{margin-top:2px}.loaded{min-height:142px;padding:14px}.drop-title{font-size:1rem}
+  .other-tab+.drop{min-height:130px}
+  .entry-panel{padding:16px;border-radius:16px}
+  .control-strip{flex-direction:column;align-items:stretch;margin-top:18px;padding-top:16px;gap:15px}
+  .qty{gap:8px;justify-content:space-between}.qty>span{font-size:.88rem}
+  .btn.seg,.qty .soft{font-size:.86rem}.btn.seg{padding:6px 10px;min-height:32px}
+  .qty .soft{gap:4px}.btn.start{width:100%}
+  .sample{display:grid;grid-template-columns:88px 1fr;gap:6px 14px;padding:18px}
+  .parcel-art{width:100px;grid-row:span 2;align-self:center;margin-left:-9px}
+  .sample p,.service-bar p{font-size:.9rem}
+  .demo-btn{justify-self:start;margin-top:5px}
+  .under{gap:4px 10px;margin:8px 0 16px}
+  .under .btn,.under .text-link{font-size:.82rem;gap:4px}
+  .service-bar{display:block;margin-top:6px}
+  .service-bar .outline{margin-top:10px}.guide{margin-top:0}
+  footer.frame,.footlinks{gap:10px 16px;flex-wrap:wrap}
+  .foot-name{width:100%}
+  .dialog-actions,.dialog-top,.dialog-body{padding:15px 17px}
+  .map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .results-head{margin:10px 0 14px;gap:12px}.filetitles>span{width:100%}
+  .results-head .tools{gap:7px}.tools .btn{padding:10px 12px;font-size:.88rem}
+  .result-warning{padding:15px 13px;gap:9px}.result-warning p{font-size:.88rem}
+  .statgrid{grid-template-columns:1fr 1fr;gap:14px 0;padding:17px 0}
+  .bigstat:nth-child(3){border-left:none}
+  .metr{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .met{font-size:.835rem;flex-wrap:wrap;gap:4px 7px}
+  .tablist{padding:0 10px;gap:7px}.tab{font-size:.89rem;padding:13px 7px}
+  .result-toolbar,.pages{padding:12px 16px}
+  .search{width:100%}.search input[type=search]{width:100%}
+  th,td{padding:11px 12px}
+  th:first-child,td:first-child{padding-left:14px}
+  .report-table{margin-top:16px}
+}
+@media(max-width:480px){
+  nav{gap:12px}.navin{gap:6px}.language{font-size:.875rem}
+  html[lang=en] .nav-help{display:none}
+  .frame{width:calc(100% - 28px)}
+  .navin .contact{font-size:.8rem;white-space:normal;line-height:1.15;max-width:92px}
+  html[lang=en] .card h2>.ico,html[lang=en] .paste .ico{display:none}
+  html[lang=en] .card h2{font-size:1rem}
+  .btn.paste{font-size:.85rem}
+  .qty .soft{font-size:0;gap:0}
+  .qty .soft .ico{width:20px;height:20px}
+  html[lang=en] .qty>span{width:100%}
+  .segment{gap:0}.btn.seg{padding:7px 9px}
+  .under .grow{display:none}.under-dot{display:none}
+  .sample{grid-template-columns:66px 1fr;gap:7px 10px;padding:15px}
+  .parcel-art{width:80px;grid-row:auto}
+  .sample .demo-btn{grid-column:1/-1;width:100%}
+  .form-grid{gap:11px}.form-grid:not(.map-grid){grid-template-columns:minmax(0,1fr)}
+  .tools .btn{font-size:.83rem;padding:9px 11px;gap:5px}
+  .dialog-top h2{font-size:1.1rem}.dialog-actions{gap:9px}
+  .dialog-actions .btn{font-size:.9rem;padding:8px 12px}
+}
+@media(max-width:375px){
+  .btn.paste .ico,.card h2>.ico,.nav-help{display:none}
+  .brand{font-size:1rem}.brand svg{width:24px}nav{gap:8px}
+  .qty>span{width:100%}.under .text-link,.under .btn{font-size:.78rem}
+  .form-grid.map-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@page{size:A4 landscape;margin:11mm}
+@media print{
+  .print-mode>*:not(#print){display:none!important}
+  .print-mode #print{display:block}
+  :root,body{background:white;color:black}#print h1{font-size:17pt}
+  #print p{margin:5mm 0;font-size:10pt}
+  #print td,#print th,#print .pill{padding:5pt 4pt;font-size:9pt;position:static;color:black;min-width:0;overflow-wrap:anywhere;white-space:normal}
+  #print table{table-layout:fixed}
+  #print tr{break-inside:avoid}
+  #print th{border-bottom:1pt solid #333}
+  #print tr:last-child td{border-bottom:1pt solid #333}
+  .nav,.skip,footer,.guide,.tools,.under,#service{display:none!important}
+  .tbl-wrap{max-height:none;overflow:visible}
+}
+
+</style>
+</head>
+<body id="top">
+  <noscript>Enable JavaScript for local spreadsheet checks.</noscript>
+  <a class="skip" href="#main">Skip to workspace</a>
+    <header class="nav"><div class="frame navin">
+      <a class="brand" href="#top" data-act="top"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="38" viewBox="0 0 36 38" fill="none" aria-hidden="true"><path d="M18 1 34 9.6 18 18 2 9.6z" fill="#11ab87"/><path d="M2 12.5 16.6 20v16.8L2 28.5z" fill="#103f3d"/><path d="M19.4 20 34 12.5v6l-14.6 7.8z" fill="#19c79b"/><path d="M19.4 29.5 34 21.7v6.8l-14.6 8.3z" fill="#087e6b"/><path d="M9.3 5.7 25 14" stroke="#f7fffd" stroke-width="2.2"/></svg><span>CartonWeave</span></a>
+      <nav aria-label="Main navigation"><button type="button" data-act="help" class="btn flat nav-help" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 5 2c-1.4 1.2-2 1.2-2 3m0 3h.05"/></svg>How to use</button><button type="button" data-act="sample-file" class="btn flat no-xs" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Sample XLSX</button><button type="button" data-act="language" class="btn flat language" lang="zh"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M3 12h18 M12 3Q5 12 12 21Q19 12 12 3"/></svg>中文</button></nav>
+    </div></header>
+    <main id="main" class="frame" tabindex="-1">
+      <h1 id="headline" tabindex="-1">Packing list checker</h1>
+      <div id="inputs">
+        <div class="lead">
+        <p>Match packed quantities to each PO and SKU. Count each carton’s weight and volume once.</p>
+        <button type="button" data-act="demo" class="btn flat green quick-demo" id="quick-demo"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M7 4l12 8-12 8z"/></svg>Try example</button>
+        </div>
+        <div class="entry-panel">
+          <div class="pair">
+          <section class="card" aria-labelledby="title-pack">
+            <div class="card-head"><h2 id="title-pack"><svg width="22" height="22" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>Packing list</h2>
+              <button type="button" data-act="paste-pack" class="btn flat green paste" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M9 5H5v16h14V5h-4 M9 3h6v5H9zM9 12h6m-6 4h4"/></svg>Paste data</button>
+            </div>
+            <div id="area-pack" class="data-area"><button type="button" class="drop" data-act="file-pack" data-drop="pack" aria-label="Select a packing list">
+    <span class="dropicon"><svg width="25" height="25" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></span>
+    <span class="drop-title"><b>Choose a file</b> or drop it here</span>
+    <span class="drop-hint">Carton ID, SKU, quantity</span>
+    <span class="drop-formats">XLSX, CSV, TSV <i></i> 10 MB max</span>
+  </button></div>
+            <input type="file" id="file-pack" accept=".xlsx,.csv,.tsv,.txt" hidden>
+          </section><section class="card" aria-labelledby="title-order">
+            <div class="card-head"><h2 id="title-order"><svg width="22" height="22" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6M9 12h6M9 16h3"/></svg>Order or box plan<span class="opt">Optional</span></h2>
+              <button type="button" data-act="paste-order" class="btn flat green paste" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M9 5H5v16h14V5h-4 M9 3h6v5H9zM9 12h6m-6 4h4"/></svg>Paste data</button>
+            </div>
+            <div id="area-order" class="data-area"><button type="button" class="drop" data-act="file-order" data-drop="order" aria-label="Select an order">
+    <span class="dropicon"><svg width="25" height="25" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M6 3h8l5 5v13H5V3h1 M14 3v6h5 M8 13h8M8 17h8 M12 13v4"/></svg></span>
+    <span class="drop-title"><b>Choose a file</b> or drop it here</span>
+    <span class="drop-hint">SKU, ordered quantity, optional PO or carton</span>
+    <span class="drop-formats">XLSX, CSV, TSV <i></i> 10 MB max</span>
+  </button></div>
+            <input type="file" id="file-order" accept=".xlsx,.csv,.tsv,.txt" hidden>
+          </section>
+          </div>
+          <div class="control-strip"><div class="qty"><span id="qtylabel">Range quantities</span>
+          <div class="segment" role="group" aria-labelledby="qtylabel"><button type="button" data-act="each" class="btn seg" aria-pressed="true">Per carton</button><button type="button" data-act="total" class="btn seg" aria-pressed="false">Split total</button></div>
+          <button type="button" data-act="rules" class="btn flat soft" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 6h3m4 0h9M4 12h10m4 0h2M4 18h5m4 0h7M7 4h4v4H7zM14 10h4v4h-4zM9 16h4v4H9z"/></svg>Settings</button></div>
+          <button type="button" data-act="run" class="btn primary start" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M5 12l4 4L19 6"/></svg>Check packing list</button></div>
+          <div id="in-error" class="err" role="alert" hidden></div>
+        </div>
+        <div class="under"><button type="button" class="text-link" data-act="privacy"><svg width="15" height="15" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M6 10h12a1 1 0 0 1 1 1v9H5v-9a1 1 0 0 1 1-1M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg>Files stay on your device</button><span class="under-dot">/</span>
+          <button type="button" data-act="sample-file" class="btn flat green" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download sample workbook</button>
+          <span class="grow"></span><button type="button" data-act="clear" class="btn flat soft" hidden id="clear"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13M10 10v7M14 10v7"/></svg>Clear all</button>
+        </div>
+        <aside class="sample" id="demo">
+          <svg viewBox="0 0 204 128" fill="none" aria-hidden="true" class="parcel-art">
+    <path d="M8 85 110 41 196 86 92 127Z" fill="#ceebe5"/><path d="M18 92 101 58 177 91 96 125Z" fill="#b7dfd6"/>
+    <g stroke="#8fc3b9" stroke-linejoin="round"><path d="M5 59 59 34 102 54M122 115l72-30-21-10M32 110l23 11" stroke-dasharray="4 5"/></g>
+    <path d="M46 45 100 20 151 43 96 70z" fill="#f4c584"/><path d="M46 45 96 69v49L46 93z" fill="#d79750"/><path d="M96 69 151 43v50l-55 25z" fill="#e6aa64"/>
+    <path d="M68 34.8 79 29.7 130 53l-11 5.4Z" fill="#fff0d2"/><path d="M119 58.2 130 53v15l-11 5.4z" fill="#ffe1af"/><path d="M51 74l17 8v11l-17-8z" fill="#fbebd5"/>
+    <path d="M55 79v5m3-3v5m3-4v5m3-3v5" stroke="#815b35" stroke-width="1.8"/>
+    <path d="M17 62 45 49 74 63 46 77z" fill="#5dceac"/><path d="M17 62 46 76v28L17 90z" fill="#118c79"/><path d="M46 76 74 63v27l-28 14z" fill="#20ab90"/>
+    <path d="M28 57 34 54 63 68l-6 3z" fill="#c9fae9"/><path d="M57 71 63 68v8l-6 3z" fill="#b4eddc"/>
+    <g transform="translate(133 12) rotate(9 22 31)"><rect width="49" height="63" rx="5" x="1" y="4" fill="#004939" opacity=".19"/><rect width="49" height="63" rx="5" fill="white" stroke="#95cec0"/><path d="M10 15h18" stroke="#174744" stroke-width="3" stroke-linecap="round"/><path stroke="#a9d3c7" stroke-width="3" stroke-linecap="round" d="M20 26h18m-18 10h12m-12 10h16"/><path d="m9 26 2 2 4-5m-6 13 2 2 4-5" stroke="#079679" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m10 45 4 4m0-4-4 4" stroke="#df6835" stroke-width="2" stroke-linecap="round"/></g>
+    <circle cx="148" cy="84" r="19" fill="#064d43" stroke="#e7faf4" stroke-width="3"/><path d="m140 84 5 5 10-11" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 18v13M45.5 24.5h13M185 97v9m-4.5-4.5h9" stroke="#25aa90" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="sample-text"><h2>192 ordered. 192 packed. What’s off?</h2>
+          <p>Try two purchase orders and eight cartons. Find four differences that cancel out in the totals.</p></div>
+          <button type="button" data-act="demo" class="btn outline demo-btn" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M7 4l12 8-12 8z"/></svg>Try the example</button>
+        </aside>
+      </div>
+      <section id="results" aria-label="Reconciliation report" hidden></section>
+      <section id="service"></section>
+      <details class="guide" id="guide">
+        <summary>What columns do I need?<svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="guide-text"><h3>Packing list</h3><p>Start with headers. Enter a carton ID, SKU and positive unit count per row. Repeat the carton ID for mixed SKUs. Optionally add a PO, gross and net kg per carton, length, width and height in cm.</p><h3>Carton ranges</h3><p>C001~C003 means three cartons. At 12 units per carton the line holds 36 units. If the row says 36, choose Split total. Enter uneven splits separately. Use literal IDs in Settings for hyphenated labels.</p><h3>Order or box plan</h3><p>Include SKU and ordered quantity. With PO on both sheets, checks use PO and SKU. Include carton IDs on the plan to compare individual boxes too. Without a plan, only the packing list is summarized and checked.</p><h3>Mixed cartons</h3><p>Use a unique ID for each physical carton in a shipment. Enter the same gross weight on each line or enter it once. Conflicts are flagged. Add prefixes if different shipments reuse carton IDs. Quantities always add up across lines.</p><h3>Identifiers and limits</h3><p>Matching trims outer spaces and preserves case and leading zeros. Store IDs as text in Excel. Remove subtotals and fill merged cells. Each input supports 25,000 rows, 300 columns and 300,000 nonempty cells. After expansion, the combined limit is 50,000 rows and 20,000 cartons.</p><h3>Report</h3><p>The Excel report is a snapshot. Originals are unchanged. Variance equals packed minus ordered. A positive value is over, a negative value is short. Verify against physical goods and buyer requirements.</p></div>
+      </details>
+    </main>
+    <footer class="frame"><div class="foot-name">CartonWeave <span>v1.0</span></div><div class="footlinks">
+
+
+      <button type="button" data-act="privacy" class="btn flat" >Privacy</button>
+      <a href="https://github.com/anchunking-star/cartonweave" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/anchunking-star/cartonweave/issues/new/choose" target="_blank" rel="noopener noreferrer">Feedback</a>
+    </div></footer>
+    <dialog id="dialog" aria-labelledby="d-title"></dialog>
+    <div id="toast" class="toast" role="status" hidden></div><div id="print"></div>
+  <script>// Text import, header recognition and column mapping. No files leave the page.
+const CWImport = (() => {
+  const labels = {
+    po: ['采购单号','PO'], box: ['箱号','Carton ID'], sku:['商品编码','SKU'],
+    qty:['数量','Quantity'], unit:['计量单位','Unit / UOM'],
+    gross:['单箱毛重 kg','Gross kg / box'], net:['单箱净重 kg','Net kg / box'],
+    l:['长 cm','Length cm'], w:['宽 cm','Width cm'], h:['高 cm','Height cm'],
+  };
+  const aliases = {
+    po:'po|po no|po number|PO#|p/o|p.o. no.|po id|po ref|po num|po nbr|customer po|customer po no|customer po number|buyer po|order|order id|order no|order number|purchase order|purchase order id|purchase order number|purchase order no|客户订单|客户订单号|客户订单编号|客户单号|客户PO|客户PO号|客户PO编号|客户采购单号|客户采购订单号|买方PO|单号|订单|订单编号|订单号|订单号码|采购单|采购单号|采购单编号|采购订单号|采购订单|采购订单编号|合同号|po号|po编号|po单号|pi no|採購單號|採購訂單號|訂單號',
+    box:'箱号|外箱号|箱号范围|箱子编号|箱编号|箱序号|箱码|箱号ctnno|箱唛号|箱序|箱子号|箱号段|箱號|外箱號|箱號範圍|箱号区间|纸箱号|箱号编号|carton|carton number|carton no|ctn no|ctn nos|carton nos|carton id|ctn|box|box id|box no|box number|package no|carton range|case no|package id|carton no range|box label|ctn id|ctn number|ctn range|box range',
+    unit:'单位|计量单位|单元单位|计数单位|数量单位|产品单位|包装单位|货品单位|商品单位|装箱单位|出货单位|單位|計量單位|unit|unit of measure|units of measure|unit of measurement|uom|u/m|uom code|qty unit|quantity unit|order unit|product unit|packing unit|unit uom',
+    sku:'sku|sku id|sku no|sku code|merchant sku|seller sku|product code|part no|part number|item|item code|item no|item number|item sku|product sku|sellerSKU|product id|article no|product no|model no|barcode|upc|ean|条形码|条码|产品编码|产品代码|货品编码|商品编码|货号|品号|商品号|卖家sku|商家编码|型号|款号|料号|货品编号|产品编号|商品sku|商品代码|产品sku|sku编码|编码|库存单位',
+    qty:'qty|quantity|数量|件数|产品数量|units|pcs|quantity pcs|qty pcs|qty per carton|pcs per box|pieces per box|units per box|qty box|qty per box|units per carton|qty/ctn|qty/ctn pcs|pcs per carton|pcs ctn|units ctn|pcs carton|pcs box|qty carton|units carton|qty per ctn|装箱数量|装箱数|实发数量|装箱件数|单箱件数|单箱数量|每箱件数|每箱数量|每箱装量|实装数量|实装件数|每箱装数|装箱量|每箱数量pcs|数量pcs|装箱数pcs|每箱|packed|packed units|packed qty|packed quantity|shipped|shipped qty|shipped units|pieces|qty shipped|expected quantity|ordered units|expected units|expected qty|qty ordered|ordered|order qty|ordered qty|order quantity|ordered quantity|expected|po qty|应发|应装|应发数量|应发件数|需求数量|应装数量|应装件数|订单件数|订单数量|下单数量|订购数量|采购数量|出货数量|发货数量|实发件数|计划数量|行合计件数|总数|总件数|总数量|合计数量|total qty|total units|total quantity|total pcs',
+    gross:'毛重|毛重量|毛重kg|毛重kgs|毛重千克|每箱毛重|每箱毛重kg|整箱毛重|整箱毛重kg|单箱毛重|单箱毛重kg|单箱毛重kgs|单箱毛重千克|箱重|箱重kg|gross|gross kg|gross kgs|gw|gw kg|gw kgs|gw ctn|gw kg ctn|gw ctn kg|g w per ctn kg|gross weight|gross weight kg|gross kg box|gross weight kgs|gross weight kg per carton|gross weight per carton kg|box weight kg|carton weight kg',
+    net:'净重|净重量|净重kg|净重kgs|净重千克|每箱净重|每箱净重kg|整箱净重|整箱净重kg|单箱净重|单箱净重kg|单箱净重kgs|单箱净重千克|net|net kg|net kgs|nw|nw kg|nw kgs|nw ctn|nw kg ctn|nw ctn kg|n w per ctn kg|net weight|net weight kg|net kg box|net weight kgs|net weight kg per carton|net weight per carton kg',
+    l:'l|长|长度|箱长|长cm|长厘米|长度cm|箱长cm|l cm|length|length cm|carton length cm|box length cm',
+    w:'w|宽|宽度|箱宽|宽cm|宽厘米|宽度cm|箱宽cm|w cm|width|width cm|carton width cm|box width cm',
+    h:'h|高|高度|箱高|高cm|高厘米|高度cm|箱高cm|h cm|height|height cm|carton height cm|box height cm'
+  };
+  const norm = v => String(v ?? '').normalize('NFKC').toLowerCase().replace(/[\s.,:()_/#\\\-\[\]*]+/g,'');
+  const lists = Object.fromEntries(Object.entries(aliases).map(([k,v])=>[k,new Set(v.split('|').map(norm))]));
+  for(const s of ['总计数量','数量合计','行总件数','行总数量','行合计','合计件数','合计数量','数量（行合计）','每箱装箱数','line total','line qty','qty total','quantity total','total pieces','数量(件)','件数(PCS)','units per ctn','qty units','quantity units','units per case','qty per case']) lists.qty.add(norm(s));
+  for(const [field,name] of [['gross','毛重'],['net','净重']]) {
+    for(const prefix of ['','每箱','单箱','整箱']) {
+      for(const unit of ['公斤','千克']) lists[field].add(prefix+name+unit);
+    }
+  }
+  // Only join equivalent labels. A bilingual heading like "箱号 (CTN)"
+  // is not a reason to match an unrelated heading like "箱数 (CTN)".
+  function matches(field, key) {
+    const list=lists[field];
+    if(list.has(key)) return true;
+    if(field==='unit' && /^(?:计量单位|单位|unit|uom)(?:件|个|箱|kg|pcs?|ea|ctns?|cartons?)$/.test(key)) return true;
+    const parts=key.match(/^([\u3400-\u9fff]+)([a-z]+)$/) || key.match(/^([a-z]+)([\u3400-\u9fff]+)$/);
+    return !!(parts && list.has(parts[1]) && list.has(parts[2]));
+  }
+  const limits = { rows:25000, cols:300, filled:300000, bytes:10*1024*1024 };
+  function fields(kind) { return kind==='pack'?Object.keys(labels):['po','box','sku','qty','unit']; }
+  function mandatory(kind) { return kind==='pack'?['box','sku','qty']:['sku','qty']; }
+  function label(f,lang) { return f==='sku'?'SKU':labels[f][lang==='zh'?0:1]; }
+  function col(i) {
+    let s=''; for(++i;i;i=Math.floor((i-1)/26)) s=String.fromCharCode(65+(i-1)%26)+s;
+    return s;
+  }
+  function identify(row,kind) {
+    const keys = row.map(norm);
+    const map = {}, conflicts=[];
+    // "Units" can be the count by itself, or the unit of measure beside Qty.
+    const unitsAreUOM=keys.includes('units') && keys.some(k=>k!=='units' && matches('qty',k))
+      && !keys.some(k=>matches('unit',k));
+    for(const f of fields(kind)) {
+      let candidates=[];
+      keys.forEach((key,i)=>{
+        const candidate=(key==='units' && unitsAreUOM) ? f==='unit' : matches(f,key);
+        if(candidate) candidates.push(i);
+      });
+      if (f==='sku' && candidates.length>1) {
+        const direct=candidates.filter(i=>keys[i]==='sku');
+        if(direct.length===1) candidates=direct;
+      }
+      map[f]= candidates.length===1?candidates[0]:-1;
+      if(candidates.length>1) conflicts.push(f);
+    }
+    return {map,conflicts};
+  }
+  function detect(rows,kind,head) {
+    let best;
+    const must=mandatory(kind);
+    for (let i=head??0;i<Math.min(rows.length,(head??99)+1);i++){
+      const row=rows[i]||[], guess=identify(row,kind);
+      const score=fields(kind).reduce((sum,f)=>sum+((guess.map[f]>=0||guess.conflicts.includes(f))?(must.includes(f)?10:1):0),0);
+      if(!best || score>best.score) best={head:i,...guess,score};
+      if(score>=30 && kind==='pack') break;
+    }
+    return best||{head:0,...identify([],kind),score:0};
+  }
+  const isEach = s=>/每箱|单箱|每外箱|(?:per|pcs|pieces|units|quantity|qty)(?:carton|ctn|box|case)/.test(norm(s));
+  const isTotal = s=>!isEach(s) && /total|合计|总计|总数|总件数|总数量|行总|lineqty|linequantity/.test(norm(s));
+  function delimiterOf(s) {
+    const hits={'\t':0,',':0,';':0}; let quote=false,lines=0;
+    for(let i=0;i<Math.min(s.length,60000) && lines<24;i++){
+      const c=s[i];
+      if(c==='"') quote=!quote;
+      if(quote) continue;
+      if(c==='\n') lines++;
+      if(Object.hasOwn(hits,c)) hits[c]++;
+    }
+    if(hits['\t'])return '\t';
+    return hits[';']>hits[',']?';':',';
+  }
+  function parseText(raw,lang='en',delim) {
+    const tr=(zh,en)=>lang==='zh'?zh:en;
+    if(raw.length>limits.bytes) throw Error(tr('文本太长，请分批检查。','Split the text into smaller batches.'));
+    const text = raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+    if(!text.trim()) throw Error(tr('未找到表格，请粘贴含表头的数据。','Paste data including a header row.'));
+    if(/[\u0000\ufffd]/u.test(text)) throw Error(tr('无法正确读取文本。请另存为 UTF-8 CSV。','Save a fresh copy as UTF-8 CSV.'));
+    const sep=delim || delimiterOf(text);
+    let quote=false, ended=false, token='', row=[], rows=[], filled=0;
+    const bad=()=>Error(tr('引号未配对或分隔符异常，请检查第 ', 'Check quotes or delimiters in record ')+(rows.length+1));
+    const big=()=>Error(tr('最多 25,000 行、300 列、30 万个非空单元格。','Limit: 25,000 rows, 300 columns and 300,000 nonempty cells.'));
+    function put() {
+      if(row.length>=limits.cols || (token && ++filled>limits.filled)) throw big();
+      if(token.length>32767) throw Error(tr('单元格超过 32,767 个字符。','A cell exceeds 32,767 characters.'));
+      row.push(token);token='';ended=false;
+    }
+    function endRow() {
+      if(rows.length>=limits.rows) throw big();
+      put();rows.push(row);row=[];
+    }
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(quote) {
+        if(c==='"') {
+          if(text[i+1]==='"'){token+='"';i++}
+          else {quote=false;ended=true}
+        } else token+=c;
+      } else if(c===sep) put();
+      else if(c==='\n') endRow();
+      else if(ended) { if(!/\s/.test(c)) throw bad() }
+      else if(c==='"' && !token) quote=true;
+      else token+=c;
+    }
+    if(quote)throw bad();
+    if(token || ended || row.length) endRow();
+    // The selected header can come after title rows. Check row widths against
+    // that header in the reconciler, not here. Sparse XLSX rows need no mark.
+    Object.defineProperty(rows,'textDelimiter',{value:sep});
+    return rows;
+  }
+  function decode(bytes,lang) {
+    const data=new Uint8Array(bytes);
+    let enc=data[0]===0xff && data[1]===0xfe?'utf-16le':data[0]===0xfe && data[1]===0xff?'utf-16be':'utf-8';
+    try { return {text:new TextDecoder(enc,{fatal:true}).decode(data),notes:[]}; }
+    catch {
+      try {
+        return {text:new TextDecoder('gb18030',{fatal:true}).decode(data),
+                notes:[lang==='zh'?'已按 GB18030 读取，请确认中文和编码。':'Decoded as GB18030. Check text and identifiers.']};
+      } catch {throw Error(lang==='zh'?'请用 Excel 另存为 UTF-8 CSV。':'Save a copy as UTF-8 CSV in Excel.')}
+    }
+  }
+  return { norm, fields, mandatory, label, col, identify, detect, parseText, decode, isTotal, isEach, limits };
+})();
+
+// Reconciliation rules are independent of the UI and of spreadsheet file formats.
+const CWCore = (() => {
+  const MAX_LINES=50000, MAX_BOXES=20000, MAX_ISSUES=800;
+  const trim=x=>String(x??'').trim();
+  const key=(...fields)=>JSON.stringify(fields);
+  const controls=/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/u;
+  const visible = s => String(s??'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/gu,'�');
+  const badId = s => !s || s.length>128 || controls.test(s) ||
+    /^⟦|^#(?:N\/A|REF!|DIV\/0!|VALUE!|NAME\?|NUM!|NULL!|SPILL!|CALC!)$|^\d+(\.\d+)?e[+\-]\d+$/i.test(s);
+  const subtotal = s=>/^(?:总计|合计|小计|总合计|總計|合計|小計|subtotal|grandtotal|total|total合计|合计total)$/.test(CWImport.norm(s));
+  const pieceUnit = s=>/^(?:件|个|個|支|只|片|张|張|台|枚|根|颗|顆|粒|块|塊|pc|pcs|pce|pieces?|ea|each|units?|件pcs|pcs件|个pcs|pcs个)$/.test(CWImport.norm(s));
+  // Compatibility normalization would turn 2² into 22. Only width varies here.
+  const narrowDigits = s=>s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0));
+  const isDateLike=s=>/^\d{4}[-./]\d{1,2}[-./]\d{1,2}$|^\d{1,2}[-./]\d{1,2}[-./]\d{2,4}$/.test(s);
+  const precision={gross:3,net:3,l:2,w:2,h:2,qty:0};
+  function decimal(raw,field) {
+    let s=narrowDigits(trim(raw)).replace(/．/g,'.');
+    if(!s) return null;
+    if(typeof raw==='number' && Number.isFinite(raw)) {
+      const rounded=Number(raw.toFixed(precision[field]));
+      if(Math.abs(rounded-raw) < 1e-10) s=String(rounded);
+    }
+    if(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return NaN;
+    const tail=(s.split('.')[1]||'').replace(/0+$/,'');
+    const n=Number(s), limit=field==='qty'?100000000:field==='net'||field==='gross'?1000000:10000;
+    return tail.length<=precision[field] && n>0 && n<=limit?n:NaN;
+  }
+  function cartons(id,literal=false) {
+    if(badId(id) || isDateLike(narrowDigits(id))) return null;
+    if(literal) return [id];
+    if(/[,，、;；]/.test(id))return null;
+    // Keep exact prefix and digit width, including fullwidth labels pasted
+    // from Chinese worksheets. Never reduce a malformed range to a single box.
+    const digits=narrowDigits(id);
+    const m=digits.match(/^([^\d~～〜至]*?)(\d+)\s*(?:[-–—－~～〜至]|\.\.|\s+to\s+)\s*([^\d~～〜至]*?)(\d+)$/i);
+    if(!m) {
+      if(/[~～〜至]|\.\.|\s+to\s+|\d\s*[-–—－]\s*\d/i.test(digits))return null;
+      const series=digits.match(/^(\D*?)\d+\s*[/／:：+＋&＆]\s*(\D*?)\d+/);
+      if(series && (!series[2] || series[1]===series[2]))return null;
+      const possible=digits.match(/^(\D*?)\d+\s*[-–—－]\s*(.*)$/);
+      if(possible && (!possible[2] || (possible[2].startsWith(possible[1]) && /^\d/.test(possible[2].slice(possible[1].length)))))return null;
+      return [id];
+    }
+    const [,left,from,right,to]=m;
+    if(right && right!==left) return null;
+    const wide=/[０-９]/.test(id);
+    if(wide && /\d/.test(id))return null;
+    const a=Number(from),b=Number(to);
+    if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a>b||b-a>=MAX_BOXES)return null;
+    const pad=(from.length>1 && from.startsWith('0'))?from.length:0;
+    if(to !== String(b).padStart(pad,'0'))return null;
+    return Array.from({length:b-a+1},(_,i)=>{
+      const num=String(i+a).padStart(pad,'0');
+      return left+(wide?num.replace(/\d/g,c=>String.fromCharCode(c.charCodeAt(0)+0xfee0)):num);
+    });
+  }
+  function run({pack,order=null,lang='en',ignorePO=false,literal=false,qtyMode='each',orderMode='each'}) {
+    const z=(a,b)=>lang==='zh'?a:b;
+    const issues=[],warningSlots=[]; let errors=0,warnings=0,extra=0,expanded=0,rangeRows=0;
+    const boxes=new Map(), totals=new Map(), actual=[], orderItems=[], matrixRows=new Map();
+    const expected=Boolean(order), byBox=expected && order.map.box>=0;
+    const poPack=pack.map.po>=0, poOrder=expected && order.map.po>=0;
+    const byPO=poPack && !ignorePO && (!expected||poOrder);
+    const props=['gross','net','l','w','h'];
+    let metrics=props.filter(f=>pack.map[f]>=0);
+    function add(level,source,row,box,sku,text) {
+      if(level==='error')errors++;else warnings++;
+      let slot=issues.length;
+      if(slot>=MAX_ISSUES){
+        extra++;
+        // Long runs of duplicate lines must not hide a later blocking error.
+        if(level!=='error'||!warningSlots.length)return;
+        slot=warningSlots.pop();
+      }else if(level==='warn')warningSlots.push(slot);
+      issues[slot]={level,source,row,box:visible(box).slice(0,256),sku:visible(sku).slice(0,128),text:visible(text).slice(0,512)};
+    }
+    function tableCheck(block,kind) {
+      const {map,rows,head}=block;
+      const entries=CWImport.fields(kind).filter(f=>map[f]>=0);
+      if(CWImport.mandatory(kind).some(f=>!(map[f]>=0)) || new Set(entries.map(f=>map[f])).size!==entries.length ||
+         entries.some(f=>!Number.isInteger(map[f])))
+        add('error',kind,head+1,'','',z('请映射所有必填列，且每列只使用一次。','Map all required fields to distinct columns.'));
+      if(!Number.isInteger(head)||head<0||!Array.isArray(rows[head])||rows.length<=head+1) {
+        add('error',kind,'','','',z('表头下没有明细。','No rows below the header.'));
+        return;
+      }
+      const headers=rows[head],recognized=CWImport.identify(headers,kind);
+      const skipped=headers.filter((_,i)=>!entries.some(f=>map[f]===i)).map(CWImport.norm);
+      const looksLike={
+        po:/订单(?:号|编号)|采购单|采购订单|訂單號|採購單|purchaseorder|order(?:id|no|ref|number)|^(?:buyer|cust(?:omer)?|client|customer|客户|买方|外部)?po(?:$|号|编号|no|id|ref|num|code)/,
+        box:/箱(?:号|號|码|编号|序|唛)|^(?:ctn|carton|box|case|package)(?:no|id|num|range|code|ref|label)/,
+        unit:/计量单位|数量单位|單位|^uom|unitofmeasure|^qtyunit/
+      };
+      for(const [f,pattern] of Object.entries(looksLike)) {
+        if(map[f]>=0 || (f==='po' && ignorePO && (poPack||poOrder)))continue;
+        if(!(recognized.map[f]>=0 || recognized.conflicts.includes(f) || skipped.some(s=>pattern.test(s))))continue;
+        const msg=f==='po'?z('疑似有采购单列未映射，跨单差异可能抵消。请核实匹配列。','A possible PO column is unmapped. Differences across orders may cancel out. Check the mapping.'):
+          f==='box'?z('疑似有箱号列未映射，无法发现错箱。请核实匹配列。','A possible carton ID column is unmapped. Mispacked cartons may go undetected.'):
+          z('疑似有计量单位列未映射。请先统一为件数。','A possible unit column is unmapped. Confirm that quantities are in pieces.');
+        add('warn',kind,head+1,'','',msg);
+      }
+      if(map.sku>=0 && skipped.some(s=>/sku|^货号$|^产品编码$|^商品编码$|^partnumber$/.test(s)))
+        add('warn',kind,head+1,'','',z('存在多个可能的商品编码列，请确认所选 SKU 是两表共用的编码。','Several columns may identify the item. Verify that both sheets use the same SKU.'));
+      if(map.box>=0 && /^ctn\.?$/i.test(trim(headers[map.box])))
+        add('warn',kind,head+1,'','',z('已将 CTN 视为箱号。若该列是箱数，请改用逐箱编号。','CTN is mapped as a carton ID. If this is a count of cartons, use individual IDs.'));
+      for(const f of entries){
+        const header=trim(headers[map[f]]).normalize('NFKC').toLowerCase();
+        if((['gross','net'].includes(f) && /磅|斤|克|盎司|吨|合计|总计|总重|总毛重|总净重|毛重总|净重总|\b(?:lbs?|pounds?|oz|g|grams?|gm|tonnes?)\b|total/.test(header.replace(/公斤|千克/g,'kg'))) ||
+           (['l','w','h'].includes(f) && /毫米|英寸|英尺|米|\bin(ch(es)?)?\b|mm|\bft\b|\bm(?:eters?|etres?)?\b/.test(header.replace(/厘米/g,'cm').replace(/\bin\s+(?:cm|centimet(?:er|re)s?)\b/g,'cm'))))
+          add('error',kind,head+1,'','',z('单位不匹配。请用单箱千克或厘米，或取消该列。','Use kg per carton and cm, or unmap this column.')+' '+header);
+        if((f==='qty'||f==='unit') && /\(\s*(?:箱|套|双|包|千克|公斤|克|吨|米|kg|g|lbs?|cartons?|ctns?|boxes|box|sets?|pairs?)\s*\)$/.test(header))
+          add('error',kind,head+1,'','',z('数量列单位不是件，请先换算为件数。','Convert this quantity column to pieces before checking.'));
+      }
+    }
+    function record(kind,row,po,box,sku,qty) {
+      const id=key(byPO?po:'',byBox?box:'',sku);
+      let group=totals.get(id);
+      if(!group){
+        group={po:byPO?po:'',box:byBox?box:'',sku,packed:0,ordered:0,packRows:new Set(),orderRows:new Set(),boxes:new Set()};
+        totals.set(id,group);
+      }
+      if(kind==='pack') {
+        group.packed+=qty;group.packRows.add(row);group.boxes.add(box);
+      } else {group.ordered+=qty;group.orderRows.add(row)}
+    }
+    function read(block,kind) {
+      const {rows,head,map}=block,packing=kind==='pack';
+      const mode=packing?qtyMode:orderMode;
+      const hasBox=packing||byBox, hasPO=map.po>=0;
+      const qtyHeader=rows[head][map.qty];
+      let inputCount=0,emptyUnit=false,ambiguousBasis=false;
+      for(let i=head+1;i<rows.length;i++){
+        const row=rows[i]||[], r=i+1, val=f=>row[map[f]], id=f=>trim(val(f));
+        if(!row.some(v=>trim(v)!=='')) continue;
+        inputCount++;
+        const po=hasPO?id('po'):'', sku=id('sku'), box=hasBox?id('box'):'';
+        const err=msg=>add('error',kind,r,box,sku,msg);
+        if(rows.textDelimiter && row.length>rows[head].length && row.slice(rows[head].length).some(v=>trim(v)!=='')){
+          err(z('此行比表头多出数据列。请检查未加引号的分隔符或千分位。','This row has extra columns. Check for unquoted delimiters or thousands separators.'));continue;
+        }
+        if(badId(sku)||(hasPO&&badId(po))||(hasBox&&badId(box))){
+          err(z('请补齐箱号、SKU 或已映射的采购单号。请用文本存储编码，合并单元格需逐行填充。','Fill each mapped ID, including PO and carton when selected. Use text IDs and fill merged rows.'));continue;
+        }
+        if(['sku',...(hasPO?['po']:[]),...(hasBox?['box']:[])].some(f=>typeof val(f)==='number' && (!Number.isSafeInteger(val(f))||val(f)>=1e15||val(f)<0))){
+          err(z('数字编码可能失真，请从原始系统导出文本编码。','Numeric ID may be inaccurate. Export IDs as text from the source.'));continue;
+        }
+        if([po,sku,box].some(subtotal)){
+          err(z('疑似小计行。请先移除，避免重复计算。','Possible subtotal. Exclude it before checking.'));continue;
+        }
+        if(map.unit>=0) {
+          const unit=id('unit');
+          if(unit && !pieceUnit(unit)){
+            err(z('计量单位不是可识别的件数单位。请统一换算为件数（PCS 或 EA）后重试。','Unrecognized piece unit. Convert quantities to pieces (PCS or EA) and try again.'));continue;
+          }
+          if(!unit && !emptyUnit) {
+            emptyUnit=true;
+            add('warn',kind,r,box,sku,z('计量单位列有空值。请确认所有数量均按件填写。','Some unit cells are blank. Check that all counts are in pieces.'));
+          }
+        }
+        const list=hasBox?cartons(box,literal):[''];
+        if(!list){
+          err(z('箱号无效。请写 C001~C003 或单个箱号。含连字符的单号可启用原样读取。','Check the carton ID. Use C001~C003, individual IDs, or literal mode for hyphenated labels.')); continue;
+        }
+        expanded+=list.length;
+        if(expanded>MAX_LINES){err(z('明细展开后超过 50,000 行。请按货件拆分。','More than 50,000 expanded lines. Split by shipment.'));return}
+        const units=decimal(val('qty'),'qty');
+        if(!units){err(z('数量应为正整数，最多一亿，请去掉千分位和单位。','Use a positive whole quantity up to 100 million, without separators or units.'));continue}
+        if(list.length>1) {
+          rangeRows++;
+          if(mode==='total' && units%list.length){
+            err(z('行总件数无法均分到这些箱。请逐箱填写。','Line total does not divide evenly. Enter each carton separately.'));continue;
+          }
+          if(mode!=='total' && CWImport.isTotal(qtyHeader)){
+            err(z('表头指向行合计。请选择按行总数均分，或将数量改成每箱件数。','This column looks like a line total. Select line totals or use units per carton.'));continue;
+          }
+          if(mode==='total' && CWImport.isEach(qtyHeader)){
+            err(z('表头指向每箱数量，请核实数量口径或改用每箱件数。','This column looks like units per carton. Check the quantity basis.'));continue;
+          }
+          if(mode!=='total' && !CWImport.isEach(qtyHeader) && !ambiguousBasis){
+            ambiguousBasis=true;
+            add('warn',kind,r,box,sku,z('箱号含范围，已按每箱数量展开。若表内是行总数，请改用均分。','Carton ranges use units per carton. For line totals, select equal division.'));
+          }
+        }
+        const qty=mode==='total'?units/list.length:units;
+        const readings={};
+        if(packing) for(const f of metrics) {
+          let n=decimal(val(f),f);
+          if(Number.isNaN(n)){
+            err(CWImport.label(f,lang)+' — '+z('请输入不含单位的正数，最多 ','Enter a positive value without units. Max decimal places ')+precision[f]);
+            n=null;
+          }
+          readings[f]=n;
+        }
+        for(const b of list) {
+          const line={po,box:b,sku,qty,row:r};
+          record(kind,r,po,b,sku,qty);
+          if(!packing){orderItems.push(line);continue}
+          let entry=boxes.get(b);
+          if(!entry){
+            if(boxes.size>=MAX_BOXES){err(z('单批最多 20,000 箱。','Maximum 20,000 cartons per batch.'));return}
+            entry={id:b,lines:[],items:new Map(),skus:new Set(),pos:new Set(),units:0,first:r,conflicts:new Set()};
+            boxes.set(b,entry);
+          }
+          for(const [f,n] of Object.entries(readings)) {
+            if(n===null||entry.conflicts.has(f)) continue;
+            if(entry[f]==null)entry[f]=n;
+            else if(entry[f]!==n){
+              add('error',kind,r,b,sku,CWImport.label(f,lang)+' — '+z('同箱记录不一致。请填写整箱数值。','Conflicting values in one carton. Enter whole-carton measurements.')+' ('+entry[f]+' / '+n+')');
+              entry[f]=null;entry.conflicts.add(f);
+            }
+          }
+          const pair=key(po,sku);
+          if(entry.items.has(pair)){
+            add('warn',kind,r,b,sku,z('同一箱、采购单和 SKU 有多行，数量已累加。请排除重复。','Multiple lines for this carton, PO and SKU. Quantities added. Check for duplicates.'));
+          }
+          entry.items.set(pair,(entry.items.get(pair)||0)+qty);
+          entry.skus.add(sku); if(po)entry.pos.add(po);
+          entry.lines.push(line);entry.units+=qty;actual.push(line);
+          let matrix=matrixRows.get(pair);
+          if(!matrix){matrix={po,sku,units:0,cells:new Map()};matrixRows.set(pair,matrix)}
+          matrix.units+=qty;matrix.cells.set(b,(matrix.cells.get(b)||0)+qty);
+        }
+      }
+      if(!inputCount)add('error',kind,'','','',z('没有可核对的明细。','There are no data rows.'));
+    }
+    tableCheck(pack,'pack');
+    if(expected) {
+      tableCheck(order,'order');
+      if(!ignorePO&&poPack!==poOrder) add('error','order','','','',z('只有一张表映射了采购单。请补齐另一张表，或选择跨采购单汇总。','Only one sheet maps a PO. Map the other sheet or explicitly combine POs.'));
+      if(ignorePO&&(poPack||poOrder)) add('warn','order','','','',z('已跨采购单汇总，采购单之间的错配可能互相抵消。','POs combined. Opposite differences across orders can cancel out.'));
+    }
+    if(!errors){read(pack,'pack');if(order)read(order,'order')}
+    const cartonsList=[...boxes.values()];
+    const shared=cartonsList.filter(b=>b.pos.size>1);
+    if(shared.length) add('warn','pack',shared[0].first,shared.slice(0,3).map(b=>b.id).join(', '),'',
+      z('多个采购单共用箱号，重量和箱数只计一次。若不同货件复用箱号，请加货件前缀。','Several POs share carton IDs. Each carton and weight counts once. Prefix IDs if separate shipments reuse numbers.'));
+    let units=0, mixed=0;
+    let gw=0,nw=0,volume=0;
+    const missing={gross:0,net:0,size:0};
+    const series=new Map();
+    for(const b of cartonsList){
+      units+=b.units;
+      if(b.skus.size>1)mixed++;
+      if(b.gross!=null)gw+=Math.round(b.gross*1000);else missing.gross++;
+      if(b.net!=null)nw+=Math.round(b.net*1000);else missing.net++;
+      if(b.gross!=null && b.net!=null && b.gross<b.net)
+        add('error','pack',b.first,b.id,'',z('净重超过毛重。','Net weight exceeds gross weight.'));
+      if([b.l,b.w,b.h].every(n=>n>0)){
+        b.cbm=Number((b.l*b.w*b.h/1e6).toFixed(12));
+        volume+=b.cbm;
+      } else missing.size++;
+      const m=b.id.match(/^(.*?)(\d+)$/);
+      if(m && m[2].length<=12){
+        const values=series.get(m[1])||[];
+        values.push([Number(m[2]),b.id]);series.set(m[1],values);
+      }
+    }
+    for(const [f,count] of Object.entries(missing)){
+      if(!count||!(f==='size'?metrics.some(k=>['l','w','h'].includes(k)):metrics.includes(f))) continue;
+      const names=f==='size'?z('外箱尺寸','Dimensions'):CWImport.label(f,lang);
+      add('warn','pack','','','',names+' — '+count+z(' 箱缺值，未计算该项合计。',' carton(s) incomplete. Total withheld.'));
+    }
+    for(const list of series.values()) {
+      list.sort((a,b)=>a[0]-b[0]);
+      for(let i=1;i<list.length;i++){
+        const [num,id]=list[i],[last, prev]=list[i-1];
+        if(num-last!==1)add('warn','pack','',prev+' / '+id,'',num===last?
+          z('箱号可能仅前导零不同，当前按两箱计算。','IDs differ by leading zeros. They count as separate cartons.'):
+          z('箱号不连续。请核实是否跳号。','Gap in carton numbers. Verify the sequence.'));
+      }
+    }
+    const groups=[...totals.values()];
+    let ordered=0,short=0,over=0,diffs=0;
+    for(const g of groups) {
+      ordered+=g.ordered;
+      g.delta=expected?g.packed-g.ordered:null;
+      g.state=!expected?'packed':g.ordered===0?'extra':g.packed===0?'missing':g.delta>0?'over':g.delta<0?'short':'ok';
+      if(g.delta) {
+        diffs++;if(g.delta>0)over+=g.delta;else short-=g.delta;
+      }
+      if(g.orderRows.size>1){
+        add('warn','order',[...g.orderRows].slice(0,10).join(', '),g.box,g.sku,z('订单同一匹配项有多行，已合并数量。','Multiple order lines for this key. Quantities added.'));
+      }
+    }
+    const stat={
+      units,cartons:boxes.size,mixed,skus:new Set(actual.map(a=>a.sku)).size,
+      gross:!boxes.size||missing.gross?null:gw/1000,net:!boxes.size||missing.net?null:nw/1000,
+      volume:!boxes.size||missing.size?null:Number(volume.toFixed(12)),
+      ordered:expected?ordered:null,short,over,diffs,errors,warnings,extra,rangeRows
+    };
+    return {stat,issues,groups,actual,orderItems,cartons:cartonsList,matrix:[...matrixRows.values()],expected,byPO,byBox,poPack,poOrder};
+  }
+  return {cartons,decimal,run};
+})();
+
+// Synthetic shipment. No customer identifiers or real orders.
+const CWDemo = (() => {
+  const packed = [
+    ["PO-814", "C001~C003", "TEE-S", 12, 8.4, 7.8, 50, 40, 30],
+    ["PO-814", "C001~C003", "TEE-M", 12, 8.4, 7.8, 50, 40, 30],
+    ["PO-814", "C004", "TEE-S", 10, 8.4, 7.8, 50, 40, 30],
+    ["PO-814", "C004", "TEE-M", 14, 8.4, 7.8, 50, 40, 30],
+    ["PO-927", "C005~C006", "TEE-S", 12, 8.2, 7.6, 50, 40, 30],
+    ["PO-927", "C005~C006", "TEE-M", 12, 8.2, 7.6, 50, 40, 30],
+    ["PO-927", "C007~C008", "00104", 24, 6, 5.5, 40, 30, 24],
+  ];
+  const order = [
+    ["PO-814", "TEE-S", 48],
+    ["PO-814", "TEE-M", 48],
+    ["PO-927", "TEE-S", 22],
+    ["PO-927", "TEE-M", 26],
+    ["PO-927", "00104", 48],
+  ];
+  function sample(lang = 'en', balanced = false) {
+    const zh = lang === 'zh';
+    const packHead = zh
+      ? ['采购单号','箱号','SKU','每箱件数','单箱毛重(kg)','单箱净重(kg)','长(cm)','宽(cm)','高(cm)']
+      : ['PO','Carton','SKU','Units per carton','Gross kg','Net kg','Length cm','Width cm','Height cm'];
+    const expected = zh ? ['采购单号','SKU','应发数量'] : ['PO','SKU','Ordered units'];
+    const items = packed.map(row => row.slice());
+    if (balanced) {
+      items[2][3] = items[3][3] = 12;
+      items[4][3] = 11;
+      items[5][3] = 13;
+    }
+    return { pack: [packHead, ...items], order: [expected, ...order.map(row => row.slice())] };
+  }
+  return { sample };
+})();
+
+// Read-only OOXML import. No network, external links, scripts, or formula evaluation.
+const CWReader = (() => {
+  'use strict';
+  const MB = 1024 * 1024;
+  const LIMIT = { file: 10*MB, total: 80*MB, part: 32*MB, entries: 2048,
+    rows: 25000, cols: 300, cells: 300000, cellChars: 32767, text: 20*MB };
+  const mainNS = ['http://schemas.openxmlformats.org/spreadsheetml/2006/main',
+    'http://purl.oclc.org/ooxml/spreadsheetml/main'];
+  const relNS = ['http://schemas.openxmlformats.org/officeDocument/2006/relationships',
+    'http://purl.oclc.org/ooxml/officeDocument/relationships'];
+  const pkg = 'http://schemas.openxmlformats.org/package/2006/';
+  const crcTable = Uint32Array.from({length: 256}, (_, n) => {
+    for (let i = 0; i < 8; i++) n = (n >>> 1) ^ ((n & 1) ? 0xedb88320 : 0);
+    return n >>> 0;
+  });
+  function crc32(bytes) {
+    let c = -1;
+    for (let i=0; i<bytes.length; i++) c = (c >>> 8) ^ crcTable[(c ^ bytes[i]) & 255];
+    return (c ^ -1) >>> 0;
+  }
+
+  function messages(lang) {
+    const tr = (zh,en) => lang === 'zh' ? zh : en;
+    const fail = (zh,en) => { throw new Error(tr(zh,en)); };
+    return {
+      tr, fail,
+      badZip: () => fail('XLSX 压缩包损坏或不受支持，请重新另存为 .xlsx。','Invalid or unsupported XLSX archive. Save a fresh .xlsx copy.'),
+      encrypted: () => fail('不支持加密文件或旧版 .xls。请使用未加密的 .xlsx。','Encrypted workbooks and legacy .xls files are not supported. Use an unencrypted .xlsx.'),
+      macro: () => fail('不支持含宏或活动控件的工作簿。请另存为无宏的 .xlsx。','Macros and active controls are not supported. Save a macro-free .xlsx copy.'),
+      badXml: () => fail('工作簿中的 XML 异常或结构不受支持，请另存为 .xlsx 后重试。','Invalid or unsupported workbook XML. Save a fresh .xlsx copy and try again.'),
+      large: () => fail('工作簿解压后过大或内容过于复杂。请只保留需要的数据后重试。','This workbook is too large or complex after decompression. Keep only the data you need.'),
+      limit: () => fail('每张表最多 25,000 行、300 列、30 万个非空单元格。','Each sheet supports up to 25,000 rows, 300 columns and 300,000 nonempty cells.'),
+    };
+  }
+
+  // Only resolve parts within this ZIP. OPC relationship targets may be relative
+  // to the source document, or rooted at the package's own virtual root.
+  function partPath(name, base, m) {
+    if (!name || name.length > 2048 || /[\\:#?\x00-\x1f]|^\/\/|%(?:2f|5c)/i.test(name)) m.badZip();
+    try { name = decodeURIComponent(name); } catch { m.badZip(); }
+    if (/[\\:#?\x00-\x1f]/.test(name)) m.badZip();
+    const path = base && !name.startsWith('/') ? base.split('/').slice(0,-1) : [];
+    for (const seg of name.replace(/^\//,'').split('/')) {
+      if (!seg) m.badZip();
+      if (seg === '.' && base) continue;
+      if (seg === '..' && base && path.length) { path.pop(); continue; }
+      if (seg === '.' || seg === '..') m.badZip();
+      path.push(seg);
+    }
+    if (!path.length) m.badZip();
+    return path.join('/').toLowerCase();
+  }
+
+  function archive(buffer, m) {
+    if (!(buffer instanceof ArrayBuffer || ArrayBuffer.isView(buffer)) || buffer.byteLength < 4) m.badZip();
+    if (buffer.byteLength > LIMIT.file) m.fail('XLSX 文件限 10 MB，请分批导入。','XLSX files must be 10 MB or smaller. Split this file into batches.');
+    const data = (ArrayBuffer.isView(buffer)
+      ? new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength)
+      : new Uint8Array(buffer)).slice();
+    const view = new DataView(data.buffer);
+    const u16 = p => view.getUint16(p, true), u32 = p => view.getUint32(p, true);
+    if (u32(0) === 0xe011cfd0) m.encrypted();
+    if (u32(0) !== 0x04034b50) m.badZip();
+    let end = data.length-22;
+    const first = Math.max(0, end-65535);
+    while (end>=first && !(u32(end)===0x06054b50 && end+22+u16(end+20)===data.length)) end--;
+    if (end < first) m.badZip();
+    // ERP exporters using streaming OOXML writers can emit Zip64 headers for
+    // tiny workbooks. Accept their metadata without raising any byte limits.
+    const max32=0xffffffff, max16=0xffff;
+    const small64 = p => {
+      if (p+8>data.length || u32(p+4)!==0) m.badZip();
+      return u32(p);
+    };
+    let count=u16(end+10), start=u32(end+16), span=u32(end+12);
+    if (start+span!==end) {
+      const locator=end-20;
+      if (locator<56 || u32(locator)!==0x07064b50 || u32(locator+4)!==0 || u32(locator+16)!==1) m.badZip();
+      const record=small64(locator+8);
+      if (record+56!==locator || u32(record)!==0x06064b50 || small64(record+4)!==44 ||
+          u32(record+16)!==0 || u32(record+20)!==0) m.badZip();
+      const agree=(classic,wide,mask)=>{
+        if (classic!==mask && classic!==wide) m.badZip();
+        return wide;
+      };
+      agree(u16(end+4),0,max16);
+      agree(u16(end+6),0,max16);
+      count=agree(count,small64(record+32),max16);
+      if (small64(record+24)!==count) m.badZip();
+      agree(u16(end+8),count,max16);
+      span=agree(span,small64(record+40),max32);
+      start=agree(start,small64(record+48),max32);
+      end=record;
+    } else if (u16(end+4) || u16(end+6) || count!==u16(end+8)) m.badZip();
+    if (!count || start+span!==end) m.badZip();
+    if (count > LIMIT.entries) m.large();
+    // The Zip64 extra field contains only the fields replaced by sentinels,
+    // in the order uncompressed size, compressed size, offset, disk.
+    function sizes(at,length,plain,size,local=0,disk=0) {
+      const wide=plain===max32 || size===max32;
+      if (wide || local===max32 || disk===max16) {
+        const stop=at+length;
+        while (at+4<=stop && u16(at)!==1) at+=4+u16(at+2);
+        if (at+4>stop) m.badZip();
+        const last=at+4+u16(at+2);
+        if (last>stop) m.badZip();
+        at+=4;
+        const take=()=>{
+          if (at+8>last) m.badZip();
+          const value=small64(at);
+          at+=8;
+          return value;
+        };
+        if (plain===max32) plain=take();
+        if (size===max32) size=take();
+        if (local===max32) local=take();
+        if (disk===max16) {
+          if (at+4>last) m.badZip();
+          disk=u32(at);
+        }
+      }
+      if (disk) m.badZip();
+      return {plain,size,local,wide};
+    }
+    const files = new Map(), spans = [];
+    let total = 0, cursor = start;
+    for (let i=0; i<count; i++) {
+      const p = cursor;
+      if (p+46>end || u32(p)!==0x02014b50) m.badZip();
+      const flags = u16(p+8), method = u16(p+10), crc = u32(p+16);
+      const len = u16(p+28);
+      cursor += 46+len+u16(p+30)+u16(p+32);
+      if (flags & 0x2041) m.encrypted();
+      if (cursor>end || !len || len>2048) m.badZip();
+      const entry = sizes(p+46+len,u16(p+30),u32(p+24),u32(p+20),u32(p+42),u16(p+34));
+      const {size,plain,local}=entry;
+      if (flags & ~0x080e || (method!==0 && method!==8) || (method===0 && plain!==size)) m.badZip();
+      if (local+30>start || u32(local)!==0x04034b50) m.badZip();
+      if (u16(local+6)!==flags || u16(local+8)!==method || u16(local+26)!==len) m.badZip();
+      const payload = local+30+len+u16(local+28);
+      let after = payload+size;
+      if (after>start) m.badZip();
+      const nameBytes = data.subarray(p+46,p+46+len);
+      if (nameBytes.some((b,j) => data[local+30+j]!==b)) m.badZip();
+      // Some writers use the optional data descriptor instead of backpatching
+      // local sizes. Check both forms, including descriptors without signatures.
+      const header=sizes(local+30+len,u16(local+28),u32(local+22),u32(local+18));
+      const same = (found,expected) => found===expected || ((flags & 8) && found===0);
+      if (!same(u32(local+14),crc) || !same(header.size,size) || !same(header.plain,plain)) m.badZip();
+      if (flags & 8) {
+        const wide=header.wide || entry.wide, length=wide?20:12;
+        const matches = pos => pos+length<=start && u32(pos)===crc && u32(pos+4)===size &&
+          (wide ? u32(pos+8)===0 && u32(pos+12)===plain && u32(pos+16)===0 : u32(pos+8)===plain);
+        if (after+4<=start && u32(after)===0x08074b50 && matches(after+4)) after+=length+4;
+        else if (matches(after)) after+=length;
+        else m.badZip();
+      }
+      spans.push([local,after]);
+      total += plain;
+      if (plain>LIMIT.part || total>LIMIT.total) m.large();
+      let raw;
+      try { raw = new TextDecoder('utf-8',{fatal:true}).decode(nameBytes); } catch { m.badZip(); }
+      if (raw.startsWith('/')) m.badZip();
+      const directory = raw.endsWith('/');
+      const name = partPath(directory ? raw.slice(0,-1) : raw, '', m);
+      if (/(^|\/)(?:vba(?:project|data)[^/]*\.bin|activex|(?:intl)?macrosheets)(?:\/|$)/i.test(name)) m.macro();
+      if (directory) { if (plain) m.badZip(); continue; }
+      if (files.has(name)) m.badZip();
+      files.set(name,{payload,size,plain,method,crc});
+    }
+    if (cursor!==end) m.badZip();
+    spans.sort((a,b)=>a[0]-b[0]);
+    if (spans[0][0]!==0 || spans.some((s,i)=>i && spans[i-1][1]>s[0])) m.badZip();
+
+    async function bytes(path) {
+      const entry = files.get(path);
+      if (!entry) m.fail('工作簿缺少必要的文件，请重新另存为 .xlsx。','A required workbook part is missing. Save a fresh .xlsx copy.');
+      const {payload,size,plain,method,crc} = entry;
+      let result = data.subarray(payload,payload+size);
+      if (method===8) {
+        let inflater;
+        try { inflater = new DecompressionStream('deflate-raw'); }
+        catch { m.fail('此浏览器不能解压 XLSX。请升级浏览器，或使用 CSV。','This browser cannot unpack XLSX. Update it or use CSV.'); }
+        // Bound the *actual* output as well as the declared decompressed length.
+        const reader = new Blob([result]).stream().pipeThrough(inflater).getReader();
+        result = new Uint8Array(plain);
+        let used = 0;
+        try {
+          while (true) {
+            const {done,value} = await reader.read();
+            if (done) break;
+            if (used+value.length>plain) m.badZip();
+            result.set(value,used);
+            used += value.length;
+          }
+        } catch {
+          await reader.cancel().catch(()=>{});
+          m.badZip();
+        } finally { reader.releaseLock(); }
+        if (used!==plain) m.badZip();
+      }
+      if (crc32(result)!==crc) m.fail('XLSX 数据校验失败，文件可能损坏。请重新导出。','XLSX data failed its CRC check. Export the workbook again.');
+      return result;
+    }
+
+    async function xml(path) {
+      const data = await bytes(path);
+      const u16le = (data[0]===255 && data[1]===254) || (data[0]===60 && data[1]===0);
+      const u16be = (data[0]===254 && data[1]===255) || (data[0]===0 && data[1]===60);
+      const encoding = u16le ? 'utf-16le' : u16be ? 'utf-16be' : 'utf-8';
+      let text;
+      try { text = new TextDecoder(encoding,{fatal:true}).decode(data); } catch { m.badXml(); }
+      const declared = /^<\?xml\b[^?]*\bencoding\s*=\s*["']([^"']+)["']/i.exec(text)?.[1].toLowerCase();
+      if (declared && declared.replace(/^utf([18])/,'utf-$1')!==encoding &&
+          !(/^utf-?16$/.test(declared) && (u16le||u16be))) m.badXml();
+      if (/<!\s*(?:DOCTYPE|ENTITY)\b|<\?(?!xml\s)|\0/i.test(text)) m.badXml();
+      return text;
+    }
+    return {xml, has: name=>files.has(name)};
+  }
+
+  function parse(text, expected, m) {
+    // Keep DOM size bounded. Large flat data tables are parsed in windows below.
+    if (text.length > 6*MB) m.large();
+    let tags = 0;
+    for (let i=text.indexOf('<'); i!==-1; i=text.indexOf('<',i+1)) if (++tags>320000) m.large();
+    const doc = new DOMParser().parseFromString(text, 'application/xml'), root = doc.documentElement;
+    const ns = expected==='Types' ? [pkg+'content-types'] :
+      expected==='Relationships' ? [pkg+'relationships'] : mainNS;
+    if (!root || root.localName!==expected || !ns.includes(root.namespaceURI) ||
+        doc.doctype || doc.getElementsByTagNameNS('*','parsererror').length) m.badXml();
+    return root;
+  }
+  function* children(parent, name) {
+    for (let el=parent?.firstElementChild; el; el=el.nextElementSibling) {
+      if (el.namespaceURI===parent.namespaceURI && (!name || el.localName===name)) yield el;
+    }
+  }
+  // Metadata can carry optional extensions. Within data rows and string tables,
+  // skipping an unfamiliar node could shift a column or a shared-string index.
+  function* records(parent,m) {
+    for (let el=parent.firstChild; el; el=el.nextSibling) {
+      if (el.nodeType===1) {
+        if (el.namespaceURI!==parent.namespaceURI) m.badXml();
+        yield el;
+      } else if ((el.nodeType===3 || el.nodeType===4) && el.nodeValue.trim()) m.badXml();
+    }
+  }
+  function first(parent, name) {
+    for (const el of children(parent,name)) return el;
+    return null;
+  }
+  function only(parent, name, m) {
+    let found = null;
+    for (const el of children(parent,name)) {
+      if (found) m.badXml();
+      found = el;
+    }
+    if (!found) m.badXml();
+    return found;
+  }
+
+  // Preserve the original XML namespace declarations when parsing raw row
+  // windows. Only cut between complete elements; CDATA and comments can contain
+  // apparent closing tags and are never used to find window boundaries.
+  function table(text, shared, m) {
+    const kind = shared ? 'sst' : 'worksheet';
+    const group = root => shared ? root : only(root,'sheetData',m);
+    const item = shared ? 'si' : 'row';
+    const windowSize = 512*1024;
+    if (text.length>windowSize && !text.includes('<![CDATA[') && !text.includes('<!--')) {
+      const opening = name => {
+        const hit = new RegExp('<((?:[\\w.-]+:)?'+name+')(?=[\\s>])').exec(text);
+        if (!hit) return null;
+        let quote = '';
+        for (let i=hit.index+hit[0].length; i<text.length; i++) {
+          const ch = text[i];
+          if (quote) { if (ch===quote) quote=''; }
+          else if (ch==='"' || ch==="'") quote=ch;
+          else if (ch==='>') {
+            return {raw:text.slice(hit.index,i+1), begin:i+1, close:'</'+hit[1]+'>'};
+          }
+        }
+        return null;
+      };
+      const outer = opening(kind), owner = shared ? outer : opening('sheetData');
+      const end = owner && text.lastIndexOf(owner.close);
+      if (outer && owner && end>owner.begin) {
+        const root = parse(text.slice(0,owner.begin)+text.slice(end),kind,m);
+        group(root);
+        const head = outer.raw+(shared ? '' : owner.raw);
+        const tail = (shared ? '' : owner.close)+outer.close;
+        function* windows() {
+          const stop = new RegExp('</(?:[\\w.-]+:)?'+item+'\\s*>','g');
+          for (let start=owner.begin; start<end;) {
+            stop.lastIndex = start+windowSize;
+            const next = stop.exec(text) ? Math.min(stop.lastIndex,end) : end;
+            if (next-start > 6*MB) m.large();
+            yield group(parse(head+text.slice(start,next)+tail,kind,m));
+            start = next;
+          }
+        }
+        return { root, windows:windows() };
+      }
+    }
+    const root = parse(text,kind,m);
+    return {root, windows:[group(root)]};
+  }
+
+  async function relationships(zip, source, m) {
+    const slash = source.lastIndexOf('/');
+    const path = source.slice(0,slash+1)+'_rels/'+source.slice(slash+1)+'.rels';
+    const root = parse(await zip.xml(path),'Relationships',m), refs = new Map();
+    for (const r of children(root,'Relationship')) {
+      const id = r.getAttribute('Id'), type = r.getAttribute('Type') || '';
+      if (!id || refs.has(id)) m.badXml();
+      if (/\/(?:vbaProject|xlMacrosheet|xlIntlMacrosheet|activeXControl)/i.test(type)) m.macro();
+      const kind = relNS.some(ns=>type.startsWith(ns+'/')) ? type.slice(type.lastIndexOf('/')+1) : '';
+      const mode = r.getAttribute('TargetMode') || 'Internal';
+      if (mode!=='Internal' && mode!=='External') m.badXml();
+      const used = ['officeDocument','worksheet','sharedStrings','styles'].includes(kind);
+      if (used && mode==='External') m.fail('不支持外部工作表或外部数据部件。','External worksheets and data parts are not supported.');
+      refs.set(id,{kind,path:used ? partPath(r.getAttribute('Target'),source,m) : null});
+    }
+    return refs;
+  }
+
+  function part(refs, type, m) {
+    const matches = [...refs.values()].filter(ref=>ref.kind===type);
+    if (matches.length>1) m.badXml();
+    return matches[0]?.path;
+  }
+
+  async function metadata(zip, m) {
+    const types = parse(await zip.xml('[content_types].xml'),'Types',m);
+    for (const el of children(types)) {
+      if (/macroEnabled|vbaProject|macroSheet|activeX/i.test(el.getAttribute('ContentType')||'')) m.macro();
+    }
+    const rootRels = await relationships(zip,'',m);
+    const workbook = part(rootRels,'officeDocument',m);
+    if (!workbook) m.badXml();
+    const root = parse(await zip.xml(workbook),'workbook',m);
+    const refs = await relationships(zip,workbook,m);
+    const sheets = [], found = new Set(), paths = new Set();
+    let ignored = false;
+    for (const sheet of children(only(root,'sheets',m),'sheet')) {
+      const id = sheet.getAttributeNS(relNS[0],'id') || sheet.getAttributeNS(relNS[1],'id');
+      const target = refs.get(id);
+      if (!target) m.badXml();
+      if (target.kind==='chartsheet') { ignored=true; continue; }
+      const name = unescapeText(sheet.getAttribute('name') || '');
+      const state = sheet.getAttribute('state') || 'visible';
+      if (target.kind!=='worksheet' || !name || name.length>255 || found.has(name.toLowerCase()) ||
+          !['visible','hidden','veryHidden'].includes(state) || paths.has(target.path) || !zip.has(target.path)) m.badXml();
+      sheets.push({name,hidden:state!=='visible',path:target.path});
+      found.add(name.toLowerCase());
+      paths.add(target.path);
+    }
+    if (!sheets.length) m.fail('没有可导入的工作表。','No worksheets are available to import.');
+    return { sheets, ignored, external:!!first(root,'externalReferences'),
+      styles:part(refs,'styles',m), strings:part(refs,'sharedStrings',m) };
+  }
+
+  // Excel uses a lowercase x for escapes. A raw _X0041_ is literal text.
+  // Decode exactly once so _x005F_x0041_ stays the literal _x0041_.
+  const unescapeText = s => s.replace(/_x([0-9a-fA-F]{4})_/g, (_,hex)=>String.fromCharCode(parseInt(hex,16)));
+  function richText(node,m) {
+    let text = '';
+    for (const ch of records(node,m)) {
+      if (ch.localName==='t') {
+        if (ch.childElementCount) m.badXml();
+        text+=unescapeText(ch.textContent);
+      }
+      else if (ch.localName==='r') {
+        const run = only(ch,'t',m);
+        if (run.childElementCount) m.badXml();
+        text+=unescapeText(run.textContent);
+      } else if (!['rPh','phoneticPr'].includes(ch.localName)) m.badXml();
+      // rPh contains phonetic hints, not part of the value.
+      if (text.length>LIMIT.cellChars) m.fail('单元格超过 32,767 个字符。','A cell exceeds 32,767 characters.');
+    }
+    return text;
+  }
+  function sharedStrings(text,m) {
+    const values = [];
+    for (const sst of table(text,true,m).windows) {
+      for (const si of records(sst,m)) {
+        if (si.localName==='extLst') continue;
+        if (si.localName!=='si') m.badXml();
+        if (values.length>=600000) m.large();
+        values.push(richText(si,m));
+      }
+    }
+    return values;
+  }
+
+
+  const indexOf = s => /^\d{1,9}$/.test(s) ? Number(s) : -1;
+  const isDateId = n => (n>=14 && n<=22) || (n>=27 && n<=36) || (n>=45 && n<=47) ||
+    (n>=50 && n<=58) || (n>=71 && n<=81);
+  function numberStyle(id, code) {
+    if (code==null) {
+      if (isDateId(id)) return 'date';
+      if (id>=164 || id<0) return 'invalid';
+      return id===9 || id===10 ? 'percent' : 'plain';
+    }
+    if (code.length>512) return 'invalid';
+    // The normal Excel section order is positive, negative, zero, text.
+    // Split outside escapes and literals ("LOT;"000 is one section).
+    const parts = [];
+    let from=0, quoted=false;
+    for (let i=0; i<code.length; i++) {
+      const c=code[i];
+      if (c==='"') quoted=!quoted;
+      else if (!quoted && (c==='\\' || c==='_' || c==='*')) i++;
+      else if (!quoted && c===';') { parts.push(stylePart(code.slice(from,i))); from=i+1; }
+    }
+    if (quoted || parts.length>3) return 'invalid';
+    const last=stylePart(code.slice(from));
+    if (!parts.length) return last;
+    parts.push(last);
+    // A conditional mask can replace Excel's normal sign-based section order.
+    // Never guess a date or ID when that choice would change the value.
+    if (/\[[<>=]/.test(code)) return parts.every(p=>p==='plain') ? 'plain' : 'invalid';
+    return {sections:parts};
+  }
+  function stylePart(code) {
+    // Inspect tokens outside quoted strings, escapes and locale/colour codes.
+    // Numeric codes can have simple literal prefixes, e.g. "CTN-"000.
+    let raw='', pattern='', zeros=0, simple=true, suffix=false;
+    for (let i=0; i<code.length; i++) {
+      const c = code[i];
+      if (c==='"') {
+        const end=code.indexOf('"',i+1);
+        if (end<0) return 'invalid';
+        pattern+=code.slice(i+1,end);
+        if (zeros) suffix=true;
+        i=end;
+      } else if (c==='\\' || c==='_' || c==='*') {
+        if (i+1>=code.length) return 'invalid';
+        if (c==='\\') { pattern+=code[i+1]; if (zeros) suffix=true; }
+        i++;
+      } else if (c==='[') {
+        const end=code.indexOf(']',i+1);
+        if (end<0) return 'invalid';
+        if (/^(?:[hms]+|\$-f[48]00)$/i.test(code.slice(i+1,end))) return 'date';
+        i=end;
+      } else {
+        raw+=c;
+        if (c==='0') { pattern+='\0'; zeros++; }
+        else if (c==='-' || c===' ') { pattern+=c; if (zeros) suffix=true; }
+        else simple=false;
+      }
+    }
+    if (/[ymdhs]/i.test(raw.replace(/general/gi,''))) return 'date';
+    if (raw.includes('%')) return 'percent';
+    if (simple && zeros && (zeros>1 || (!suffix && pattern.length>zeros))) return {pattern,zeros};
+    if (/^0{2,}(?![0.])/.test(raw)) return 'invalid';
+    return 'plain';
+  }
+
+  function styles(text,m) {
+    const root = parse(text,'styleSheet',m), formats = new Map(), parents=[], result=[];
+    for (const fmt of children(first(root,'numFmts'),'numFmt')) {
+      const id = indexOf(fmt.getAttribute('numFmtId')), code=fmt.getAttribute('formatCode');
+      if (id<0 || code===null || (formats.has(id) && formats.get(id)!==code)) m.badXml();
+      formats.set(id,code);
+    }
+    for (const xf of children(first(root,'cellStyleXfs'),'xf')) {
+      parents.push(indexOf(xf.getAttribute('numFmtId') || '0'));
+    }
+    for (const xf of children(first(root,'cellXfs'),'xf')) {
+      const parent = parents[indexOf(xf.getAttribute('xfId'))] ?? 0;
+      const id = xf.hasAttribute('numFmtId') ? indexOf(xf.getAttribute('numFmtId')) : parent;
+      result.push(numberStyle(id,formats.get(id)));
+    }
+    return result.length ? result : ['plain'];
+  }
+
+  function notesFor(info,m) {
+    const counts = {}, examples = [];
+    function notice(type, ref) {
+      counts[type]=(counts[type]||0)+1;
+      if (ref && examples.length<3) examples.push(ref);
+    }
+    function invalid(code,ref) {
+      notice(code==='DATE' ? 'date' : code==='CACHE' ? 'missing' : 'bad',ref);
+      return '⟦'+code+' '+ref+'⟧';
+    }
+    function finish() {
+      const t=m.tr, n=counts, notes=[];
+      const issues = [
+        n.date && t('日期或时间 '+n.date+' 个',n.date+' date/time '+(n.date===1?'cell':'cells')),
+        n.missing && t('缺少公式结果 '+n.missing+' 个',n.missing+' missing formula '+(n.missing===1?'result':'results')),
+        n.bad && t('错误或不支持的值 '+n.bad+' 个',n.bad+' invalid '+(n.bad===1?'value':'values'))
+      ].filter(Boolean);
+      if (issues.length) {
+        const hint = [
+          n.date && t('若是编号，请核对并改存为文本。','Check any IDs and store them as text.'),
+          n.missing && t('请先在可信源表重算，再粘贴为值。','Recalculate in the trusted source workbook, then paste values.'),
+          n.bad && !n.long && t('请核对原单元格。','Check the source cells.')
+        ].filter(Boolean).join(' ');
+        notes.push(issues.join(t('，',', ')) + t('，已标记 ⟦…⟧，例如 ',' marked ⟦…⟧, e.g. ') +
+          examples.join(', ') + t('。','. ') + hint);
+      }
+      if (n.cached) notes.push(t('读取了 '+n.cached+' 个已保存的公式结果，未重新计算，结果可能过期。',
+        'Found '+n.cached+' saved formula '+(n.cached===1?'result':'results')+'. No recalculation. Check for stale values.'));
+      if (n.long || n.percent) notes.push([
+        n.long && t('16 位及以上的数值编码可能已舍入。请从源系统导出文本。','Numeric IDs with 16+ digits may already be rounded. Export them as text from the source.'),
+        n.percent && t('百分比按底层小数读取。','Percentages use the underlying decimal values.')
+      ].filter(Boolean).join(' '));
+      const extra = [
+        info.external && t('未访问外部链接。','External links were not accessed.'),
+        info.ignored && t('已跳过图表页。','Chart sheets were skipped.'),
+        n.hidden && t('包含隐藏行或列。','Hidden rows or columns are included.'),
+        n.merged && t('合并区域只保留原单元格值。','Merged cells were not filled down.')
+      ].filter(Boolean);
+      if (extra.length) notes.push(extra.join(' '));
+      return notes;
+    }
+    return {notice,invalid,finish};
+  }
+
+  const numeric = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+  function number(raw,style,ref,log) {
+    if (raw.length>512 || !numeric.test(raw)) return log.invalid('NUMBER',ref);
+    const value = Number(raw);
+    const significand = raw.split(/[eE]/,1)[0].replace(/^[+-]/,'').replace('.','').replace(/^0+/,'');
+    if (!Number.isFinite(value) || (value===0 && significand)) return log.invalid('NUMBER',ref);
+    if (style?.sections) {
+      const parts=style.sections;
+      style=parts[value<0 ? 1 : value===0 ? 2 : 0] ?? parts[0];
+    }
+    if (style==='date') return log.invalid('DATE',ref);
+    if (!style || style==='invalid') return log.invalid('STYLE',ref);
+    const digits = /^\+?(\d+)(?:\.0+)?$/.exec(raw)?.[1];
+    if (Math.abs(value)>=1e15) {
+      log.notice('long');
+      return log.invalid('PRECISION',ref);
+    }
+    if (style==='percent') log.notice('percent');
+    if (typeof style==='object') {
+      if (!digits && (!Number.isSafeInteger(value) || value<0)) return log.invalid('STYLE',ref);
+      const id = (digits || String(value)).padStart(style.zeros,'0');
+      let pos = 0;
+      return style.pattern.replace(/\0/g,()=>{
+        if (pos) return id[pos++];
+        pos=id.length-style.zeros+1;
+        return id.slice(0,pos);
+      });
+    }
+    if (digits && /^0\d/.test(digits)) return digits;
+    return value;
+  }
+
+  function cellValue(cell,ref,style,ctx,log) {
+    const {m, strings} = ctx;
+    const type = cell.getAttribute('t') || 'n';
+    let formula=false, v=null, inline=null;
+    for (const child of records(cell,m)) {
+      switch (child.localName) {
+        case 'f': if (formula) m.badXml(); formula=true; break;
+        case 'v': if (v || child.childElementCount) m.badXml(); v=child; break;
+        case 'is': if (inline) m.badXml(); inline=child; break;
+        case 'extLst': break;
+        default: m.badXml();
+      }
+    }
+    const raw = v?.textContent ?? '';
+    if (formula) {
+      if (!v || !raw) return log.invalid('CACHE',ref);
+      log.notice('cached');
+    }
+    if (type==='e') return log.invalid('ERROR',ref);
+    if (type==='inlineStr') {
+      if (v || formula) return log.invalid('TEXT',ref);
+      return inline ? richText(inline,m) : '';
+    }
+    if (inline) return log.invalid('TEXT',ref);
+    if (type==='str') return unescapeText(raw);
+    if (type==='s') return strings[indexOf(raw.trim())] ?? log.invalid('STRING',ref);
+    if (type!=='d' && type!=='b' && type!=='n') return log.invalid('TYPE',ref);
+    if (!raw) return '';
+    if (type==='d') return log.invalid('DATE',ref);
+    if (type==='b') {
+      if (/^(?:1|true)$/.test(raw)) return 'TRUE';
+      if (/^(?:0|false)$/.test(raw)) return 'FALSE';
+      return log.invalid('BOOL',ref);
+    }
+    return number(raw.trim(),style,ref,log);
+  }
+
+
+  function address(col,row) {
+    let s='';
+    for (;col;col=Math.floor((col-1)/26)) s=String.fromCharCode(65+(col-1)%26)+s;
+    return s+row;
+  }
+  function coordinates(value,m) {
+    const hit=/^([A-Z]{1,3})([1-9]\d{0,6})$/i.exec(value);
+    if (!hit) m.badXml();
+    let col=0;
+    for (const c of hit[1].toUpperCase()) col=col*26+c.charCodeAt(0)-64;
+    return [col,Number(hit[2])];
+  }
+  const hidden = el => /^(?:1|true)$/.test(el.getAttribute('hidden'));
+
+  function worksheet(text,ctx) {
+    const {m,formats,info} = ctx;
+    const {root,windows} = table(text,false,m), log=notesFor(info,m);
+    const columns=[], rows=[], seenRows=new Set();
+    let last=0, total=0, chars=0, cells=0;
+    if (first(root,'mergeCells')) log.notice('merged');
+    for (const group of children(root,'cols')) {
+      for (const col of children(group,'col')) {
+        if (hidden(col)) log.notice('hidden');
+        if (!col.hasAttribute('style')) continue;
+        const start=indexOf(col.getAttribute('min')), end=indexOf(col.getAttribute('max'));
+        if (start<=0 || end<start) m.badXml();
+        const style = indexOf(col.getAttribute('style'));
+        for (let i=start; i<=Math.min(end,LIMIT.cols); i++) columns[i]=style;
+      }
+    }
+    // Do not trust dimension hints. Only real row and cell coordinates can
+    // expand the result. Missing rows remain separate [] arrays.
+    for (const data of windows) {
+      for (const row of records(data,m)) {
+        if (row.localName!=='row') m.badXml();
+        if (hidden(row)) log.notice('hidden');
+        let line=last+1;
+        if (row.hasAttribute('r')) line=indexOf(row.getAttribute('r'));
+        else {
+          const firstRef=first(row,'c')?.getAttribute('r');
+          if (firstRef) line=coordinates(firstRef,m)[1];
+        }
+        if (line<1 || seenRows.has(line)) m.badXml();
+        if (line>LIMIT.rows) m.limit();
+        seenRows.add(line);
+        last=line;
+        while (rows.length<line) rows.push([]);
+        const result=rows[line-1], seenCols=new Set();
+        const rowStyle = row.hasAttribute('s') ? indexOf(row.getAttribute('s')) : null;
+        let col=0;
+        for (const cell of records(row,m)) {
+          if (cell.localName==='extLst') continue;
+          if (cell.localName!=='c') m.badXml();
+          if (++cells>600000) m.large();
+          const loc = cell.getAttribute('r');
+          if (loc!==null) {
+            const [x,y] = coordinates(loc,m);
+            if (y!==line) m.badXml();
+            col=x;
+          } else col++;
+          if (col>LIMIT.cols) m.limit();
+          if (seenCols.has(col)) m.badXml();
+          seenCols.add(col);
+          const style = cell.hasAttribute('s') ? indexOf(cell.getAttribute('s')) : rowStyle ?? columns[col] ?? 0;
+          const value = cellValue(cell,loc || address(col,line),formats[style],ctx,log);
+          if (value!=='' && ++total>LIMIT.cells) m.limit();
+          if (typeof value==='string') {
+            if (value.length>LIMIT.cellChars) m.fail('单元格超过 32,767 个字符。','A cell exceeds 32,767 characters.');
+            chars+=value.length;
+            if (chars>LIMIT.text) m.large();
+          }
+          while (result.length<col) result.push('');
+          result[col-1]=value;
+        }
+      }
+    }
+    return {rows,notes:log.finish()};
+  }
+
+  async function open(arrayBuffer,lang='en') {
+    const m=messages(lang), zip=archive(arrayBuffer,m);
+    const info=await metadata(zip,m);
+    const formats=info.styles ? styles(await zip.xml(info.styles),m) : ['plain'];
+    const strings=info.strings ? sharedStrings(await zip.xml(info.strings),m) : [];
+    const sheets=info.sheets.map(({name,hidden})=>({name,hidden}));
+    async function read(index) {
+      if (!Number.isInteger(index) || index<0 || index>=info.sheets.length)
+        m.fail('请选择有效的工作表。','Select a valid worksheet.');
+      const text=await zip.xml(info.sheets[index].path);
+      return worksheet(text,{m,info,formats,strings});
+    }
+    return {sheets,read};
+  }
+  return {open};
+})();
+
+// Local-only, static OOXML snapshots. No formulas, hyperlinks or external relationships.
+const CWWriter = (() => {
+  'use strict';
+  const NS = 'http://schemas.openxmlformats.org/';
+  const MAIN = NS + 'spreadsheetml/2006/main';
+  const REL = NS + 'officeDocument/2006/relationships';
+  const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const encoder = new TextEncoder();
+  const maxBytes = 96 * 1024 * 1024;
+  const tooBig = () => { throw new RangeError('Workbook too large. Export smaller batches.'); };
+
+  // ZIP method 0 (stored). Flush by chunk so even a large sheet never needs a giant JS string.
+  const crcTable = Uint32Array.from({length:256}, (_, v) => {
+    for (let bit = 0; bit < 8; bit++) v = (v >>> 1) ^ ((v & 1) ? 0xedb88320 : 0);
+    return v;
+  });
+  function archive() {
+    const parts = [], directory = [];
+    let size = 0;
+    function append(bytes) {
+      size += bytes.length;
+      if (size > maxBytes) tooBig();
+      parts.push(bytes);
+    }
+    function add(path, render) {
+      const offset = size, name = encoder.encode(path);
+      const header = new Uint8Array(30 + name.length), h = new DataView(header.buffer);
+      h.setUint32(0, 0x04034b50, true);
+      h.setUint16(4, 20, true);
+      h.setUint16(6, 0x800, true); // UTF-8
+      h.setUint16(12, 33, true); // fixed DOS date, 1980-01-01
+      h.setUint16(26, name.length, true);
+      header.set(name, 30);
+      append(header);
+      let pending = XML, crc = -1;
+      function flush() {
+        const bytes = encoder.encode(pending);
+        pending = '';
+        append(bytes);
+        for (let i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ crcTable[(crc ^ bytes[i]) & 255];
+      }
+      render(text => {
+        pending += text;
+        if (pending.length >= 65536) flush();
+      });
+      if (pending) flush();
+      const length = size - offset - header.length;
+      h.setUint32(14, ~crc, true);
+      h.setUint32(18, length, true);
+      h.setUint32(22, length, true);
+      const record = new Uint8Array(46 + name.length), d = new DataView(record.buffer);
+      d.setUint32(0, 0x02014b50, true);
+      d.setUint16(4, 20, true);
+      record.set(header.subarray(4, 30), 6);
+      d.setUint32(42, offset, true);
+      record.set(name, 46);
+      directory.push(record);
+    }
+    function finish() {
+      const start = size;
+      for (const entry of directory) append(entry);
+      const end = new Uint8Array(22), d = new DataView(end.buffer);
+      d.setUint32(0, 0x06054b50, true);
+      d.setUint16(8, directory.length, true);
+      d.setUint16(10, directory.length, true);
+      d.setUint32(12, size - start, true);
+      d.setUint32(16, start, true);
+      append(end);
+      const output = new Uint8Array(size);
+      let at = 0;
+      for (const part of parts) { output.set(part, at); at += part.length; }
+      return output;
+    }
+    return { add, finish };
+  }
+
+  // Protect literal SpreadsheetML escapes before encoding characters XML 1.0 cannot represent.
+  const entities = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&apos;', '\r':'&#13;' };
+  function xml(text) {
+    if (/[\ud800-\udfff]/u.test(text)) throw new TypeError('Invalid Unicode in workbook text.');
+    // Encoding a control character also introduces an underscore after a literal "_x1234".
+    return text.replace(/_(?=[xX][\da-fA-F]{4}[_\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff])|[&<>"'\x00-\x08\x0b-\x1f\ufffe\uffff]/g,
+      c => entities[c] || '_x' + c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0') + '_');
+  }
+  function sheetName(raw, names) {
+    const base = String(raw ?? '').replace(/[\\/?*:[\]\x00-\x1f\ufffe\uffff]/g, ' ')
+      .replace(/^[\s']+|[\s']+$/g, '') || 'Sheet';
+    for (let i = 1; ; i++) {
+      const suffix = i === 1 ? '' : ' (' + i + ')';
+      const name = base.slice(0, 31 - suffix.length).replace(/[\ud800-\udbff]$/, '').replace(/[\s']+$/, '') + suffix;
+      if (!names.has(name.toUpperCase())) {
+        names.add(name.toUpperCase());
+        return name;
+      }
+    }
+  }
+  const columns = Array.from({length:301}, (_, i) => {
+    let name = '';
+    for (++i; i; i = Math.floor((i - 1) / 26)) name = String.fromCharCode(65 + (i - 1) % 26) + name;
+    return name;
+  });
+  function autoWidth(rows, col) {
+    let width = 12;
+    for (let i = 0; i < Math.min(rows.length, 40); i++) {
+      let chars = i ? 2 : 5;
+      for (const c of String(rows[i][col] ?? '').slice(0, 48)) chars += c.charCodeAt(0) > 255 ? 2 : 1;
+      width = Math.max(width, chars);
+    }
+    return Math.min(44, width);
+  }
+
+  function prepare(sheets) {
+    if (!Array.isArray(sheets) || !sheets.length) throw new TypeError('Expected at least one worksheet.');
+    if (sheets.length > 32) tooBig();
+    let filled = 0, positions = 0;
+    const names = new Set(['HISTORY']); // reserved by Excel change tracking
+    return sheets.map(({name, rows, widths = [], freeze = 1, filter = true}) => {
+      if (!Array.isArray(rows) || !rows.length || !Array.isArray(rows[0]) || !rows[0].length)
+        throw new TypeError('Each worksheet requires a header row.');
+      if (rows.length > 50001) tooBig();
+      let count = 0;
+      for (const row of rows) {
+        if (!Array.isArray(row)) throw new TypeError('Expected a worksheet row.');
+        positions += row.length;
+        if (row.length > 300 || positions > 48000000) tooBig();
+        count = Math.max(count, row.length);
+        for (const value of row) {
+          if (value == null || value === '') continue;
+          if (++filled > 1000000) tooBig();
+          if (typeof value === 'string') {
+            if (value.length > 32767) throw new RangeError('A cell exceeds the Excel text limit.');
+          } else if (!Number.isFinite(value)) throw new TypeError('Expected text, a finite number or a blank.');
+        }
+      }
+      const sizes = Array.from({length:count}, (_, i) => Number.isFinite(widths[i])
+        ? Math.min(255, Math.max(1, widths[i])) : autoWidth(rows, i));
+      return { name:sheetName(name, names), rows, sizes, filter,
+        frozen:Number.isInteger(freeze) ? Math.min(count, Math.max(0, freeze)) : 1 };
+    });
+  }
+
+  function cell(ref, value, head) {
+    if (typeof value === 'number') {
+      const magnitude = Math.abs(value);
+      // Excel rounds long identifiers. Preserve the supplied digits as text in that case.
+      if (magnitude < 1e15 && (!magnitude || magnitude >= 2.2250738585072014e-308)) {
+        const n = Number.isInteger(value) ? value : Number(value.toPrecision(15));
+        return '<c r="' + ref + '" s="' + (head ? 1 : 3) + '"><v>' + n + '</v></c>';
+      }
+    }
+    const text = String(value ?? '');
+    const space = /^\s|\s$/.test(text) ? ' xml:space="preserve"' : '';
+    return '<c r="' + ref + '" s="' + (head ? 1 : 2) + '" t="inlineStr"><is><t' + space + '>' +
+      xml(text) + '</t></is></c>';
+  }
+  function worksheet({rows, sizes, frozen, filter}, put) {
+    const bounds = 'A1:' + columns[sizes.length - 1] + rows.length;
+    const top = columns[frozen] + '2', pane = frozen ? 'bottomRight' : 'bottomLeft';
+    put('<worksheet xmlns="' + MAIN + '"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' +
+      '<dimension ref="' + bounds + '"/><sheetViews><sheetView workbookViewId="0" showGridLines="0">' +
+      '<pane ' + (frozen ? 'xSplit="' + frozen + '" ' : '') + 'ySplit="1" topLeftCell="' + top +
+      '" activePane="' + pane + '" state="frozen"/><selection pane="' + pane + '" activeCell="' +
+      top + '" sqref="' + top + '"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="16"/><cols>');
+    sizes.forEach((size, i) => put('<col min="' + (i+1) + '" max="' + (i+1) +
+      '" width="' + size + '" customWidth="1"/>'));
+    put('</cols><sheetData>');
+    rows.forEach((row, i) => {
+      const nr = i + 1;
+      put('<row r="' + nr + '"' + (i ? '' : ' ht="30" customHeight="1"') + '>');
+      for (let j = 0; j < (i ? row.length : sizes.length); j++) {
+        if (i && (row[j] == null || row[j] === '')) continue;
+        put(cell(columns[j] + nr, row[j], !i));
+      }
+      put('</row>');
+    });
+    put('</sheetData>');
+    if (filter) put('<autoFilter ref="' + bounds + '"/>');
+    const width = sizes.reduce((a,b) => a+b, 0);
+    const landscape = width > 92 || sizes.length > 6;
+    put('<pageMargins left="0.35" right="0.35" top="0.5" bottom="0.5" header="0.25" footer="0.25"/>' +
+      '<pageSetup paperSize="9" orientation="' + (landscape ? 'landscape' : 'portrait') +
+      '" fitToWidth="' + Math.ceil(width / 185) + '" fitToHeight="0"/></worksheet>');
+  }
+
+  const styles = '<styleSheet xmlns="' + MAIN + '">' +
+    '<fonts count="2"><font><sz val="10"/><color rgb="FF183F3E"/><name val="Helvetica Neue"/></font>' +
+    '<font><b/><sz val="10"/><color rgb="FFF5FFFC"/><name val="Helvetica Neue"/></font></fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF133E3D"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="2"><border/><border><bottom style="thin"><color rgb="FFDFECE8"/></bottom></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1">' +
+    '<alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="49" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyNumberFormat="1" applyAlignment="1">' +
+    '<alignment vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1">' +
+    '<alignment vertical="center"/></xf></cellXfs>' +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+
+  function write(sheets) {
+    const tabs = prepare(sheets), zip = archive();
+    const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+    const types = [], links = [], titles = [], entries = [];
+    function part(path, type) {
+      types.push('<Override PartName="/xl/' + path + '" ContentType="' + mime + type + '+xml"/>');
+    }
+    const rels = links => '<Relationships xmlns="' + NS + 'package/2006/relationships">' + links.join('') + '</Relationships>';
+    const link = (id, kind, to) => '<Relationship Id="rId' + id + '" Type="' + REL + '/' + kind + '" Target="' + to + '"/>';
+    part('workbook.xml', 'sheet.main');
+    part('styles.xml', 'styles');
+    links.push(link(0, 'styles', 'styles.xml'));
+    tabs.forEach((tab, i) => {
+      const id = i+1, path = 'worksheets/sheet' + id + '.xml';
+      part(path, 'worksheet');
+      links.push(link(id, 'worksheet', path));
+      entries.push('<sheet name="' + xml(tab.name) + '" sheetId="' + id + '" r:id="rId' + id + '"/>');
+      // Built-in print title repeats the header. Quote the tab name even if it looks numeric.
+      titles.push('<definedName name="_xlnm.Print_Titles" localSheetId="' + i + '">&apos;' +
+        xml(tab.name.replace(/'/g, "''")) + '&apos;!$1:$1</definedName>');
+    });
+    zip.add('[Content_Types].xml', put => put('<Types xmlns="' + NS + 'package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' + types.join('') + '</Types>'));
+    zip.add('_rels/.rels', put => put(rels([link(1, 'officeDocument', 'xl/workbook.xml')])));
+    zip.add('xl/workbook.xml', put => put('<workbook xmlns="' + MAIN + '" xmlns:r="' + REL +
+      '"><bookViews><workbookView/></bookViews><sheets>' + entries.join('') +
+      '</sheets><definedNames>' + titles.join('') + '</definedNames></workbook>'));
+    zip.add('xl/_rels/workbook.xml.rels', put => put(rels(links)));
+    zip.add('xl/styles.xml', put => put(styles));
+    tabs.forEach((tab, i) => zip.add('xl/worksheets/sheet' + (i+1) + '.xml', put => worksheet(tab, put)));
+    return zip.finish();
+  }
+  return { write };
+})();
+
+// One set of report tables backs the preview, printout and XLSX export.
+const CWReport=(()=>{
+  function titles(lang){
+    const zh=lang==='zh';
+    return zh?{packed:'已装',ok:'相符',over:'多装',short:'少装',missing:'未装',extra:'计划外'}:
+              {packed:'Packed',ok:'Match',over:'Over',short:'Short',missing:'Missing',extra:'Unplanned'};
+  }
+  function split(result,lang,settings={}) {
+    const t=(a,b)=>lang==='zh'?a:b, st=result.stat, label=titles(lang);
+    const po=t('采购单号','PO'), box=t('箱号','Carton'), qty=t('实装件数','Packed units'), source=t('明细行号','Packing rows'), per=t('每箱件数','Per carton');
+    const order=t('应发件数','Ordered units'), basis=t('整行均分','Split total');
+    const gross=t('毛重 (kg)','Gross (kg)'), net=t('净重 (kg)','Net (kg)'), cbm=t('体积 (m³)','Volume (m³)');
+    const state=st.errors?t('数据有误','Invalid data'):st.diffs?t('存在差异','Differences found'):st.warnings?t('有待确认项','Review needed'):result.expected?t('数量相符','Matched counts'):t('仅汇总装箱','Packing summary only');
+    const summary={id:'summary',name:t('核对摘要','Summary'),filter:false,widths:[32,54],rows:[
+      [t('项目','Metric'),t('核对结果快照','Report snapshot')],[t('结果','Status'),state],
+      [t('匹配字段','Comparison key'),[...(result.byPO?[po]:[]),...(result.byBox?[box]:[]),'SKU'].join(' + ')],
+      [t('连号箱件数','Packing range basis'),settings.qtyMode==='total'?basis:per],
+      [t('箱号处理','Carton interpretation'),settings.literal?t('原样读取','Literal IDs'):t('展开连续箱号','Expand ranges')],
+      [t('错误','Errors'),st.errors],[t('待确认','Review items'),st.warnings]
+    ]};
+    if(result.byBox)summary.rows.push([t('计划表连号件数','Plan range basis'),settings.orderMode==='total'?basis:per]);
+    const issues={id:'issues',name:t('源表检查','Input checks'),widths:[17,17,17,23,24,88],freeze:1,rows:[
+      [t('级别','Level'),t('来源','Source'),t('行号','Row'),box,'SKU',t('提示','Review note')],
+      ...result.issues.map(x=>[x.level==='error'?t('错误','Error'):t('待确认','Review'),x.source==='order'?t('计划','Order'):t('装箱','Packing'),x.row,x.box,x.sku,x.text])
+    ]};
+    if(st.extra)summary.rows.push([t('未列出的提示数','Additional checks not shown'),st.extra]);
+    if(st.errors)return [summary,issues];
+    const list=v=>{const a=[...v];return a.length>60?a.slice(0,60).join(', ')+' … ('+a.length+')':a.join(', ')};
+    const audit={id:'audit',name:t('数量核对','Reconciliation'),widths:[16,...result.byPO?[20]:[],...result.byBox?[18]:[],24,16,16,17,32,23,23],freeze:2,delta:4+Number(result.byPO)+Number(result.byBox),rows:[
+      [t('状态','Status'),...result.byPO?[po]:[],...result.byBox?[box]:[],'SKU',order,qty,t('差额','Variance'),t('实装箱号','Packed in'),source,t('订单行号','Order rows')],
+      ...result.groups.map(g=>[label[g.state],...result.byPO?[g.po]:[],...result.byBox?[g.box]:[],g.sku,g.ordered,g.packed,g.delta,list(g.boxes),list(g.packRows),list(g.orderRows)])
+    ]};
+    const pack={id:'cartons',name:t('逐箱汇总','Cartons'),widths:[22,25,36,14,16,16,16,16,16,18,23],rows:[
+      [box,po,'SKU',qty,gross,net,t('长 (cm)','Length cm'),t('宽 (cm)','Width cm'),t('高 (cm)','Height cm'),cbm,source],
+      ...result.cartons.map(c=>[c.id,list(c.pos),list(c.skus),c.units,c.gross??null,c.net??null,c.l??null,c.w??null,c.h??null,c.cbm??null,list(c.lines.map(x=>x.row))])
+    ]};
+    const lines={id:'lines',name:t('装箱展开','Packing lines'),widths:[21,22,30,18,22],rows:[
+      [box,po,'SKU',qty,source],...result.actual.map(a=>[a.box,a.po,a.sku,a.qty,a.row])
+    ]};
+    const matrixAvailable=st.cartons<=290 && result.matrix.length*st.cartons<=180000 && result.actual.length<=40000;
+    const matrix=matrixAvailable?{id:'matrix',name:t('装箱矩阵','Box matrix'),widths:[20,22,14,...Array(st.cartons).fill(15)],freeze:3,filter:false,rows:[
+      [po,'SKU',qty,...result.cartons.map(b=>b.id)],
+      ...result.matrix.map(row=>[row.po,row.sku,row.units,...result.cartons.map(b=>row.cells.get(b.id)??null)])
+    ]}:null;
+    const missing=t('未提供完整数值','Incomplete or absent');
+    summary.rows.push([t('实装箱数','Cartons'),st.cartons],[t('其中混装箱','Mixed cartons'),st.mixed],[t('实装 SKU 数','Distinct packed SKUs'),st.skus],[qty,st.units]);
+    if(result.expected)summary.rows.push([order,st.ordered],[t('差异项数','Discrepancies'),st.diffs],[t('少装件数','Short units'),st.short],[t('多装件数','Over units'),st.over],[t('差额口径','Variance basis'),t('实装件数减应发件数','Packed minus ordered')]);
+    summary.rows.push([gross,st.gross??missing],[net,st.net??missing],[cbm,st.volume??missing]);
+    if(!matrix)summary.rows.push([t('矩阵未导出','Matrix omitted'),t('超过矩阵上限，请使用装箱展开。','Matrix limit reached. Use Packing lines.')]);
+    if(st.cartons>60 || result.actual.length>60)summary.rows.push([t('较长明细','Long lists'),t('摘要字段只显示前 60 项，请以装箱展开为准。','List cells show up to 60 entries. See Packing lines.')]);
+    return [summary,result.expected?audit:null,st.warnings?issues:null,pack,matrix,lines].filter(Boolean);
+  }
+  return {split,titles};
+})();
+
+// Icons, controls and reusable presentation helpers. No remote assets.
+const CWView = (()=>{
+  const paths={
+    sheet:'M6 3h8l5 5v13H5V3h1 M14 3v6h5 M8 13h8M8 17h8 M12 13v4',
+    file:'M5 3h9l5 5v13H5z M14 3v5h5 M9 14l2 2 4-4',
+    download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    upload:'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',
+    copy:'M9 9h11v12H9zM6 16H4V3h11v3',
+    paste:'M9 5H5v16h14V5h-4 M9 3h6v5H9zM9 12h6m-6 4h4',
+    lock:'M6 10h12a1 1 0 0 1 1 1v9H5v-9a1 1 0 0 1 1-1M8 10V7a4 4 0 0 1 8 0v3M12 14v2',
+    check:'M5 12l4 4L19 6',
+    circle:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
+    x:'M6 6l12 12 M18 6 6 18',
+    edit:'M4 20l4-1L20 7l-3-3L5 16z M14 7l3 3',
+    box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',
+    order:'M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6M9 12h6M9 16h3',
+    settings:'M4 6h3m4 0h9M4 12h10m4 0h2M4 18h5m4 0h7M7 4h4v4H7zM14 10h4v4h-4zM9 16h4v4H9z',
+    warning:'M11.1 4.1a1 1 0 0 1 1.8 0L22 20H2zM12 10v4m0 3h.01',
+    info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v.4',
+    globe:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M3 12h18 M12 3Q5 12 12 21Q19 12 12 3',
+    find:'M16.5 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M15.5 15.5L21 21',
+    print:'M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7zM17 11h.2',
+    help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 5 2c-1.4 1.2-2 1.2-2 3m0 3h.05',
+    down:'M6 9l6 6 6-6',
+    play:'M7 4l12 8-12 8z',
+    chat:'M4 4h16v13h-9l-5 4v-4H4zM8 9h8M8 13h5',
+    grid:'M3 4h18v16H3z M3 9h18 M3 14h18 M9 4v16 M15 4v16',
+    scan:'M3 8V4h4M17 4h4v4M3 16v4h4m10 0h4v-4M7 8v8M10 8v8M14 8v8M17 8v8',
+    reset:'M4 11a8 8 0 1 1 2 6M4 5v6h6',
+    plus:'M12 5v14M5 12h14',
+    trash:'M5 7h14M10 4h4M7 7l1 13h8l1-13M10 10v7M14 10v7'
+  };
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const icon=(name,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="${paths[name]||''}"/></svg>`;
+  const mark=`<svg xmlns="http://www.w3.org/2000/svg" width="36" height="38" viewBox="0 0 36 38" fill="none" aria-hidden="true"><path d="M18 1 34 9.6 18 18 2 9.6z" fill="#11ab87"/><path d="M2 12.5 16.6 20v16.8L2 28.5z" fill="#103f3d"/><path d="M19.4 20 34 12.5v6l-14.6 7.8z" fill="#19c79b"/><path d="M19.4 29.5 34 21.7v6.8l-14.6 8.3z" fill="#087e6b"/><path d="M9.3 5.7 25 14" stroke="#f7fffd" stroke-width="2.2"/></svg>`;
+  const artwork=`<svg viewBox="0 0 204 128" fill="none" aria-hidden="true" class="parcel-art">
+    <path d="M8 85 110 41 196 86 92 127Z" fill="#ceebe5"/><path d="M18 92 101 58 177 91 96 125Z" fill="#b7dfd6"/>
+    <g stroke="#8fc3b9" stroke-linejoin="round"><path d="M5 59 59 34 102 54M122 115l72-30-21-10M32 110l23 11" stroke-dasharray="4 5"/></g>
+    <path d="M46 45 100 20 151 43 96 70z" fill="#f4c584"/><path d="M46 45 96 69v49L46 93z" fill="#d79750"/><path d="M96 69 151 43v50l-55 25z" fill="#e6aa64"/>
+    <path d="M68 34.8 79 29.7 130 53l-11 5.4Z" fill="#fff0d2"/><path d="M119 58.2 130 53v15l-11 5.4z" fill="#ffe1af"/><path d="M51 74l17 8v11l-17-8z" fill="#fbebd5"/>
+    <path d="M55 79v5m3-3v5m3-4v5m3-3v5" stroke="#815b35" stroke-width="1.8"/>
+    <path d="M17 62 45 49 74 63 46 77z" fill="#5dceac"/><path d="M17 62 46 76v28L17 90z" fill="#118c79"/><path d="M46 76 74 63v27l-28 14z" fill="#20ab90"/>
+    <path d="M28 57 34 54 63 68l-6 3z" fill="#c9fae9"/><path d="M57 71 63 68v8l-6 3z" fill="#b4eddc"/>
+    <g transform="translate(133 12) rotate(9 22 31)"><rect width="49" height="63" rx="5" x="1" y="4" fill="#004939" opacity=".19"/><rect width="49" height="63" rx="5" fill="white" stroke="#95cec0"/><path d="M10 15h18" stroke="#174744" stroke-width="3" stroke-linecap="round"/><path stroke="#a9d3c7" stroke-width="3" stroke-linecap="round" d="M20 26h18m-18 10h12m-12 10h16"/><path d="m9 26 2 2 4-5m-6 13 2 2 4-5" stroke="#079679" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m10 45 4 4m0-4-4 4" stroke="#df6835" stroke-width="2" stroke-linecap="round"/></g>
+    <circle cx="148" cy="84" r="19" fill="#064d43" stroke="#e7faf4" stroke-width="3"/><path d="m140 84 5 5 10-11" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 18v13M45.5 24.5h13M185 97v9m-4.5-4.5h9" stroke="#25aa90" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+  function btn(action,text,ico='',classes='',attrs=''){
+    return `<button type="button" data-act="${action}" class="btn ${classes}" ${attrs}>${ico?icon(ico):''}${text}</button>`;
+  }
+  const opt=(value,label,selected)=>`<option value="${esc(value)}"${selected?' selected':''}>${esc(label)}</option>`;
+  const select=(name,options,value,attrs='')=>`<span class="selector"><select id="${name}" ${attrs}>${options.map(([v,t])=>opt(v,t,String(value)===String(v))).join('')}</select>${icon('down',16)}</span>`;
+  const repo='https://github.com/anchunking-star/cartonweave';
+  function dialog(title,body,footer,zh,wide='') {
+    return `<div class="dialog-card ${wide}"><div class="dialog-top"><h2 id="d-title">${esc(title)}</h2>${btn('close','','x','icon-only',`aria-label="${zh?'关闭':'Close'}"`)}</div><div class="dialog-body">${body}</div><div class="dialog-actions">${footer}</div></div>`;
+  }
+  function textTable(rows,n=5){
+    if(!rows.length)return '';
+    return `<div class="tbl-wrap small-table" tabindex="0"><table>${rows.slice(0,n).map((r,i)=>`<tr>${Array.from(r).slice(0,15).map(c=>`<${i===0?'th':'td'}>${esc(String(c??'').slice(0,80))}</${i===0?'th':'td'}>`).join('')}</tr>`).join('')}</table></div>`;
+  }
+  return {esc,icon,mark,artwork,btn,select,repo,dialog,textTable};
+})();
+
+// The static shell also serves as the accessible, pre-rendered first page.
+function cwShell(lang, hosted=false){
+  const zh=lang==='zh', t=(a,b)=>zh?a:b;
+  const {esc,mark,icon,btn,artwork,repo}=CWView;
+  const art=artwork;
+  const template=btn('sample-file',t('下载模板','Sample XLSX'),'download','flat no-xs');
+  const support=btn('help',t('使用说明','How to use'),'help','flat nav-help');
+  const consult=hosted?btn('quote',t('定制询价','Custom templates'),'','small outline contact'):'';
+  const buttonLang=btn('language',t('EN','中文'),'globe','flat language',`lang="${zh?'en':'zh'}"`);
+  return `<a class="skip" href="#main">${t('跳到工作区','Skip to workspace')}</a>
+    <header class="nav"><div class="frame navin">
+      <a class="brand" href="#top" data-act="top">${mark}<span>CartonWeave</span></a>
+      <nav aria-label="${t('导航','Main navigation')}">${support}${template}${buttonLang}${consult}</nav>
+    </div></header>
+    <main id="main" class="frame" tabindex="-1">
+      <h1 id="headline" tabindex="-1">${t('混装箱核对','Packing list checker')}</h1>
+      <div id="inputs">
+        <div class="lead">
+        <p>${t('按采购单和 SKU 核对装箱数量。同一箱有多款商品，重量和体积只算一次。','Match packed quantities to each PO and SKU. Count each carton’s weight and volume once.')}</p>
+        ${btn('demo',t('试用示例','Try example'),'play','flat green quick-demo','id="quick-demo"')}
+        </div>
+        <div class="entry-panel">
+          <div class="pair">
+          ${['pack','order'].map((kind,i)=>`<section class="card" aria-labelledby="title-${kind}">
+            <div class="card-head"><h2 id="title-${kind}">${icon(i?'order':'box',22)}${i?t('订单或装箱计划','Order or box plan'):t('装箱明细','Packing list')}${i?`<span class="opt">${t('选填','Optional')}</span>`:''}</h2>
+              ${btn('paste-'+kind,t('粘贴数据','Paste data'),'paste','flat green paste')}
+            </div>
+            <div id="area-${kind}" class="data-area">${cwEmpty(kind,zh)}</div>
+            <input type="file" id="file-${kind}" accept=".xlsx,.csv,.tsv,.txt" hidden>
+          </section>`).join('')}
+          </div>
+          <div class="control-strip"><div class="qty"><span id="qtylabel">${t('连号箱数量','Range quantities')}</span>
+          <div class="segment" role="group" aria-labelledby="qtylabel">${btn('each',t('每箱件数','Per carton'),'','seg','aria-pressed="true"')}${btn('total',t('整行均分','Split total'),'','seg','aria-pressed="false"')}</div>
+          ${btn('rules',t('更多设置','Settings'),'settings','flat soft')}</div>
+          ${btn('run',t('开始核对','Check packing list'),'check','primary start')}</div>
+          <div id="in-error" class="err" role="alert" hidden></div>
+        </div>
+        <div class="under"><button type="button" class="text-link" data-act="privacy">${icon('lock',15)}${t('文件只在本机处理','Files stay on your device')}</button><span class="under-dot">/</span>
+          ${btn('sample-file',t('下载 Excel 模板','Download sample workbook'),'download','flat green')}
+          <span class="grow"></span>${btn('clear',t('清空','Clear all'),'trash','flat soft','hidden id="clear"')}
+        </div>
+        <aside class="sample" id="demo">
+          ${art}
+          <div class="sample-text"><h2>${t('都是 192 件，怎么还会发错？','192 ordered. 192 packed. What’s off?')}</h2>
+          <p>${t('试试两张采购单、8 个箱子的示例，找出互相抵消的 4 处数量差异。','Try two purchase orders and eight cartons. Find four differences that cancel out in the totals.')}</p></div>
+          ${btn('demo',t('查看示例','Try the example'),'play','outline demo-btn')}
+        </aside>
+      </div>
+      <section id="results" aria-label="${t('核对报告','Reconciliation report')}" hidden></section>
+      <section id="service">${hosted?`<div class="service-bar"><div><strong>${t('需要套用客户指定的 Excel 格式？','Need to match a buyer’s Excel format?')}</strong><p>${t('可先用模拟数据评估表头映射、混箱矩阵或固定版式。无需上传原表。','Explore column mapping, carton matrices or a fixed layout with sample data. Keep the original workbook private.')}</p></div>${btn('quote',t('查看参考价','See estimates'),'chat','outline')}</div>`:''}</section>
+      <details class="guide" id="guide">
+        <summary>${t('表格怎么填？','What columns do I need?')}${icon('down')}</summary>
+        <div class="guide-text">${cwHelp(zh)}</div>
+      </details>
+    </main>
+    <footer class="frame"><div class="foot-name">CartonWeave <span>v1.0</span></div><div class="footlinks">
+      ${hosted?`<a href="/CartonWeave-${lang}.html" download data-act="offline">${icon('download',15)}${t('离线版','Offline copy')}</a>`:''}
+      ${hosted?btn('lookup',t('查询询价','Check request'),'','flat'):''}
+      ${btn('privacy',t('隐私说明','Privacy'),'','flat')}
+      <a href="${repo}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="${repo}/issues/new/choose" target="_blank" rel="noopener noreferrer">${t('反馈','Feedback')}</a>
+    </div></footer>
+    <dialog id="dialog" aria-labelledby="d-title"></dialog>
+    <div id="toast" class="toast" role="status" hidden></div><div id="print"></div>`;
+}
+function cwEmpty(kind,zh) {
+  const t=(a,b)=>zh?a:b,pack=kind==='pack';
+  const hint=pack?t('箱号、SKU、数量','Carton ID, SKU, quantity'):t('SKU、应发数量，可加采购单号或箱号','SKU, ordered quantity, optional PO or carton');
+  return `<button type="button" class="drop" data-act="file-${kind}" data-drop="${kind}" aria-label="${pack?t('选择装箱明细','Select a packing list'):t('选择订单','Select an order')}">
+    <span class="dropicon">${CWView.icon(pack?'upload':'sheet',25)}</span>
+    <span class="drop-title"><b>${t('选择文件','Choose a file')}</b>${t(' 或拖入此处',' or drop it here')}</span>
+    <span class="drop-hint">${hint}</span>
+    <span class="drop-formats">XLSX, CSV, TSV <i></i> ${t('最大 10 MB','10 MB max')}</span>
+  </button>`;
+}
+function cwHelp(zh){
+  const rows=zh?[
+    ['装箱明细','第一行放表头。每行写箱号、SKU 和正整数件数。若同箱混装多个 SKU，逐行重复箱号。可加采购单号、整箱毛重和净重（kg）、长宽高（cm）。'],
+    ['连号箱','C001~C003 表示 3 箱。每箱 12 件时合计 36 件。若表里写的是 36 件，改选“整行均分”。分配不均要逐箱填写。箱号本身有连字符时，可在更多设置中按原样读取。'],
+    ['订单或装箱计划','至少要有 SKU 和应发数量。两表都有采购单号时，按采购单与 SKU 配对。计划表有箱号时还会逐箱核对。未提供计划表时，只汇总实装并检查异常。'],
+    ['混装与重号','一批内，每个箱号只代表一个实物箱。同箱毛重可重复填写或只填一行，数值冲突会提示。不同货件若复用箱号，请先加前缀。件数始终按明细累计。'],
+    ['编码与范围','保留大小写和前导零，去掉编码两端空白。请把编码列设为文本，避免 Excel 将箱号转成日期。先去掉小计，补齐合并行。每表最多 25,000 行、300 列、30 万个非空单元格。展开后合计最多 50,000 行、20,000 箱。'],
+    ['报告','Excel 报告是核对时的快照，不会改动源文件。报告按装箱数量减应发数量计算差额。正数为多装，负数为少装。请与实际货物和客户要求复核。']
+  ]:[
+    ['Packing list','Start with headers. Enter a carton ID, SKU and positive unit count per row. Repeat the carton ID for mixed SKUs. Optionally add a PO, gross and net kg per carton, length, width and height in cm.'],
+    ['Carton ranges','C001~C003 means three cartons. At 12 units per carton the line holds 36 units. If the row says 36, choose Split total. Enter uneven splits separately. Use literal IDs in Settings for hyphenated labels.'],
+    ['Order or box plan','Include SKU and ordered quantity. With PO on both sheets, checks use PO and SKU. Include carton IDs on the plan to compare individual boxes too. Without a plan, only the packing list is summarized and checked.'],
+    ['Mixed cartons','Use a unique ID for each physical carton in a shipment. Enter the same gross weight on each line or enter it once. Conflicts are flagged. Add prefixes if different shipments reuse carton IDs. Quantities always add up across lines.'],
+    ['Identifiers and limits','Matching trims outer spaces and preserves case and leading zeros. Store IDs as text in Excel. Remove subtotals and fill merged cells. Each input supports 25,000 rows, 300 columns and 300,000 nonempty cells. After expansion, the combined limit is 50,000 rows and 20,000 cartons.'],
+    ['Report','The Excel report is a snapshot. Originals are unchanged. Variance equals packed minus ordered. A positive value is over, a negative value is short. Verify against physical goods and buyer requirements.']
+  ];
+  return rows.map(([k,v])=>`<h3>${k}</h3><p>${v}</p>`).join('');
+}
+
+const CWSamples={"zh":"UEsDBBQAAAAIAHWZl13kilUh9AAAALYBAAAPAAAAeGwvd29ya2Jvb2sueG1stdG/TsMwEAbwV7FuJ84ft02jul1YWHkDJz43VmM7st2SF4ANNiRm2Csx8zxQHgPRohaJhaXb6T7p9NN3s8VgOrJBH7SzHLIkBYK2cVLbJYd1VBclLOazobpxflU7tyKD6WyoBg5tjH1FaWhaNCIkrkc7mE45b0QMifNLGnqPQoYWMZqO5mk6pkZoC9/39ttwnIgVBjl8vtzutq8fTw+7tzsg++RKcsiA+EpLDteqZiWrJ8VoOi5Yhjn8ePx/PE4p3eCla9YGbTyAPHYiamdDq/sAhP4RbZ/f7x9/WfKjZVoqJuWEjfIsZWnBzmChp6Lo6QfzL1BLAwQUAAAACAB1mZddDJKCMhcCAAAIDAAADQAAAHhsL3N0eWxlcy54bWztVktv2zAM/iuCcu3iR7BhCKJ0WVtju+TSHXZVbNoRQEmGrAROf/0gy69kC9Z0PTRDTyYJ8uNHypS4uK0lkj2YSmjFaDQNKQGV6kyogtGdzT98prfLRT2v7AHhcQtgSS1RVfOa0a215TwIqnQLkldTXYKqJebaSG6rqTZFUJUGeFa5MIlBHIafAsmFog5R7WQibUVSvVOW0dnISPzne8ZoHIaUeMg7nQGjXygJznhGx56Tm8kkPO8d/8HblR8sF0HPzsXmWp3SdKamK09kz5HRKOrycAne9A1wD1aknKxhBx1sF/gbQEc01agNMcWG0SSJZrOH2f0LoTc+7NUztIJvjUA8bY1AdN+SWwtGJQKRtPKPQwmMKq0GxNb5r0GF4Yco/nhxXKVRZJ5XcTcu/H6VhA+rDm8UP8JvhabSjTYZmL7WiA5GJyHk1jfRiGLbilaXXthoa7X0ciZ4oRXHNnMH0YtNthQQH93E/cxPUtb56CduRkP1okBsRQ/VKj7RGLJLMUZ/MXydD3nOA0TPAOBliYdE+2JfCW69kxswSTPoTdhxEq8JxEH72oAN+gpFoSQMR8A7g7s33ZAgoykoC6brdZ0/k3t8bdzdpfnO/V+4b7URT1rZMfsL6mnfwyudgjfIfnwe7ha/6DTedDXNS3ThzxX9bwXFV15Q0L/UR3vByVbQ24nb4RhdO+54/DaPd4CqUYedfvkLUEsDBBQAAAAIAHWZl13kJyftDQMAAOINAAATAAAAeGwvdGhlbWUvdGhlbWUxLnhtbL1X2XKbMBT9FY3eGxabzROSSRy7fUiXafIDMghQI4RHkuPk7zuITYBJncaO/WBJnHvPQfdyhC+vX3IKnjEXpGAhtC5MCDCLipiwNIQ7mXzx4fXVJVrIDOcYMJTjEC4zJL/+eoTgJadMLFAIMym3C8MQUYZzJC6KLWYvOU0KniMpLgqeGjFHe8LSnBq2abpGjgiDbd4VxTlmUpQLEeUP0QGy8lr8ZJU/4lUsKQfPiIZwT1hc7B/xi4SAIiGXlIfQVB8IjKtLo42iciJYC1yrTxNYR8RPtgrk6aaNNFe2P7c6BoWgcgxc+eW3y6gQKIowq+XoYMtxTd9uwBqqGh7IHnjWbBCgMczGDIF7a8/7AQpVDefjG10HqzunH6BQ1dAZBdyY9m0w6wcoVDV0RwHz1Y1nr/oBCpVRwp7GcNfzfbeBt5ikoN8O4gPXNb27Bt/BDK3VqgRM9hrvZ5KQCKu+y9Gfgq8LJlWVkSQMyNctTlCEQ/gN02csSYTAD7zDiggtMNIQS0TJhhNwT9JM1oBIvAkwBqQ5YSdQ8AZ3y9oRGfqmqC3K5eSjmRBKH+QrxfdCaRQFJfGaUKomKqotyTZbUt4Q9oApR91Y1KlSAbaFCKEJJ3MpJyFMVmuu1zz9aEF3+fcirpvfam0BLQSS3QXT0fyiZVCzVOgaStzROrzZhI6ObqhjdqQOdSdHC/GtdwsJ3hRiaOWhhAFUnhbOvLZdESGK47JgdYJeWU9S4mA+dUf2R7f2iBKLDMW4yWtOKZlqtq4LT1BkTYrnH1YSBBNCyq06R5GNsR1Q1p+BfcnvNXf3X2ax5ULeIZFVOHWpPWeZRhOYzifQ2OXOnI/GGO4hThIcyYmVbnovZJ3l4OWPostJsZOYP2TxHmzojv9GcQgdz3JMCGIiZFMAEBPetc/4PaNbR3SbodrJew9thVfjllMTq+QMpffnteJNuj7JcfXvqIFrTdmtN/0knuF8DLRzSfOPwH+vp1ZWeepjU9ehy5s02tmEvNmZjLbrys8z1GHLlh7bvI6p2eCPVLNy9RdQSwMEFAAAAAgAdZmXXQ0euehlAAAAcwAAABQAAAB4bC9zaGFyZWRTdHJpbmdzLnhtbAXBUQrDIAwA0KtI/mfcPsaQ2p5F2rQKJhaTDY+/95ZtcnM/Glq7JHj6AI5k70eVK8HXzscHtnWZUdXc5CYaZ4JidkdE3QtxVt9vksnt7IOzqe/jQr0H5UMLkXHDVwhv5FwFHK5/UEsDBBQAAAAIAHWZl12DhAmIYAMAAHkSAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1snZjLbtNAFIZfxZoVLBqPL+NxojoV5NJWgKhaLmvXniRWbU9kO41XiF1XVVeVkHgEREslBAuEeBna0rdAdpyEwkmY8dL2/82Z8Xc8kmdzK49C5ZglacBjB2kNjBQWe9wP4qGDJtlgw0Zb7c28NeXJUTpiLFPyKIzTVu6gUZaNW6qaeiMWuWmDj1mcR+GAJ5GbpQ2eDNV0nDDXL7EoVHWMLTVygxgVA5Z3XwVsmt67UtIRn24ngf80iFnqIA0pRelDzo+Kx7u+gzBS1PamCg7RL6vvJYrPBu4kzPb5dIcFw1HmII2UXN7yeFgCHg+VKChWjZTIzWe1Aj8bOUijSBkFvs/ispw3STMeva6eLYeZ4XqF6wtc1yRwo8KNetXNCjeX1Q0JnFQ4WeK6BG5VuFVv7bTC6XLtTQncrnC7Ht6s8KYEri77p2y4rpu5xUXCp0pShope0605vOi+sum9IvNIQ0pavvHMQWmWlE+O23cnJ78+f7w+Pb8++1qUOZ4VW2CPYez24moF0IGBgycvoXQXTt9cnt1eXP389uXm/BOE9WDs+vT89uLq5vL93cnpg6PhQwjtr0OvT96uQbdXvMLzHw+8CCR2VhS7+L6K2F1R48O7fwi19P9HG+hVG+jr2kAvx6d/jb/3fMPWTLABYKCDsfamg7EB9gDMvOj1Ng7ALpjlm2V+tlEftzUdND+Lavhe1m6Ac++DYdqwQbvQJAgGtUJRE4zuQlEDrxdpiIg0ZEUaNUQaK0U+A0Ua4iINGZGGjEhDXKQhLtKoIdIUEWnKioSBDsZgvGNKfowm5BB8Jz1TxqEp49AUd2iKOzRrOCQiDomsQyLnkEh+hwRyCA7dIzIOiYxDIu6QiDskNRxaIg6tVQ6bOgUdwkAHY1JsqBYo0pL8GC3xDdWCRYLhPhimDXDS25a4SEtcpFVDJBURSWVF0hoiqeQXScVFUhmRVEYkFRdJxUXSGiJtEZG2rEgY6GBMC5HgLtWBGYw1eCvu2sBqdXhrtSE3oJk+GCUNAmq0hd3s2P93k1caBRY21zg/Bpn/h2buYcj23CRLFY9P4oXGxX0laQW+g/Zt0zfcw6bt2U3L1AhD1cFOInKwwweDwGNd7k0iFmezk52EhW4W8DgdBeN0/q+8nE55uThFav8GUEsDBBQAAAAIAHWZl10mzChEeAEAACoDAAAUAAAAeGwvdGFibGVzL3RhYmxlMS54bWx9kstOwkAUhl+lmRUupICKQChESUiIl4XoA4z0QCfOpZmZStm5Y0VckZj4CMYiidGFMb6MBXkLA0jlkrL95jt//pk5xbLPqHELUhHBLZROppABvCFswlsW8nRzN4fKpaJf0PiagkFsC6WRwTEDCx0Lv6aBKWTYRLkUd87XsISmhY7ShVoOGQ5gG+SFaFeEx/UsRQuNqfpHqSVUd0Sbz5DPKFcF30KO1m7BNFXDAYZVUrjAfUabQjKsVVLIlqlcCdhWDoBm1MykUlmTYcLRtD/2tKgSqkGu1DKju1UE9RhXRmNeJo/WTlbvPul2f16fw14/vH/fTJm5mYU7Dobx1t7Cqp9cxSj7C2U0uB8Hw++Pt1H/JcY9WLhhrz8OhqPB46TbS9y0dmL87Kofdu+2+4fRA/S/Eg0Wp+Wi2OBzi5aP0p4eIs1c/ZBorq47FGq8Kf5mLiN4BjbxWAYZyhHtKpFKz2dn+zNlp3gDTXdMS+KCitDcWKZLbUq/UEsDBBQAAAAIAHWZl10/utjZGwIAAPEGAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDIueG1snZXdatswGIZvReg8sSzbaRLilK3tftjGQrufY8WWY1HLCpKS+A5yVMJgvYxCDwaD3U/GehfDcuKsQ83sHUr6Xr3P+yH0jU4LnoEllYqJPIRuF0FA80jELJ+FcKGTTh+ejkfFcCXktUop1aDgWa6GRQhTredDx1FRSjlRXTGnecGzREhOtOoKOXPUXFISGxnPHIxQz+GE5bC80Ox+YnSlHq2ASsXqpWTxW5ZTFUIXgtJ6KsR1efw6DiGCwBmPHOsVL4z7RIKYJmSR6UuxekXZLNUhdAOjK4aRyIwgEhngrEwNASdF5cVinYbQHUCQsjimubGLFkoL/nl3drimkuOdHNdyjFrIvZ3cO8j9f8mdQwoT+5xoUi6kWAFpisrEuLcX1z0wrY/KmmcuBCqEAQQ6hEpLc7IcP6zXv77dbW9ut5vvpc2yMqtlz+2yqzcfbdVn9urtj6/bzZeft/cP680jmWMi/JEE75LgY0mwMTn5y2TyvtN3fWsGu+DDxUXnypqiqh+Y+ur1Lsd+/zi514Tca0vuPUn+zkru/Qe534Tcf4p8gE+s5H7LnvsWcoyPkwdNyIO25EHLngc28t5x8l4T8l5bcrsAIRdZX9dZVd/otey/3/3Po8k0oxMitQKRWOQ1eb0P5JDFIbz0E4QGCZoOECX+dOrD3UCRTQaKSBIW0XMRLTjNdTVRJM2IZiJXKZur/e94wDHLenqNfwNQSwMEFAAAAAgAdZmXXScMgJ84AQAAMwIAABQAAAB4bC90YWJsZXMvdGFibGUyLnhtbHWQXUrDQBSFtzLcdztJC0VC0yKFglgVrC5g7Nw0A/MTZiY2XUGfpAh2GYIPguB+InYXktTG1uLrd8+5nHN6g0JJ8oDWCaNjCFsBENRTw4WexZD75OQUBv1eEXl2L5EIHkMbiGYKY7i2HO1YaHRAuHCZZIuro4PFJIazMBp2gaTIONobMx+aXPsYQiDeeCbdLwr20CQ1c12jQkntoiKG1PssotRNU1TMtUyGulAyMVYx71rGzqjLLDLuUkSvJG0HQZcqJjRUHVjuzUhIj/YgFm36DY3MlXZkug3TgT8XUvUPd/03y+XX20v5uC5X78dfDreaXNz9I+nsJOXHc7l6+ly/bparWksPUzXmiV9IPNeJ+THeNvASuchVG4hLzXwkrPNbbz1ixcbsCFVDeysydA3aKvbpXpr+N1BLAwQUAAAAAAB1mZddgRUW6igBAAAoAQAACwAAAF9yZWxzLy5yZWxz77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48UmVsYXRpb25zaGlwcyB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3BhY2thZ2UvMjAwNi9yZWxhdGlvbnNoaXBzIj48UmVsYXRpb25zaGlwIFR5cGU9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMvb2ZmaWNlRG9jdW1lbnQiIFRhcmdldD0iL3hsL3dvcmtib29rLnhtbCIgSWQ9IlI4ODkyZmZlMGVlM2I0YTRhIiAvPjwvUmVsYXRpb25zaGlwcz5QSwMEFAAAAAgAdZmXXRSeEJQjAQAAkQMAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc83TPU7DMBwF8KtE3ontxEkc1LQLC2vpBRz7nw/VH5HtQno2Bo7EFRAUoQQxsFTq4uFZevr5SX5/fdvsZqOTZ/BhdLZBNCUoASudGm3foFPs7jjabTd70CKOzoZhnEIyG21Dg4YYp3uMgxzAiJC6CexsdOe8ETGkzvd4EvIoesAZISX2yw607kwO5wn+0+i6bpTw4OTJgI1/FOMQzxoCSg7C9xAbhGf9naWz0Sh5VA3aK0pbKqAqVVEwIVuU4KuB4gAG1p6v6HLShapts7Lo8pyDKFgG8pqqMAgP6in60fa/11peLXiclZTUjPKacFYV7Jq8F+ePYQCIa9pP/PkAgLhcr2sZZ22VF3WZMwrZDfCyBa/mHVOqYkVGCSP5ZT28+ljbD1BLAwQUAAAACAB1mZddItgSpLgAAAAkAQAAIwAAAHhsL3dvcmtzaGVldHMvX3JlbHMvc2hlZXQxLnhtbC5yZWxzjc87DsIwEEXRrVjTk0n4KaA4NDS0iA0YZ5JY+CfbILM2CpbEFiigAImC9l3pSO9xuzebbDS7UIjKWQ5VUQIjK12n7MDhnPpJDZu22ZMWSTkbR+Ujy0bbyGFMya8RoxzJiFg4TzYb3btgRIqFCwN6IU9iIJyW5RLDpwHfJjtcPf0jur5XkrZOng3Z9APGJI6agB1EGChxwKxf07tURTYa2K7jsK/n3UwcV7WsV8t5tSBg2Db49bV9AlBLAwQUAAAACAB1mZddTDe/wboAAAAkAQAAIwAAAHhsL3dvcmtzaGVldHMvX3JlbHMvc2hlZXQyLnhtbC5yZWxzjc+9asMwFIbhWxFnr49qTEmC5SxZuobcgCwf2SL6Q5KLem0Zckm9hQ7JEEOHrt8LD3w/t3t/rM6yL0rZBC/gveHAyKswGT8LWIt+28Fx6M9kZTHB58XEzKqzPgtYSokHxKwWcjI3IZKvzuqQnCy5CWnGKNVVzoQt5x+YXg3YmuzyHek/YtDaKDoFtTry5Q8YixwtAbvINFMRgNU+pmdpm+ossM9JwLnTnO81H/ecZDeOHTAcetx8HX4BUEsDBBQAAAAIAHWZl10n4GZhKwEAAN4EAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbM2US07DMBCGrxJ5i2o3XSCEmnYBbAEJLjA4k8SqX/JMS3o2FhyJK6A6qAKEFFVk0Y1nM/7+hyV/vL0v172zxQ4TmeArUcq5KNDrUBvfVmLLzexKrFfL531EKnpnPVWiY47XSpHu0AHJENH3zjYhOWCSIbUqgt5Ai2oxn18qHTyj5xkfGGK1vMUGtpaLu57RD7K9s6K4GfYOUpWAGK3RwCZ4tfP1L5FZaBqjsQ5669CzpJgQauoQ2VmZp3Rg/EUGqz81E1o6TfQrlUxo8w51JtJR4mGHKZkai0dIfA8OK6F6q4j3FklOnDBDx6S5Q4fDWf7bQMaMhu0gYf3Eyfh28szf2WNGXkPa5Iuk8ignNnPkj74BvFikYUxtIkNPbWJxDk1MbeJnEyr/VqtPUEsBAhQDFAAAAAgAdZmXXeSKVSH0AAAAtgEAAA8AAAAAAAAAAAAAAKSBAAAAAHhsL3dvcmtib29rLnhtbFBLAQIUAxQAAAAIAHWZl10MkoIyFwIAAAgMAAANAAAAAAAAAAAAAACkgSEBAAB4bC9zdHlsZXMueG1sUEsBAhQDFAAAAAgAdZmXXeQnJ+0NAwAA4g0AABMAAAAAAAAAAAAAAKSBYwMAAHhsL3RoZW1lL3RoZW1lMS54bWxQSwECFAMUAAAACAB1mZddDR656GUAAABzAAAAFAAAAAAAAAAAAAAApIGhBgAAeGwvc2hhcmVkU3RyaW5ncy54bWxQSwECFAMUAAAACAB1mZddg4QJiGADAAB5EgAAGAAAAAAAAAAAAAAApIE4BwAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsBAhQDFAAAAAgAdZmXXSbMKER4AQAAKgMAABQAAAAAAAAAAAAAAKSBzgoAAHhsL3RhYmxlcy90YWJsZTEueG1sUEsBAhQDFAAAAAgAdZmXXT+62NkbAgAA8QYAABgAAAAAAAAAAAAAAKSBeAwAAHhsL3dvcmtzaGVldHMvc2hlZXQyLnhtbFBLAQIUAxQAAAAIAHWZl10nDICfOAEAADMCAAAUAAAAAAAAAAAAAACkgckOAAB4bC90YWJsZXMvdGFibGUyLnhtbFBLAQIUAxQAAAAAAHWZl12BFRbqKAEAACgBAAALAAAAAAAAAAAAAACkgTMQAABfcmVscy8ucmVsc1BLAQIUAxQAAAAIAHWZl10UnhCUIwEAAJEDAAAaAAAAAAAAAAAAAACkgYQRAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1BLAQIUAxQAAAAIAHWZl10i2BKkuAAAACQBAAAjAAAAAAAAAAAAAACkgd8SAAB4bC93b3Jrc2hlZXRzL19yZWxzL3NoZWV0MS54bWwucmVsc1BLAQIUAxQAAAAIAHWZl11MN7/BugAAACQBAAAjAAAAAAAAAAAAAACkgdgTAAB4bC93b3Jrc2hlZXRzL19yZWxzL3NoZWV0Mi54bWwucmVsc1BLAQIUAxQAAAAIAHWZl10n4GZhKwEAAN4EAAATAAAAAAAAAAAAAACkgdMUAABbQ29udGVudF9UeXBlc10ueG1sUEsFBgAAAAANAA0AbwMAAC8WAAAAAA==","en":"UEsDBBQAAAAIAHWZl13R2ypm3AAAALABAAAPAAAAeGwvd29ya2Jvb2sueG1stdC9TsMwFAXgV7HuThwn6U+iul1YmEC8gWvfJFZs38h2wY+PKKhFTCxsR2c4+nQOp+Ide8OYLAUJoqqBYdBkbJgkXPL4sIfT8VCGd4rLmWhhxbuQhiJhznkdOE96Rq9SRSuG4t1I0aucKooTT2tEZdKMmL3jTV1vuVc2wOfetU23xILyKOFF6cWGCdi1fDISBLA4WCPhtW5bsdl1pleN6Lb9Gb4p8S8UGker8ZH0xWPIX5aITmVLIc12TcD4b8xzNBh/UJobRaHG/a7daDFip3v1DxR+v4jf3z9+AFBLAwQUAAAACAB1mZddDJKCMhcCAAAIDAAADQAAAHhsL3N0eWxlcy54bWztVktv2zAM/iuCcu3iR7BhCKJ0WVtju+TSHXZVbNoRQEmGrAROf/0gy69kC9Z0PTRDTyYJ8uNHypS4uK0lkj2YSmjFaDQNKQGV6kyogtGdzT98prfLRT2v7AHhcQtgSS1RVfOa0a215TwIqnQLkldTXYKqJebaSG6rqTZFUJUGeFa5MIlBHIafAsmFog5R7WQibUVSvVOW0dnISPzne8ZoHIaUeMg7nQGjXygJznhGx56Tm8kkPO8d/8HblR8sF0HPzsXmWp3SdKamK09kz5HRKOrycAne9A1wD1aknKxhBx1sF/gbQEc01agNMcWG0SSJZrOH2f0LoTc+7NUztIJvjUA8bY1AdN+SWwtGJQKRtPKPQwmMKq0GxNb5r0GF4Yco/nhxXKVRZJ5XcTcu/H6VhA+rDm8UP8JvhabSjTYZmL7WiA5GJyHk1jfRiGLbilaXXthoa7X0ciZ4oRXHNnMH0YtNthQQH93E/cxPUtb56CduRkP1okBsRQ/VKj7RGLJLMUZ/MXydD3nOA0TPAOBliYdE+2JfCW69kxswSTPoTdhxEq8JxEH72oAN+gpFoSQMR8A7g7s33ZAgoykoC6brdZ0/k3t8bdzdpfnO/V+4b7URT1rZMfsL6mnfwyudgjfIfnwe7ha/6DTedDXNS3ThzxX9bwXFV15Q0L/UR3vByVbQ24nb4RhdO+54/DaPd4CqUYedfvkLUEsDBBQAAAAIAHWZl13kJyftDQMAAOINAAATAAAAeGwvdGhlbWUvdGhlbWUxLnhtbL1X2XKbMBT9FY3eGxabzROSSRy7fUiXafIDMghQI4RHkuPk7zuITYBJncaO/WBJnHvPQfdyhC+vX3IKnjEXpGAhtC5MCDCLipiwNIQ7mXzx4fXVJVrIDOcYMJTjEC4zJL/+eoTgJadMLFAIMym3C8MQUYZzJC6KLWYvOU0KniMpLgqeGjFHe8LSnBq2abpGjgiDbd4VxTlmUpQLEeUP0QGy8lr8ZJU/4lUsKQfPiIZwT1hc7B/xi4SAIiGXlIfQVB8IjKtLo42iciJYC1yrTxNYR8RPtgrk6aaNNFe2P7c6BoWgcgxc+eW3y6gQKIowq+XoYMtxTd9uwBqqGh7IHnjWbBCgMczGDIF7a8/7AQpVDefjG10HqzunH6BQ1dAZBdyY9m0w6wcoVDV0RwHz1Y1nr/oBCpVRwp7GcNfzfbeBt5ikoN8O4gPXNb27Bt/BDK3VqgRM9hrvZ5KQCKu+y9Gfgq8LJlWVkSQMyNctTlCEQ/gN02csSYTAD7zDiggtMNIQS0TJhhNwT9JM1oBIvAkwBqQ5YSdQ8AZ3y9oRGfqmqC3K5eSjmRBKH+QrxfdCaRQFJfGaUKomKqotyTZbUt4Q9oApR91Y1KlSAbaFCKEJJ3MpJyFMVmuu1zz9aEF3+fcirpvfam0BLQSS3QXT0fyiZVCzVOgaStzROrzZhI6ObqhjdqQOdSdHC/GtdwsJ3hRiaOWhhAFUnhbOvLZdESGK47JgdYJeWU9S4mA+dUf2R7f2iBKLDMW4yWtOKZlqtq4LT1BkTYrnH1YSBBNCyq06R5GNsR1Q1p+BfcnvNXf3X2ax5ULeIZFVOHWpPWeZRhOYzifQ2OXOnI/GGO4hThIcyYmVbnovZJ3l4OWPostJsZOYP2TxHmzojv9GcQgdz3JMCGIiZFMAEBPetc/4PaNbR3SbodrJew9thVfjllMTq+QMpffnteJNuj7JcfXvqIFrTdmtN/0knuF8DLRzSfOPwH+vp1ZWeepjU9ehy5s02tmEvNmZjLbrys8z1GHLlh7bvI6p2eCPVLNy9RdQSwMEFAAAAAgAdZmXXQ0euehlAAAAcwAAABQAAAB4bC9zaGFyZWRTdHJpbmdzLnhtbAXBUQrDIAwA0KtI/mfcPsaQ2p5F2rQKJhaTDY+/95ZtcnM/Glq7JHj6AI5k70eVK8HXzscHtnWZUdXc5CYaZ4JidkdE3QtxVt9vksnt7IOzqe/jQr0H5UMLkXHDVwhv5FwFHK5/UEsDBBQAAAAIAHWZl13cdx8bIwMAAGYSAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1snZhbb5swGIb/iuX7BnMwJlFJtdEkrXaq2nW7puAEVMCR7Ryu9tsnCEnW7Utncwl+H382j20JX9/s6wptuVSlaGLsjghGvMlEXjarGG/08irCN9Pr/WQn5KsqONdoX1eNmuxjXGi9njiOygpep2ok1rzZ19VSyDrVaiTkylFrydO8w+rK8QgJnTotG9x22L39UfKdevOEVCF2C1nmn8uGqxi7GLWlX4R4bZvv8xgTjJzptQN2Me+qP0iU82W6qfSj2N3xclXoGLu04/aTTFQdkIkK1WU7a4zqdH+oVea6iLHLMCrKPOdNVy7bKC3qn33buZsD7vW4d8I91wL3e9wfVj3o8eBc3bfAaY/TM+5Z4GGPh8Pmznqcnec+tsCjHo+G4eMeH1vgznn9dAvuNtVp+yDFDsku1K41LzzCp9XXLfqszXxwMVLdF9cxVlp2Ldvpw7e28+2hxCn8EQ4nqdSigYAEBp4+PUPpWzj93JRaoTWXKLtYaAajCymUQq8rCJnDyFeuLwALGPjMm5UuUFZDzB3MdBYvIPcwcnD3N+N0sv9w7vXOvfece10F9o/zq8gNQO8wkBDi/koI8UH1MPN9Nrt6AuUf8uMufziVt1PXA2Ufoi55k41G4NjnYJiNIlAxNAhKQLNQNACj91DUJ++L9E1E+rYi/QEi/Ysiv4AifXORvo1I30akby7SNxfpDxAZmIgMbEXCQEIIGE8Cy80YQA7BbzILbBwGNg4Dc4eBucNggENq4pDaOqR2DqnlPqSQQ7DrGbVxSG0cUnOH1NwhHeAwNHEYXnI49hjoEAYSQmh7oIagyNByM4bmB2oIiwTDczDMRuCgF6G5yNBcZDhAJDMRyWxFsgEimeWOZOYimY1IZiOSmYtk5iLZAJGRicjIViQMJISwViR4SiUwQ4gLH8W3ETBbDz5aI8gNaGYORumIghojYzd30f/d7HuNBhM7ajzeeRx/OnX6UvGHVGqFMrFpThpP75GclHmMH1+4l3vZOHpZpuMgcFPc3+JIk1scsVyWGb8V2abmjT5c40hepboUjSrKtTr+GJ+H0z2eroymvwFQSwMEFAAAAAgAdZmXXSLiikpLAQAAFwMAABQAAAB4bC90YWJsZXMvdGFibGUxLnhtbH3SXU/CMBSA4b/S9F42UBEIgygJSkQ0IvG6boetsR9Lz5mMf28YdvKRcfvuOc3p0uG41Ir9gENpTcTbrZAzMLFNpEkjXtD6qsfHo2E5IPGlgMkk4m3OjNAQ8Qdbzgg0cpZIzJXYLk6yg3XE79uDWY+zDEQC7t1uJrYwVJ1CloTC/xQepGVmN6ZKpVYGB2XEM6J8EAQYZ6AFtmwOptRqbZ0WhC3r0gBzByLBDIC0Cjph2A20kIbv9hcF2alUBO5oraC+28SqQhtk8X6ZPj/5cnz3t9fz2Up0vJgIR9Y0qGuvls+rBnLjycpIQpaDY/GlI2+9f3QWkX2nDa7r3QKoWd15NQeTUsZi3QB7Hn7K5JLre/cEMs3Iw+D479eTS9oqmJm1/Zv6qOMLJLLQHc4ws5updEj72eqx7NpcnKXdgyInc8A67cVhPdhm9AtQSwMEFAAAAAgAdZmXXRmLjg/3AQAA6AYAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0Mi54bWydlV1v2yAUhv8K4j4xxh9NrDjV1nYf2qZG7bpdU4NjVAMR4MQ/fzJOnFWjqb1L4H3Ped4jBKvrVtRgz7ThSuYwnCMImCwU5XKbw8aWswW8Xq/a7KD0i6kYs6AVtTRZm8PK2l0WBKaomCBmrnZMtqIulRbEmrnS28DsNCPU2UQdYITSQBAuYVfQ7f7i7GBerYCp1OGz5vQ7l8zkMISga/2s1Et3/JXmEEEQrFeBt8Qn132jAWUlaWr7oA5fGN9WNodh4nxtVqjaGQpVA8G71BAI0va9OLVVDsMlBBWnlEnXrmiMVeL38excprfjox0Pdowm2KOjPTrb4/fswTmFi31LLOkWWh2AdqIuMU5P5mEGbvRFp/kQQmBymEBgc2isdif79ea+K77vWwzij37x47cnn/rGr77XlGlGQSO5Na98gSP/KwA+BsCXAmDX5eqfALNFGHtD+A0/7+5mj94YvX7p9P2l3a/jxWXyaAx5NJU8epP8h5c8+g/yeAx5/Bb5El95yeOJM4895BhfJk/GkCdTyZOJM0985Oll8nQMeTqV3G9AKETe23XT60fdltOre3pwLHmu2YZoa0ChGjmQD/tAZ5zm8IGipGBxuEwQTmNUxvD4j+gx/4gqS16wW1U0gknbfySa1cRyJU3Fd+b0KJ5x3HL4tNZ/AFBLAwQUAAAACAB1mZddCLXWiRcBAAAqAgAAFAAAAHhsL3RhYmxlcy90YWJsZTIueG1sdZDdasJAFIRfZTn3dRMFKcFViiCU2lpq+wBb98Qs7E/Yc1Lj25dom5qKt9/MwMzMFq134gsT2RgU5KMMBIZdNDbsFTRc3t3DYj5rC9afDoU1CsYggvaoYJMMprUNSCCMpdrp48uVkLBU8JAXyymICrXB9BYPy9gEVpCD4Mja0R/KLtC2iodwQq13gYpWQcVcF1LSrkKvaRRrDK13ZUxeM41i2kuqE2pDFSJ7J8dZNpVe2wDdBt1wXFnHmAa1ZL9vGV3jA4nducwE/imi25//7n/dXGeHD22fPm5YJoMT0YgmWKaTWQ7L9OktHx0+hjL+JN97+IzGNn4Mgqp4WNlEfM6evuvYWl+h7l9Otkbq0dlxSS/azL8BUEsDBBQAAAAAAHWZl11dC9mmKAEAACgBAAALAAAAX3JlbHMvLnJlbHPvu788P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJ1dGYtOCI/PjxSZWxhdGlvbnNoaXBzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L3JlbGF0aW9uc2hpcHMiPjxSZWxhdGlvbnNoaXAgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy9vZmZpY2VEb2N1bWVudCIgVGFyZ2V0PSIveGwvd29ya2Jvb2sueG1sIiBJZD0iUjM3NTg0NDQ3ZmEwOTQwYzgiIC8+PC9SZWxhdGlvbnNoaXBzPlBLAwQUAAAACAB1mZddtIa0ZiIBAACRAwAAGgAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzzdM/TsMwFAbwq1jeiWPHaWLUtAsLa+kFXOc5ieo/ke1CejYGjsQVEAWhBDGwVOryhu9Jn35+kt9f39bbyRr0DCEO3jWYZjlG4JRvB9c1+JT0XY23m/UOjEyDd7Efxogma1xscJ/SeE9IVD1YGTM/gpus0T5YmWLmQ0dGqY6yA8LyfEXCvAMvO9H+PMJ/Gr3Wg4IHr04WXPqjmMR0NhAx2svQQWowmcx3lk3WYPTYNnhXcUFzphiXteCsAozI1UCpBwtLzyX6mnSmWqlalGV+AF6UXEF1TVXsZYD2KYXBdb+vNV/NeZoyqJk+QFtzWohr8l58OMYeIC1pP/HnAwDS/Hp5UdCy4q2QjPKVONwAj814EhTUVVEqqoErIS88svhYmw9QSwMEFAAAAAgAdZmXXaruM1O6AAAAJAEAACMAAAB4bC93b3Jrc2hlZXRzL19yZWxzL3NoZWV0MS54bWwucmVsc43PTW7CMBCG4atYs28miRACFIcNm24RF5g448Sq/2Sbypytix6pV+iiXYDEgu33So/0/Xx9D8fqrPjklE3wErqmBcFehdn4RcK16LcdHMfhzJaKCT6vJmZRnfVZwlpKPCBmtbKj3ITIvjqrQ3JUchPSgpHUBy2MfdtuMd0b8GiKyy3yK2LQ2ig+BXV17MsTGAtNlkFcKC1cJGC1f9N/6ZrqLIj3WcJ54n7u1X43adpvNh2BwHHAh6/jL1BLAwQUAAAACAB1mZddqPkldboAAAAkAQAAIwAAAHhsL3dvcmtzaGVldHMvX3JlbHMvc2hlZXQyLnhtbC5yZWxzjc87jsIwFIXhrVi3n1wTBQSjOGloaBEbMM51YuGXbDPyrG2KWRJboGCKQaKgPb/0Sef289uP1Vn2RSmb4AWsGg6MvAqT8bOAa9EfWxiH/khWFhN8XkzMrDrrs4CllPiJmNVCTuYmRPLVWR2SkyU3Ic0YpbrImbDlfIPpvwHPJjt9R3pHDFobRfugro58eQFjkWdLwE4yzVQEYLWP6a+0TXUW2GEScJz4WlG32q15u+m47oDh0OPT1+EOUEsDBBQAAAAIAHWZl10n4GZhKwEAAN4EAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbM2US07DMBCGrxJ5i2o3XSCEmnYBbAEJLjA4k8SqX/JMS3o2FhyJK6A6qAKEFFVk0Y1nM/7+hyV/vL0v172zxQ4TmeArUcq5KNDrUBvfVmLLzexKrFfL531EKnpnPVWiY47XSpHu0AHJENH3zjYhOWCSIbUqgt5Ai2oxn18qHTyj5xkfGGK1vMUGtpaLu57RD7K9s6K4GfYOUpWAGK3RwCZ4tfP1L5FZaBqjsQ5669CzpJgQauoQ2VmZp3Rg/EUGqz81E1o6TfQrlUxo8w51JtJR4mGHKZkai0dIfA8OK6F6q4j3FklOnDBDx6S5Q4fDWf7bQMaMhu0gYf3Eyfh28szf2WNGXkPa5Iuk8ignNnPkj74BvFikYUxtIkNPbWJxDk1MbeJnEyr/VqtPUEsBAhQDFAAAAAgAdZmXXdHbKmbcAAAAsAEAAA8AAAAAAAAAAAAAAKSBAAAAAHhsL3dvcmtib29rLnhtbFBLAQIUAxQAAAAIAHWZl10MkoIyFwIAAAgMAAANAAAAAAAAAAAAAACkgQkBAAB4bC9zdHlsZXMueG1sUEsBAhQDFAAAAAgAdZmXXeQnJ+0NAwAA4g0AABMAAAAAAAAAAAAAAKSBSwMAAHhsL3RoZW1lL3RoZW1lMS54bWxQSwECFAMUAAAACAB1mZddDR656GUAAABzAAAAFAAAAAAAAAAAAAAApIGJBgAAeGwvc2hhcmVkU3RyaW5ncy54bWxQSwECFAMUAAAACAB1mZdd3HcfGyMDAABmEgAAGAAAAAAAAAAAAAAApIEgBwAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsBAhQDFAAAAAgAdZmXXSLiikpLAQAAFwMAABQAAAAAAAAAAAAAAKSBeQoAAHhsL3RhYmxlcy90YWJsZTEueG1sUEsBAhQDFAAAAAgAdZmXXRmLjg/3AQAA6AYAABgAAAAAAAAAAAAAAKSB9gsAAHhsL3dvcmtzaGVldHMvc2hlZXQyLnhtbFBLAQIUAxQAAAAIAHWZl10ItdaJFwEAACoCAAAUAAAAAAAAAAAAAACkgSMOAAB4bC90YWJsZXMvdGFibGUyLnhtbFBLAQIUAxQAAAAAAHWZl11dC9mmKAEAACgBAAALAAAAAAAAAAAAAACkgWwPAABfcmVscy8ucmVsc1BLAQIUAxQAAAAIAHWZl120hrRmIgEAAJEDAAAaAAAAAAAAAAAAAACkgb0QAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1BLAQIUAxQAAAAIAHWZl12q7jNTugAAACQBAAAjAAAAAAAAAAAAAACkgRcSAAB4bC93b3Jrc2hlZXRzL19yZWxzL3NoZWV0MS54bWwucmVsc1BLAQIUAxQAAAAIAHWZl12o+SV1ugAAACQBAAAjAAAAAAAAAAAAAACkgRITAAB4bC93b3Jrc2hlZXRzL19yZWxzL3NoZWV0Mi54bWwucmVsc1BLAQIUAxQAAAAIAHWZl10n4GZhKwEAAN4EAAATAAAAAAAAAAAAAACkgQ0UAABbQ29udGVudF9UeXBlc10ueG1sUEsFBgAAAAANAA0AbwMAAGkVAAAAAA=="};
+
+(() => {
+  'use strict';
+  let lang=document.documentElement.lang.startsWith('zh')?'zh':'en';
+  let zh=lang==='zh';
+  const hosted=typeof CWService!=='undefined';
+  const t=(a,b)=>zh?a:b;
+  const {btn,icon,select,esc,dialog,textTable}=CWView;
+  const el=id=>document.getElementById(id);
+  const config=()=>({qtyMode:'each',orderMode:'each',literal:false,ignorePO:false});
+  const state={pack:null,order:null,opts:config(),demo:false};
+  let screen='input',result=null,tables=[],tab='',page=0,query='',diffOnly=false,selection=null,pasteKind=null,timer;
+  let pending=0;
+  const nf=n=>n==null?'—':typeof n==='number'?n.toLocaleString(zh?'zh-CN':'en-US',{maximumFractionDigits:12}):esc(n);
+  const name=kind=>kind==='pack'?t('装箱明细','Packing list'):t('订单或装箱计划','Order or box plan');
+  const hint=kind=>kind==='pack'?t('箱号、SKU、数量','Carton, SKU and quantity'):t('SKU、应发数量','SKU and quantity');
+  const optsFooter=()=>btn('close',t('关闭','Close'),'','outline');
+  function download(data,file,type) {
+    const url=URL.createObjectURL(new Blob([data],{type}));
+    const a=document.createElement('a');a.href=url;a.download=file;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),25000);
+  }
+  const xlsxType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  function toast(msg) {
+    clearTimeout(timer);
+    const node=el('toast');node.textContent=msg;node.hidden=false;
+    timer=setTimeout(()=>node.hidden=true,5200);
+  }
+  function error(msg) {
+    const d=el('dialog');
+    const target=d.open?el('d-error'):el('in-error');
+    if(!target||(!d.open&&screen==='results')){toast(msg);return}
+    target.textContent=msg;target.hidden=false;target.scrollIntoView({block:'nearest'});
+  }
+  function modal(title,body,actions=optsFooter(),wide=false) {
+    const d=el('dialog');
+    d.innerHTML=dialog(title,body+'<div id="d-error" class="err" role="alert" hidden></div>',actions,zh,wide?'wide':'');
+    if(!d.open)d.showModal();
+    const focus=d.querySelector('[autofocus]')||d.querySelector('button');
+    focus?.focus({preventScroll:true});
+  }
+  function close(){el('dialog').close()}
+  function top() {
+    window.scrollTo({top:0,behavior:'instant'});
+    el('headline').focus({preventScroll:true});
+  }
+  function blank(){
+    state.pack=state.order=null;state.demo=false;state.opts=config();
+    result=null;tables=[];query='';selection=null;pasteKind=null;pending++;
+    el('results').innerHTML='';el('print').innerHTML='';
+    if(el('dialog').open)close();
+    el('dialog').innerHTML='';
+    el('in-error').textContent='';el('in-error').hidden=true;
+  }
+  const missing=(kind,data)=>CWImport.mandatory(kind).filter(f=>!(data.map[f]>=0));
+  function info(kind) {
+    const data=state[kind];
+    if(!data) return cwEmpty(kind,zh);
+    const {rows,head,map}=data;
+    const needs=missing(kind,data);
+    const bound=CWImport.fields(kind).filter(f=>map[f]>=0);
+    const view=bound.map(f=>CWImport.label(f,lang)).join(zh?'、':', ');
+    return `<div class="loaded" data-drop="${kind}">
+      <div class="file-head"><div class="fileinfo">${icon('file',26)}<div class="file-name"><strong>${esc(data.title)}</strong>
+        <div class="meta">${esc(data.book?.sheets[data.index]?.name||'')} ${nf(rows.length-head-1)} ${t('行','rows')} / ${bound.length} ${t('列已匹配','mapped')}</div></div></div>
+        ${btn('remove-'+kind,'','x','icon-only',`aria-label="${t('移除','Remove')} ${name(kind)}"`)}
+      </div>
+      <div class="mini ${needs.length||data.notes.length?'bad':'good'}">${icon(needs.length||data.notes.length?'warning':'circle',17)}<span>${needs.length?t('请指定','Map ')+needs.map(k=>CWImport.label(k,lang)).join(', '):esc(view)}
+        ${data.notes.length?`<br>${t('导入提示','Import notes')} (${data.notes.length})`:''}</span></div>
+      <div class="group">${btn('map-'+kind,t('核对列名','Review columns'),'settings','outline small')}
+        ${data.raw!==undefined?btn('edit-'+kind,t('编辑','Edit'),'edit','flat green'):''}
+        <span class="grow"></span>${btn('file-'+kind,t('换文件','Replace'),'','flat soft')}</div>
+      </div>`;
+  }
+  function inputs(scroll=false){
+    screen='input';el('results').hidden=true;el('inputs').hidden=false;el('results').innerHTML='';
+    el('headline').textContent=t('混装箱核对','Packing list checker');
+    for(const k of ['pack','order'])el('area-'+k).innerHTML=info(k);
+    if(state.pack?.book&&!state.order)otherTab();
+    el('clear').hidden=!(state.pack||state.order);
+    el('in-error').hidden=true;
+    el('demo').hidden=!!(state.pack||state.order);
+    el('quick-demo').hidden=el('demo').hidden;
+    for(const mode of ['each','total']){
+      document.querySelector('#inputs [data-act="'+mode+'"]').setAttribute('aria-pressed',String(state.opts.qtyMode===mode));
+    }
+    const rules=document.querySelector('#inputs [data-act="rules"]');
+    rules.classList.toggle('active-set',Boolean(state.opts.literal||state.opts.ignorePO||state.opts.orderMode==='total'));
+    if(scroll)top();
+  }
+  function pasted(kind,raw='',start=false) {
+    pasteKind=kind;
+    const demo=CWDemo.sample(lang)[kind];
+    modal(t('粘贴','Paste ')+name(kind),`<p>${t('从 Excel 或 WPS 复制表头和明细，至少包含','Copy the header and rows from your sheet. Include ')}${hint(kind)}${t('。也支持 CSV 和制表符文本。','. CSV and tab-separated text are also supported.')}</p>
+      <textarea autofocus id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="${name(kind)}" placeholder="${esc(demo.slice(0,3).map(r=>r.slice(0,kind==='pack'?4:3).join('\t')).join('\n'))}">${esc(raw)}</textarea>
+      <small>${t('含逗号的 CSV 字段请使用双引号。请移除合计行。','Quote fields containing commas in CSV. Remove total rows.')}</small>`,
+      btn('close',t('取消','Cancel'),'','outline')+btn('import-paste',t('读取数据','Read rows'),'','primary'));
+    if(!start && raw)el('paste').setSelectionRange(0,0);
+  }
+  const field=(title,control,extra='')=>`<label class="entry ${extra}"><span>${title}</span>${control}</label>`;
+  function mapping(kind,data=state[kind]) {
+    const {head,rows,book,index,map}=data;
+    const must=CWImport.mandatory(kind);
+    const needs=missing(kind,data);
+    const cols=rows[head]||[];
+    const maps=CWImport.fields(kind).map(f=>{
+      const values=[[-1,t('不使用','Skip')],...Array.from(cols,(v,i)=>[i,CWImport.col(i)+' · '+String(v??'').slice(0,55)])];
+      const title=CWImport.label(f,lang)+(must.includes(f)?'<span class="required"> *</span>':'');
+      return field(title,select('map-'+f,values,map[f]??-1));
+    }).join('');
+    const note=data.notes.map(x=>`<div class="notice">${icon('info')}<span>${esc(x)}</span></div>`).join('');
+    const tabs=book?field(t('工作表','Worksheet'),select('sheet',book.sheets.map((s,i)=>[i,s.name+(s.hidden?t(' (隐藏)',' (hidden)'):'')]),index)):'';
+    const count=field(t('表头行号','Header row'),`<input type="number" id="head" min="1" max="${rows.length||1}" value="${head+1}">`);
+    selection={kind,data};
+    modal(t('核对列名','Review columns')+' / '+name(kind),
+      `<p>${esc(data.title)}. ${t('只读取下方选定的列。采购单列用于防止不同订单的差异相互抵消。','Only mapped columns are used. Map PO to catch differences between orders.')}</p>
+      <div class="form-grid">${tabs}${count}</div>
+      ${textTable(rows.slice(head,head+4),4)}
+      ${needs.length||!cols.length?`<div class="notice">${t('请选择正确的表头，并指定星号标出的列。','Select the header row and map the required fields.')}</div>`:''}
+      <div class="form-grid map-grid">${maps}</div>
+      <p>${kind==='pack'?t('重量按单箱千克，长宽高按厘米。请勿选整行合计重量。','Use kg per carton and dimensions in cm. Exclude aggregate weights.'):t('订单有箱号时将逐箱核对。留空则按采购单和 SKU 汇总。','A mapped carton ID enables box-level checks. Skip it for PO and SKU totals.')}</p>
+      ${note}`,
+      btn('close',t('取消','Cancel'),'','outline')+btn('save-map',t('确认列名','Apply mapping'),'check','primary'),true);
+  }
+  function block(rows,additional,kind){
+    return {rows,notes:[],...CWImport.detect(rows,kind),...additional};
+  }
+  async function changeMap(id){
+    const {data,kind}=selection;
+    if(id==='sheet'){
+      const index=Number(el('sheet').value), ticket=++pending;
+      let stateBefore=selection;
+      const apply=el('dialog').querySelector('[data-act="save-map"]');apply.disabled=true;
+      try{
+        const {rows,notes}=await data.book.read(index);
+        if(ticket!==pending||!el('dialog').open||selection!==stateBefore)return;
+        mapping(kind,block(rows,{title:data.title,book:data.book,index,notes},kind));
+      }catch(e){ if(ticket===pending&&el('dialog').open){el('sheet').value=data.index;error(e.message);apply.disabled=false} }
+    }else if(id==='head'){
+      const head=Number(el('head').value)-1;
+      if(!Number.isInteger(head)||head<0||head>=data.rows.length)return error(t('表头行号超出范围。','Header row is out of range.'));
+      mapping(kind,{...data,...CWImport.detect(data.rows,kind,head)});
+    }
+  }
+  function saveMap(){
+    const {kind,data}=selection;
+    const map={}, assigned=new Set();
+    if(Number(el('head').value)!==data.head+1)return error(t('请重新选择表头行。','Select a valid header row.'));
+    for(const f of CWImport.fields(kind)){
+      const ix=+el('map-'+f).value;
+      if(ix>=0 && assigned.has(ix))return error(t('同一列只能指定一次。','Use each column once.'));
+      if(ix>=0)assigned.add(ix);
+      map[f]=ix;
+    }
+    if(missing(kind,{map}).length||data.head>=data.rows.length-1)return error(t('请映射所有必填列，并确认有数据行。','Map all required columns and include rows beneath the header.'));
+    if(data.book && state[kind==='pack'?'order':'pack']?.book===data.book && state[kind==='pack'?'order':'pack']?.index===data.index)
+      return error(t('同一工作簿的两份明细请使用不同工作表。','Choose different worksheets for packing and order data.'));
+    setData(kind,{...data,map});
+    close();inputs();
+  }
+  function setData(kind,data) {
+    if(state.demo && state[kind]?.title!==data?.title)blank();
+    state[kind]=data;
+    if(kind==='pack')state.opts.qtyMode=CWImport.isTotal(data.rows[data.head]?.[data.map.qty])?'total':'each';
+    if(kind==='order')state.opts.orderMode=CWImport.isTotal(data.rows[data.head]?.[data.map.qty])?'total':'each';
+  }
+  function ingestText(kind,raw,filename,notes=[]){
+    const rows=CWImport.parseText(raw,lang);
+    const data=block(rows,{title:filename||t('粘贴的表格','Pasted rows'),raw,notes},kind);
+    if(el('dialog').open)close();
+    if(missing(kind,data).length||data.conflicts.length||data.head>0||notes.length||state[kind]) mapping(kind,data);
+    else {setData(kind,data);inputs()}
+  }
+  async function file(kind,f){
+    if(!f)return;
+    const ticket=++pending;
+    try{
+      if(f.size>CWImport.limits.bytes)throw Error(t('文件超过 10 MB，请分批核对。','File exceeds 10 MB. Split the shipment.'));
+      if(!/\.(xlsx|csv|txt|tsv)$/i.test(f.name))throw Error(t('请将文件另存为 .xlsx 或 UTF-8 CSV。','Save the file as .xlsx or UTF-8 CSV.'));
+      toast(t('正在本机读取…','Reading locally…'));
+      const bytes=await f.arrayBuffer();if(ticket!==pending)return;
+      if(!/\.xlsx$/i.test(f.name)){
+        const {text,notes}=CWImport.decode(bytes,lang);
+        ingestText(kind,text,f.name,notes);
+      }else{
+        const book=await CWReader.open(bytes,lang);
+        const find=kind==='order'?/^(订单|order|orders|计划|采购单|po|order lines)$/i:/^(装箱|装箱明细|装箱单|pack|packing|packing list|packing lines)$/i;
+        let index=book.sheets.findIndex(s=>!s.hidden&&find.test(s.name.trim()));
+        if(index<0)index=Math.max(0,book.sheets.findIndex(s=>!s.hidden));
+        const {rows,notes}=await book.read(index);
+        if(ticket!==pending)return;
+        const data=block(rows,{title:f.name,index,book,notes},kind);
+        mapping(kind,data);
+      }
+    }catch(e){ if(ticket===pending)error(e.message) }
+    finally{if(ticket===pending)el('toast').hidden=true}
+  }
+  function rules(){
+    modal(t('核对设置','Check settings'),`<h3>${t('连号箱','Carton ranges')}</h3>
+    <p>${t('箱号 1~3 填写 12。按每箱件数时合计 36 件，按整行均分时每箱 4 件。','For cartons 1~3 with 12 units, Per carton yields 36 units. Split total gives 4 units in each carton.')}</p>
+    <div class="form-grid">${['qtyMode','orderMode'].map((k,i)=>field(i?t('计划表数量','Box plan basis'):t('装箱明细数量','Packing list basis'),select(k,[['each',t('每箱件数','Per carton')],['total',t('整行均分','Split total')]],state.opts[k]))).join('')}</div>
+    <label class="checkfield"><input type="checkbox" id="literal" ${state.opts.literal?'checked':''}><span>${t('原样读取箱号','Use literal carton IDs')}<small>${t('例如 1-3 只代表一箱，不会展开为三箱。','Treat 1-3 as one ID instead of three cartons.')}</small></span></label>
+    <label class="checkfield"><input type="checkbox" id="ignorePO" ${state.opts.ignorePO?'checked':''}><span>${t('跨采购单汇总','Combine purchase orders')}<small>${t('不同订单的差异可能互相抵消。只在确有需要时使用。','Differences across POs may cancel out. Use when comparing combined totals.')}</small></span></label>`,
+    btn('close',t('取消','Cancel'),'','outline')+btn('save-rules',t('应用设置','Apply settings'),'check','primary'));
+  }
+  function runCheck(scroll=true) {
+    if(!state.pack)return error(t('请先选择装箱明细，或用下面的示例体验。','Select a packing list or try the example below.'));
+    for(const k of ['pack','order'])if(state[k]&&missing(k,state[k]).length)return mapping(k);
+    result=CWCore.run({pack:state.pack,order:state.order,lang,...state.opts});
+    for(const [kind,src] of [['pack',state.pack],['order',state.order]]) {
+      for(const note of src?.notes||[]){result.issues.push({level:'warn',row:'',box:'',sku:'',source:kind,text:note});result.stat.warnings++}
+    }
+    tables=CWReport.split(result,lang,state.opts);query='';page=0;
+    tab=result.stat.errors?'issues':result.expected?'audit':result.stat.warnings?'issues':'cartons';
+    diffOnly=Boolean(result.stat.diffs);screen='results';
+    drawReport();if(scroll)top();
+  }
+  function drawReport() {
+    const s=result.stat;
+    const status=s.errors?'error':s.diffs?'diff':s.warnings?'review':result.expected?'good':'summary';
+    const title={
+      error:t('请先修正源表','Fix the input before comparing'),
+      diff:t('有 '+s.diffs+' 项数量差异',s.diffs+(s.diffs>1?' discrepancies':' discrepancy')),
+      review:t('有待确认项','Review the input checks'),
+      good:t('核对数量相符','Quantities match'),
+      summary:t('已汇总装箱明细','Packing summary ready')
+    }[status];
+    const key=[...result.byPO?[t('采购单','PO')]:[],...result.byBox?[t('箱号','Carton')]:[],'SKU'].join(' + ');
+    const context=s.errors?t('数据不完整，暂不显示合计。修改后请重新核对。','Totals withheld until the input is corrected.'):
+      !result.expected?t('未导入订单或计划表，仅检查了装箱明细。','Packing list only. No order was provided.'):
+      (s.diffs&&s.units===s.ordered?t('总件数相同，多装与少装互相抵消。','Equal totals hide overages and shortages. '):'')+
+      t('按 '+key+' 比对。差额为实装减应发。','Checked by '+key+'. Variance is packed minus ordered.');
+    const stat=(label,n,k='')=>`<div class="bigstat ${k}"><div>${label}</div><strong>${nf(n)}</strong></div>`;
+    const metric=(label,n,unit='')=>`<span class="met">${label}<b>${nf(n)}${n==null?'':' '+unit}</b></span>`;
+    const block=`<div class="result-warning ${status}">${icon(['error','diff','review'].includes(status)?'warning':'circle',24)}
+        <div><h2>${title}</h2><p>${esc(context)}</p></div></div>`;
+    const banner=state.demo?`<div class="demo-tag">${t('示例数据','Example data')}${btn('new',t('换成我的数据','Use my data'),'','flat green')}</div>`:'';
+    el('inputs').hidden=true;el('results').hidden=false;
+    el('headline').textContent=t('核对报告','Packing report');
+    el('results').innerHTML=`<div class="results-head"><div class="group filetitles">${banner}
+       <span>${esc(state.pack.title)}${state.order?' / '+esc(state.order.title):''}</span></div>
+       <div class="tools">${btn('back',t('修改数据','Edit inputs'),'edit','outline')}
+        ${!s.errors?btn('print',t('打印','Print'),'print','outline'):''}
+        ${btn('export',s.errors?t('导出错误清单','Export errors'):t('导出 Excel','Export Excel'),'download','primary')}</div></div>
+      <section class="report-card">${block}
+      ${s.errors?'':`<div class="statgrid">${result.expected?
+          stat(t('订单应发','Ordered units'),s.ordered)+stat(t('实际装箱','Packed units'),s.units)+stat(t('少装件数','Short units'),s.short,s.short?'short':'')+stat(t('多装件数','Over units'),s.over,s.over?'over':''):
+          stat(t('实际装箱','Packed units'),s.units)+stat(t('箱数','Cartons'),s.cartons)+stat(t('混装箱','Mixed cartons'),s.mixed)+stat(t('SKU 数','SKUs'),s.skus)}</div>
+          <div class="metr">${result.expected?metric(t('总箱数','Cartons'),s.cartons)+metric(t('混装箱','Mixed'),s.mixed)+metric('SKU',s.skus):''}
+          ${metric(t('毛重','Gross'),s.gross,'kg')+metric(t('净重','Net'),s.net,'kg')+metric(t('体积','Volume'),s.volume,'m³')}</div>`}</section>
+      ${s.warnings&&!s.errors?`<div class="notice">${icon('info')}${t('有 '+s.warnings+' 条源表提示，请复核后再使用报告。','Review '+s.warnings+' input note(s) before using this report.')} ${btn('warnings',t('查看','View'),'','flat green')}</div>`:''}
+      <div class="report-card report-table"><div id="tablist" class="tablist"></div>
+        <div class="result-toolbar"><label class="search">${icon('find',17)}<input type="search" id="search" autocomplete="off" placeholder="${t('查找 SKU、采购单或箱号','Find SKU, PO or carton')}" aria-label="${t('查找','Search')}"></label><div id="filters" class="group"></div></div>
+        <div class="tbl-wrap" id="table" tabindex="0"></div><div class="pages" id="pages"></div>
+      </div><div class="under">
+        ${btn(state.demo?'new':'restart',t('开始新核对','Start over'),'reset','flat soft')}
+        <span class="grow"></span>${state.demo?btn('balanced',t('看修正后的示例','See corrected example'),'circle','flat green'):''}
+        ${!s.errors && !tables.find(v=>v.id==='matrix')?`<span class="meta">${t('矩阵超过上限，请使用装箱展开。','Matrix too large. Use Packing lines.')}</span>`:''}
+      </div>`;
+    if(hosted && !s.errors)el('results').insertAdjacentHTML('beforeend',`<div id="feedback">${t('这份报告有帮助吗？','Was this report useful?')}${btn('useful',t('有帮助','Useful'),'','outline small')}${btn('unclear',t('还看不懂','Unclear'),'','outline small')}</div>`);
+    drawTabs();drawTable();
+  }
+  function drawTabs() {
+    el('tablist').innerHTML=tables.filter(v=>v.id!=='summary').map(v=>btn('tab-'+v.id,esc(v.name)+(v.id==='issues'?' ('+(result.stat.warnings+result.stat.errors)+')':''),'','tab',`aria-pressed="${v.id===tab}"`)).join('');
+    const filters=tab==='audit'?`<label class="checkfield"><input type="checkbox" id="diffOnly" ${diffOnly?'checked':''}>${t('只看差异','Differences only')}</label>`:
+      tab==='matrix'?btn('copy-grid',t('复制数量区','Copy quantities'),'copy','flat green'): '';
+    el('filters').innerHTML=filters;
+  }
+  function activeRows() {
+    const active=tables.find(v=>v.id===tab);
+    let data=active.rows.slice(1);
+    if(tab==='audit'&&diffOnly)data=data.filter(row=>row[active.delta]!==0);
+    if(query.trim()){
+      const q=query.trim().toLowerCase();
+      data=data.filter(row=>row.some(v=>v!=null&&String(v).toLowerCase().includes(q)));
+    }
+    return {active,data};
+  }
+  function renderTable(active,rows) {
+    const cell=(value,i,row)=>{
+      const delta=active.id==='audit'&&i===active.delta;
+      const klass=delta&&value?(value<0?'short':'over'):'';
+      const status=active.id==='audit'&&!i;
+      const tag=status?(row[active.delta]<0?'short':row[active.delta]>0?'over':'matched'):'';
+      return `<td class="${typeof value==='number'?'num ':''}${klass}${active.id==='issues'&&i===5?' long':''}">${status?`<span class="pill ${tag}">${esc(value)}</span>`:(delta&&value>0?'+':'')+(value==null||value===''?'—':nf(value))}</td>`;
+    };
+    return `<table><thead><tr>${active.rows[0].map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((v,i)=>cell(v,i,row)).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  function drawTable(){
+    const {active,data}=activeRows();
+    const count=data.length,total=Math.max(1,Math.ceil(count/40));
+    page=Math.max(0,Math.min(page,total-1));
+    const start=page*40, end=Math.min(start+40,count);
+    el('table').innerHTML=count?renderTable(active,data.slice(start,end)):
+      `<p class="no-data">${t('没有符合条件的记录','No rows match your filters')}</p>`;
+    const nav=total>1?`<div class="tools">${btn('prev',t('上一页','Previous'),'','outline small',page?'':'disabled')}${btn('next',t('下一页','Next'),'','outline small',page+1===total?'disabled':'')}</div>`:'';
+    el('pages').innerHTML=`<span>${count?nf(start+1)+'–'+nf(end)+' / ':''}${nf(count)} ${t('行','rows')}${tab==='matrix'?t('，按明细首次出现的箱号排序',' in carton appearance order'):''}</span>${nav}`;
+  }
+  function exportReport(){
+    try{
+      const bytes=CWWriter.write(tables);
+      download(bytes,'CartonWeave-'+(result.stat.errors?'errors':'report')+(state.demo?'-demo':'')+'.xlsx',xlsxType);
+      toast(t('已生成核对快照。筛选条件只影响页面预览。','Snapshot created. Filters only affect the on-screen preview.'));
+    }catch{
+      error(t('导出失败。请检查单元格内容或拆分货件，每表不超过 5 万条、整份不超过 100 万格。','Check cell contents or split the data. Limit each output sheet to 50,000 rows and the workbook to one million cells.'));
+    }
+  }
+  async function copy(text,success) {
+    try {await navigator.clipboard.writeText(text);toast(success)}
+    catch{
+      modal(t('手动复制','Copy manually'),`<textarea id="copybox" spellcheck="false" readonly>${esc(text)}</textarea>`);
+      el('copybox').select();
+    }
+  }
+  function printReport(){
+    const {active,data}=activeRows();
+    if(!data.length)return error(t('没有可打印的数据。','No rows to print.'));
+    if(data.length>500||active.rows[0].length>13)return error(t('打印最多支持 500 行和 13 列。请缩小范围或导出 Excel。','Print up to 500 rows and 13 columns. Filter or export to Excel.'));
+    el('print').innerHTML=`<h1>CartonWeave / ${active.name} ${state.demo?t('（示例）','(example)'):''}</h1>
+      <p>${t('当前筛选范围，完整汇总见 Excel。','Current selection. See the Excel report for totals.')} ${esc(el('results').querySelector('.result-warning h2').textContent)}</p>${renderTable(active,data)}`;
+    document.body.classList.add('print-mode');
+    window.print();
+  }
+  function demo(balanced){
+    blank();const src=CWDemo.sample(lang,balanced);
+    for(const kind of ['pack','order']){
+      const rows=src[kind];
+      state[kind]=block(rows,{title:name(kind),raw:rows.map(row=>row.join('\t')).join('\n')},kind);
+    }
+    state.demo=true;runCheck();
+  }
+  function privacy(){
+    const core=`<h3>${t('文件留在本机','Your spreadsheet stays here')}</h3>
+      <p>${t('在当前浏览器内读取、核对和生成 Excel。应用不发送文件内容或文件名，不在本地存储表格。清空或关闭页面后，应用不再保留已读数据。自行下载、打印或复制的内容需另行保管。','CartonWeave reads and compares files in this tab. It does not transmit file names or contents or save workbooks in browser storage. Clearing the form or closing the tab discards in-memory data. Keep downloaded, printed and copied data safe.')}</p>`;
+    const foot=`<h3>${t('公开反馈','Public feedback')}</h3><p>${t('GitHub 上的反馈公开可见，请只使用模拟数据，不要发送订单、地址或联系方式。','GitHub feedback is public. Use fictional data only. Do not post real orders, addresses or contact details.')}</p>`;
+    modal(t('隐私说明','Privacy'),core+(hosted?CWService.privacy(zh):`<h3>${t('离线文件','Offline file')}</h3><p>${t('本文件可断网运行。只有主动打开外部链接才会前往其他网站。','The downloaded file works offline. External links open only when selected.')}</p>`)+foot);
+  }
+  function otherTab(){
+    const data=state.pack;
+    const idx=data.book.sheets.findIndex((s,i)=>!s.hidden&&i!==data.index&&/订单|order|计划|采购单|^po$/i.test(s.name));
+    if(idx<0||state.order)return;
+    const trigger=btn('other-sheet',t('使用同文件的订单表','Use order tab from this workbook'),'sheet','outline small');
+    el('area-order').insertAdjacentHTML('afterbegin',`<div class="other-tab">${trigger}</div>`);
+    el('area-order').dataset.index=String(idx);
+  }
+  async function action(act){
+    if(act.startsWith('tab-')||act==='warnings'){
+      tab=act==='warnings'?'issues':act.slice(4);page=0;query='';el('search').value='';
+      drawTabs();drawTable();return;
+    }
+    const [op,k]=act.split('-');
+    if(['pack','order'].includes(k)){
+      if(op==='file'){el('file-'+k).click();return}
+      if(op==='paste'){pasted(k,'',true);return}
+      if(op==='edit'){pasted(k,state[k].raw);return}
+      if(op==='map'){mapping(k);return}
+      if(op==='remove'){if(state.demo)blank();else state[k]=null;inputs();return}
+    }
+    switch(act){
+      case 'top': if(screen==='results')inputs(true);else top();break;
+      case 'help':modal(t('使用说明','How to use'),cwHelp(zh),btn('sample-file',t('下载 Excel 模板','Sample XLSX'),'download','flat green')+optsFooter());break;
+      case 'privacy':privacy();break;
+      case 'close':close();break;
+      case 'language':{
+        lang=zh?'en':'zh';zh=lang==='zh';
+        document.documentElement.lang=zh?'zh-CN':'en';
+        document.title=t('混装箱核对与装箱矩阵','Mixed carton packing list checker')+' | CartonWeave';
+        document.body.innerHTML=cwShell(lang,hosted);
+        if(state.demo)for(const k of ['pack','order'])state[k].title=name(k);
+        if(screen==='results')runCheck(false);else inputs();
+        if(hosted)history.replaceState(null,'',(zh?'/zh':'/en')+location.search+location.hash);
+        break;
+      }
+      case 'sample-file':{
+        const bin=atob(CWSamples[lang]);
+        download(Uint8Array.from(bin,ch=>ch.charCodeAt(0)),`CartonWeave-sample-${lang}.xlsx`,xlsxType);break;
+      }
+      case 'other-sheet':{
+        const {book,title}=state.pack;
+        const index=Number(el('area-order').dataset.index),ticket=++pending;
+        const {rows,notes}=await book.read(index);
+        if(ticket===pending)mapping('order',block(rows,{title,index,book,notes},'order'));
+        break;
+      }
+      case 'import-paste':ingestText(pasteKind,el('paste').value);break;
+      case 'save-map':saveMap();break;
+      case 'each':case 'total':state.opts.qtyMode=act;inputs();break;
+      case 'rules':rules();break;
+      case 'save-rules':
+        state.opts={literal:el('literal').checked,ignorePO:el('ignorePO').checked,qtyMode:el('qtyMode').value,orderMode:el('orderMode').value};
+        close();inputs();break;
+      case 'run':runCheck();break;
+      case 'back':inputs(true);break;
+      case 'restart':case 'clear':
+        if(!state.demo){modal(t('清空本次核对？','Clear this check?'),`<p>${t('将移除页面中的数据和结果，电脑上的原始文件不会改变。','This will clear the inputs and current report. Original files are unchanged.')}</p>`,btn('close',t('取消','Cancel'),'','outline')+btn('new',t('确定清空','Clear all'),'trash','primary'));break}
+      case 'new':blank();inputs(true);break;
+      case 'demo':case 'balanced':demo(act==='balanced');break;
+      case 'prev':case 'next':page+=act==='next'?1:-1;drawTable();el('table').scrollTop=0;el('tablist').scrollIntoView({block:'nearest'});break;
+      case 'copy-grid':{
+        const {data}=activeRows();
+        if(!data.length)return error(t('没有可复制的数量。','No quantities to copy.'));
+        await copy(data.map(r=>r.slice(3).join('\t')).join('\n'),t('已复制当前筛选结果的数量区。请确认 SKU 和箱号顺序。','Copied filtered quantities. Verify SKU and carton order before pasting.'));break;
+      }
+      case 'print':printReport();break;
+      case 'export':exportReport();break;
+      default:if(hosted)await CWService.action(act,{zh,lang,t,modal,close,toast,error,el,field});
+    }
+  }
+  document.addEventListener('click',async event=>{
+    const button=event.target.closest('[data-act]');
+    if(!button)return;
+    const act=button.dataset.act;
+    if(act==='offline')return;
+    event.preventDefault();
+    try{await action(act)}catch(e){error(e.message||t('操作失败，请重试。','Try again.'))}
+  });
+  document.addEventListener('change',async event=>{
+    const target=event.target, id=target.id;
+    if(id==='sheet'||id==='head')await changeMap(id);
+    if(id==='diffOnly'){diffOnly=target.checked;page=0;drawTable()}
+    if(id==='file-pack'||id==='file-order'){
+      const f=target.files[0];target.value='';
+      await file(id.slice(5),f);
+    }
+  });
+  document.addEventListener('input',event=>{
+    if(event.target.id==='search'){query=event.target.value;page=0;drawTable()}
+  });
+  document.addEventListener('close',event=>{
+    if(event.target.id==='dialog'&&!event.target.open){selection=null;event.target.innerHTML=''}
+  },true);
+  for(const ev of ['dragover','dragleave','drop']) document.addEventListener(ev,event=>{
+    if(el('dialog').open||screen!=='input'){if(ev==='drop'||ev==='dragover')event.preventDefault();return}
+    const area=event.target.closest('.data-area');
+    if(ev==='dragleave'){if(area&&!area.contains(event.relatedTarget))area.classList.remove('hover');return}
+    event.preventDefault();if(!area)return;
+    if(ev==='dragover'){area.classList.add('hover');return}
+    area.classList.remove('hover');
+    if(event.dataTransfer.files.length!==1){error(t('一次拖入一个文件。','Drop one file at a time.'));return}
+    file(area.id.slice(5),event.dataTransfer.files[0]);
+  });
+  document.addEventListener('paste',event=>{
+    if(el('dialog').open||screen!=='input'||event.target.closest('input,textarea,[contenteditable]'))return;
+    const target=event.target.closest('.data-area');
+    const kind=target?target.id.slice(5):!state.pack?'pack':!state.order?'order':'';
+    if(!kind)return;
+    const raw=event.clipboardData?.getData('text/plain');
+    if(raw&&/[\n\t]/.test(raw)){
+      event.preventDefault();pasted(kind,raw,true);
+    }
+  });
+  window.addEventListener('afterprint',()=>{document.body.classList.remove('print-mode');el('print').innerHTML=''});
+  if(location.hash==='#demo')demo(false);
+  else if(hosted&&(location.hash==='#quote'||location.hash==='#lookup'))action(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

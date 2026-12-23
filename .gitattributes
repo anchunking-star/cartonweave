@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+*.xlsx binary
+docs/CartonWeave-*.html linguist-generated=true

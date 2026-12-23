@@ -1,0 +1,26 @@
+name: Report a problem or suggest a workflow / 反馈问题或建议
+description: How should the checker handle your example? / 你希望怎样处理这类表格？
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use made-up rows only. Issues are public. Never post real orders, personal details, access codes or screenshots of business documents.
+        这里的反馈公开可见。只用虚构数据，请勿提交业务原件、单据截图、个人资料或询价查询码。
+  - type: textarea
+    id: example
+    attributes:
+      label: Small example or workflow / 小例子或操作步骤
+      placeholder: "Carton 1 contains 2 units of SKU A for each of two orders. / 1 号箱内两张订单各装了 2 件 A。"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen? / 期望结果
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and version, if relevant / 如有需要，请填写浏览器和版本
+      placeholder: Chrome, Edge, Firefox, Safari
