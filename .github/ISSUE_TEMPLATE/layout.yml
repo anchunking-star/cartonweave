@@ -14,6 +14,7 @@ body:
         - One line per carton and SKU / 逐箱逐款明细
         - Buyer-ordered quantity matrix / 买家顺序的数量矩阵
         - Separate tables by purchase order / 采购单分表
+        - Warehouse returns and service quantities / 退仓实收与作业数量
         - Multiple related worksheets / 多表联动
         - Other / 其他
     validations:

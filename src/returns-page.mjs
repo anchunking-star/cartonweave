@@ -106,6 +106,7 @@ ${aside}
  </ol>
  <p>${t('字段参考','Report fields')} · <a href="https://developer-docs.amazon/sp-api/docs/report-type-values-fba" rel="noreferrer">${t('Amazon 移除订单明细与发运明细','Amazon FBA removal order and shipment detail reports')}</a></p>
  <p>${t('独立教学实例。所有数字和费率均为虚构。样表只适用于给出的四组明细，不连接卖家账号。差异不能证明丢件或多收。请核对原始凭证、计费条件和时间范围。','Independent exercise with invented rates and records. Only the four example pairs are covered. No seller account connection. Gaps do not establish a loss or overcharge. Check evidence, billing terms and dates.')}</p>
+ ${self?'':`<p><a href="https://github.com/anchunking-star/cartonweave/issues/new?template=layout.yml" rel="noreferrer">${t('在 GitHub 建议一种退仓表格格式','Suggest a returns layout on GitHub')}</a> · ${t('留言需登录且公开可见。只用虚构的表头和数字，勿贴文件、真实单号、客户资料或联系方式。','Signing in is required to post publicly. Use invented headers and quantities only. Do not share files, real identifiers, customer details or contact information.')}</p>`}
 </section></main>
 <footer><div><span>CartonWeave</span><small>${foot||t('本页练习仅在浏览器内运行。表格可下载后断网使用。','This exercise runs in your browser. Use the downloaded workbook offline.')}</small></div></footer>
 <script>${script.replace(/<\/script/gi,'<\\/script')}</script>
