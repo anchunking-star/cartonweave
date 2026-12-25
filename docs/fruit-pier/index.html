@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pip's Fruit Pier</title>
+<meta name="description" content="Turn four crates at a time to sort the fruit on Pip's pier. A pocket-sized puzzle with 15 levels.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#43bac1;color:#133653;font:700 16px "Trebuchet MS",system-ui,sans-serif;text-align:center;min-height:100svh;display:grid;place-items:center;--nav:#133653;--cream:#fff6d8;--sun:#ffcf4c}
+#sea{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+button{cursor:pointer;touch-action:manipulation;user-select:none;font:inherit;border:2px solid var(--nav);background:var(--cream);color:inherit;padding:6px 12px;border-radius:14px;box-shadow:0 3px var(--nav);min-height:39px;transition:background .15s}
+button:active{translate:0 2px;box-shadow:none}button:hover:not(:disabled){background:#ffe58a}button:focus-visible{outline:4px solid #ff7135;outline-offset:3px}button:disabled{opacity:.65;cursor:default}
+main{width:min(96vw,510px);padding:10px 0 18px;display:grid;justify-items:center;gap:clamp(9px,1.9vh,18px)}
+header,nav,footer,.stats{display:flex;align-items:center;justify-content:space-between;width:100%}
+h1{font:1000 clamp(23px,6.7vw,38px)/1 "Arial Black",system-ui,sans-serif;letter-spacing:-.055em;margin:0;transform:rotate(-3deg);color:#fff9df;-webkit-text-stroke:5px var(--nav);paint-order:stroke fill;text-shadow:0 4px #133653;white-space:nowrap}
+header button{border-radius:30px;font-size:14px;padding:0 10px}
+#pip{width:clamp(55px,17vw,90px);flex-shrink:0;transform:rotate(-5deg)}
+.stats{background:#123752;color:white;padding:7px 12px 8px;border-radius:17px;box-shadow:0 4px #09253e;gap:4px;font-size:clamp(12px,3.6vw,16px)}
+.stats b{color:var(--sun);font-size:1.25em;font-variant-numeric:tabular-nums}
+#levels{background:var(--sun);color:var(--nav);font-size:inherit;padding:4px 9px;box-shadow:0 2px #c07927;border:none;min-height:33px;border-radius:11px}
+#levels b{color:inherit}#levels:hover{background:#ffe695}
+#hint{background:var(--sun)}#hint:hover{background:#ffe288}
+#help{font-size:clamp(13px,3.6vw,17px);min-height:2.9em;line-height:1.4;text-wrap:balance;display:grid;place-content:center;white-space:pre-line}
+#pier{width:min(94vw,54svh,470px);min-width:min(292px,94vw);display:flex;align-items:stretch;padding:2.6% 2.9% 3.2%;background:repeating-linear-gradient(0deg,#c77447 0px,#c77447 2px,#eda666 2px,#eda666 28px,#ffc587 28px,#ffc587 31px);border-radius:6%;border:3px solid var(--nav);box-shadow:0 6px #a85230,0 9px #14344c,0 16px #057f9877;position:relative}
+#signs{display:flex;flex-direction:column;justify-content:space-around;flex:0 0 16%;margin-right:2%}
+.sign{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:.95;border-radius:45% 21% 21% 45%;background:#fff4cf;border:2px solid #653522;box-shadow:0 3px #8c492e}
+.sign:after{content:"";position:absolute;right:-9%;width:20%;height:20%;rotate:45deg;border-top:2px solid #653522;border-right:2px solid #653522;background:inherit}
+.sign.ok{background:#a1edb7}.sign.ok:before{position:absolute;bottom:-13%;left:-11%;content:"✓";font-size:15px;line-height:1.25;color:white;background:#06714e;border-radius:30px;border:1px solid white;width:19px}
+#board{position:relative;flex:1;background:#693d35;border-radius:5%;box-shadow:0 0 0 3px #663825;isolation:isolate;align-self:center}
+.box{position:absolute;width:var(--dx);height:33.33333%;display:grid;place-items:center;padding:1%;pointer-events:none}
+.card{background:var(--bg);border:2px solid #542d29;display:grid;place-items:center;width:100%;height:100%;border-radius:16%;box-shadow:inset 0 4px #ffffff87,inset 0 -6px #611f2733;position:relative}
+.card:before,.card:after{content:"";position:absolute;inset:7% auto auto 7%;height:4px;width:4px;border-radius:50%;background:#55353077}
+.card:after{inset:auto 7% 8% auto}.card svg,.sign svg{height:81%;width:81%;position:absolute}
+.turn{position:absolute;z-index:2;transform:translate(-50%,-50%);width:clamp(37px,5.7svh,49px);aspect-ratio:1;min-height:0;border-radius:50%;display:grid;place-items:center;padding:5px;border:3px solid #142f47;background:var(--nav);color:white;box-shadow:0 2px 0 #513425, inset 0 0 0 2px #709caa}
+.turn svg{width:100%;height:100%}.turn.left{background:#673f90;box-shadow:0 2px #513425,inset 0 0 0 2px #cfaced}.left svg{scale:-1 1}
+.turn:hover:not(:disabled),.turn.glow{color:var(--nav);background:#ffdc53;box-shadow:0 0 0 4px white;z-index:3}.glow{animation:pulse 1s infinite alternate}
+.box.lit .card{outline:3px solid #fff7bc;outline-offset:-4px;filter:brightness(1.08)}
+@keyframes pulse{to{box-shadow:0 0 0 4px white,0 0 0 10px #ffb31ea8}}
+footer{gap:9px;margin-top:9px;width:min(100%,450px)}
+footer button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:5px 2px;font-size:clamp(13px,3.5vw,16px)}
+footer svg{width:21px;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;fill:none}
+dialog{color:inherit;width:min(366px,92vw);padding:24px 18px;border:3px solid;border-radius:26px;background:var(--cream);box-shadow:0 7px #173249}
+dialog::backdrop{background:#07283980}dialog h2{font-size:27px;margin:0 0 10px;letter-spacing:-1px}
+dialog p{margin:14px auto 18px}#picker{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 6px;margin:18px auto}
+#picker button{padding:5px 0}#picker .best{background:var(--sun)}#picker .done{background:#96e5b5}#picker .active{border:3px solid #e95a37}
+#next{background:var(--sun);margin-left:6px}
+@media(max-height:660px){main{gap:9px}#pip{width:50px}#help{font-size:13px}#pier{max-width:360px}footer button{min-height:38px}}
+@media(max-height:510px) and (min-width:620px){main{width:min(97vw,870px);grid-template-columns:40% 57%;gap:10px 3%}#pier{grid-column:2;grid-row:1/5;width:min(100%,105svh);max-width:415px;min-width:0;align-self:center}#pip{display:none}h1{font-size:clamp(20px,3.2vw,30px)}.stats,footer button{font-size:12px}footer svg{display:none}.turn{width:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<body>
+<svg id="sea" viewBox="0 0 1450 950" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#70d6f8"/><stop offset="1" stop-color="#fdf7be"/></linearGradient>
+<linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#7cddcf"/><stop offset="1" stop-color="#1f99b3"/></linearGradient>
+<pattern id="ripples" width="240" height="100" patternUnits="userSpaceOnUse"><path d="M5 25h54m12 0h14m37 32h86m-98 19h19" stroke="white" opacity=".28" stroke-linecap="round" stroke-width="6"/></pattern>
+<g id="cloud" fill="#fffcee"><path d="M0 45Q-5 16 32 20Q63-29 99 11Q137-1 143 30Q174 23 180 45Z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1450v421H0z"/><circle cx="1133" cy="202" r="128" fill="#fff6a2"/>
+<use href="#cloud" transform="translate(38 176) scale(1.6)"/><use href="#cloud" x="322" y="96"/><use href="#cloud" transform="translate(1140 205) scale(2)"/>
+<path d="M0 281Q124 273 256 360Q400 280 575 400H900Q1180 220 1470 350V436H0Z" fill="#61b2ac"/>
+<path d="M0 336Q180 334 305 418H900Q1100 402 1200 334T1500 282V482H0Z" fill="#358994"/>
+<path d="M0 414H1450V950H0Z" fill="url(#ocean)"/><path d="M0 424H1450V950H0Z" fill="url(#ripples)"/>
+<g stroke="#22465d" stroke-width="6" stroke-linejoin="round"><path d="M235 415L251 236H294L318 415Z" fill="#fff6e1"/><path d="M248 275H300L306 310H245ZM240 355H309L314 388H238Z" stroke="none" fill="#fa6151"/><path d="M237 238H307M250 235V195H295V235" fill="#ffdb61"/><path d="M238 197L272 167L307 197Z" fill="#f56554"/><path d="M192 419Q247 361 292 398Q344 375 386 419Z" fill="#295c66"/>
+<g transform="translate(1125 440)"><path d="M-22 64H119L91 98H6Z" fill="#ff7455"/><path d="M43 60V-53L-7 48H43M55-35V46H106Z" fill="#fff5db"/><path d="M44-53V-79L10-70Z" fill="#ec5848"/></g></g>
+<path d="M340 179q15-12 28 3q12-15 29-8m-8 42q10-10 21 0q10-12 20-6m590 57q14-10 25 1q8-12 21-9" stroke="#23546a" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>
+<main><header>
+<svg id="pip" viewBox="0 0 100 90" aria-hidden="true"><g stroke="#133653" stroke-width="4" stroke-linejoin="round">
+<path fill="#fffdf2" d="M14 71Q2 56 20 42Q23 17 47 21Q75 17 76 51Q95 86 51 85Q25 85 14 71Z"/><path fill="#b1d7de" d="M42 61Q28 54 5 70Q15 84 36 78"/>
+<path fill="#ffb636" d="M66 42Q98 39 96 56L67 58Z"/><path fill="#195683" d="M18 39L13 22Q22-2 52 8Q70 14 70 24L85 26Q67 41 18 39Z"/>
+<path d="M16 29L68 24" stroke="#ffbc44"/><circle cx="55" cy="47" r="3"/><path fill="#ed5651" d="M42 63Q67 70 78 58L82 67Q62 81 42 63Z"/></g><ellipse cx="45" cy="54" rx="6" ry="3" fill="#ffb9a3"/></svg>
+<h1>Pip’s Fruit Pier</h1><button id="lang">中文</button></header>
+<section class="stats"><button id="levels"></button><span id="moves"></span><span id="par"></span></section>
+<div id="help" aria-live="polite"></div>
+<div id="pier"><div id="signs"></div><div id="board"></div></div>
+<footer>
+<button id="undo"><svg viewBox="0 0 24 24"><path d="M4 10h11a6 6 0 0 1 0 12h-5M9 4l-6 6 6 6"/></svg><span></span></button>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M5 8a9 9 0 1 1-1 8M4 3v6h6"/></svg><span></span></button>
+<button id="hint"><svg viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8ZM10 21h4"/></svg><span></span></button>
+</footer></main>
+<dialog id="map"><h2></h2><div id="picker"></div><button></button></dialog>
+<dialog id="win"><h2></h2><p></p><button id="again"></button><button id="next"></button></dialog>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const fruit=[
+'<path d="M18 56Q33 43 46 14Q43 37 53 47" stroke="#355d3f" fill="none" stroke-width="5"/><path fill="#66bb50" d="M44 19Q17 24 16 7Q33 3 44 19Z"/><circle fill="#e92c49" cx="25" cy="52" r="17"/><circle fill="#ff4451" cx="55" cy="49" r="18"/><path d="M16 49q1-5 6-6m24 2q1-5 7-6" stroke="white" fill="none" stroke-width="5"/>',
+'<path fill="#ffda27" d="M11 47Q7 14 39 15Q61 10 65 22Q81 38 64 56Q54 70 31 66L24 69Q19 70 18 63Q12 59 11 47Z"/><path fill="#60bb68" d="M48 18Q48 1 71 7Q65 22 48 18Z"/><path d="M20 42q0-11 11-16" stroke="white" fill="none" stroke-width="6"/><path d="M52 53l1-1m-9 6h1m12-14h1" stroke="#c57616"/>',
+'<path fill="#8eda54" d="M36 16Q21 15 22 32C23 43 5 48 15 63Q25 77 52 71Q77 65 59 41C53 32 57 15 36 16Z"/><path d="M37 21Q37 10 31 6" fill="none" stroke-width="5"/><path fill="#15a66a" d="M39 16Q52-2 64 9Q57 23 39 16Z"/><path d="M24 54Q24 49 29 44" stroke="white" fill="none" stroke-width="6"/>'];
+function icon(i){return '<svg aria-hidden="true" viewBox="0 0 80 80"><g stroke="#382936" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">'+fruit[i]+'</g></svg>'}
+
+// Traverse incoming turns so every hint follows a shortest path to the pier.
+function spin(s,cycle,dir){
+ const a=s.split('');
+ for(let j=0;j<4;j++) a[cycle[(j+dir+4)%4]]=s[cycle[j]];
+ return a.join('');
+}
+function plan(w,pattern,depths){
+ const finish='0'.repeat(w)+'1'.repeat(w)+'2'.repeat(w),gates=[];
+ for(let y=0;y<2;y++)for(let x=0;x<w-1;x++){
+  let i=x+y*w;
+  gates.push({x,y,path:[i,i+1,i+w+1,i+w],d:pattern[gates.length]==='-'?-1:1});
+ }
+ const route=new Map([[finish,[-1,0]]]),layers=[[finish]];
+ for(let depth=0;layers[depth];depth++){
+  for(let state of layers[depth])gates.forEach(({path,d},i)=>{
+   const s=spin(state,path,-d);
+   if(route.has(s))return;
+   route.set(s,[i,depth+1]);
+   (layers[depth+1]??=[]).push(s);
+  });
+ }
+ return depths.map((n,j)=>{
+  const pool=layers[Math.min(layers.length-1,n)];
+  let s=pool[(17+j*159)%pool.length];
+  return {w,gates,route,finish,s,par:route.get(s)[1]};
+ });
+}
+const stages=[...plan(3,'++++',[1,2,3,4,5]),...plan(3,'+--+',[3,4,5,6,7]),...plan(4,'+-++-+',[4,5,6,7,8])];
+let stage,cur,historyStack=[],index=0,locked=false,lit=-1,marks={},zh=/^zh/i.test(navigator.language);
+try{const m=JSON.parse(localStorage.getItem('fruitpier-v1'));if(m&&m.scores&&stages[m.last]){marks=m.scores;index=m.last}}catch{}
+function save(){try{localStorage.setItem('fruitpier-v1',JSON.stringify({scores:marks,last:index}))}catch{}}
+const tr=(en,cn)=>zh?cn:en,board=$('#board'),dock=$('#signs'),win=$('#win'),map=$('#map');
+function title(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ $('h1').textContent=tr('Pip’s Fruit Pier','皮普的水果码头');
+ $('#lang').textContent=tr('中文','EN');
+ $('#levels').innerHTML='☰ '+tr('Level ','关卡 ')+'<b>'+(index+1)+'</b> / 15';
+ $('#moves').innerHTML=tr('Turns ','步数 ')+'<b>'+historyStack.length+'</b>';
+ $('#par').innerHTML=tr('Target ','目标 ')+'<b>'+stage.par+'</b>';
+ $('#undo span').textContent=tr('Undo','撤销');$('#reset span').textContent=tr('Restart','重来');$('#hint span').textContent=tr('Hint','提示');
+ $('#undo').disabled=$('#reset').disabled=!historyStack.length;
+ $('#help').textContent=tr('Match each row to its fruit sign.','把每排水果送到左边对应的标牌。')+'\n'+(lit>=0?tr('Tap the glowing arrow to turn four crates.','点发亮的箭头，转动周围四个箱子。'):index>=5?tr('Check the arrows. Purple turns left.','注意方向，紫色转盘逆时针旋转。'):tr('Tap an arrow to turn four crates.','点箭头，转动周围四个箱子。'));
+}
+function light(i){
+ lit=i;board.querySelectorAll('.turn').forEach((b,j)=>b.classList.toggle('glow',i===j));
+ board.querySelectorAll('.box').forEach((b,j)=>b.classList.toggle('lit',!!stage.gates[i]?.path.includes(j)));title();
+}
+function draw(focus){
+ const {w,gates,finish}=stage;
+ board.style.setProperty('--dx',100/w+'%');board.style.aspectRatio=w+'/3';
+ dock.innerHTML=fruit.map((f,i)=>'<div class="sign '+(cur.slice(i*w,i*w+w)===finish.slice(i*w,i*w+w)?'ok':'')+'">'+icon(i)+'</div>').join('');
+ board.innerHTML=[...cur].map((c,j)=>'<div class="box" style="left:'+100*(j%w)/w+'%;top:'+100*Math.floor(j/w)/3+'%;--bg:'+['#ff9d87','#ffe591','#aff0a4'][c]+'"><div class="card">'+icon(c)+'</div></div>').join('');
+ board.setAttribute('aria-label',tr('Rows, top to bottom. Goal: cherries, lemons, pears. ','目标从上到下依次为樱桃、柠檬、梨。当前 ')+[0,1,2].map(r=>[...cur.slice(r*w,r*w+w)].map(c=>tr(['cherry','lemon','pear'][c],['樱桃','柠檬','梨'][c])).join(' ')).join(' / '));
+ board.setAttribute('role','group');
+ gates.forEach(({x,y,d,path},i)=>{
+  const b=document.createElement('button');b.className='turn'+(d<0?' left':'');b.style.left=100*(x+1)/w+'%';b.style.top=100*(y+1)/3+'%';
+  b.setAttribute('aria-label',tr('Turn ','转盘 ')+(i+1)+' '+(d>0?tr('clockwise','顺时针'):tr('counterclockwise','逆时针')));
+  b.innerHTML='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M24 18A10 10 0 1 1 23 9" stroke="currentColor" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M27 2L27 15L15 11Z" fill="currentColor"/></svg>';
+  b.onclick=()=>turn(i);
+  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!locked&&lit<0)path.forEach(j=>board.children[j].classList.add('lit'))};
+  b.onpointerleave=()=>{if(lit<0)path.forEach(j=>board.children[j].classList.remove('lit'))};
+  board.append(b);
+ });
+ light(lit);if(focus!==undefined)board.querySelectorAll('.turn')[focus]?.focus({preventScroll:true});
+}
+function loadStage(i){
+ if(locked)return;
+ index=i;stage=stages[index];cur=stage.s;historyStack=[];lit=index===0?stage.route.get(cur)[0]:-1;draw();save();
+}
+async function turn(i){
+ if(locked||cur===stage.finish)return;
+ locked=true;light(-1);
+ let {path,d}=stage.gates[i];const focused=board.contains(document.activeElement);
+ const size=board.clientWidth/stage.w;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const anims=path.map((k,j)=>{
+   const b=board.children[k];b.style.zIndex=1;
+   const frames=Array.from({length:9},(_,m)=>{
+    let a=(j*90-135)*Math.PI/180,t=a+d*m*Math.PI/16;
+    let ratio=size/Math.SQRT2;
+    return {transform:'translate('+ratio*(Math.cos(t)-Math.cos(a))+'px,'+ratio*(Math.sin(t)-Math.sin(a))+'px) scale('+(1-.24*Math.sin(Math.PI*m/8))+')'};
+   });
+   return b.animate(frames,{duration:265,easing:'ease-in-out',fill:'forwards'}).finished;
+  });
+  await Promise.allSettled(anims);
+ }
+ historyStack.push(cur);cur=spin(cur,path,d);locked=false;draw(focused?i:undefined);
+ if(cur===stage.finish)finishLevel();
+}
+function finishLevel(){
+ const n=historyStack.length,perfect=n===stage.par,last=index===stages.length-1;
+ marks[index]=Math.min(marks[index]||Infinity,n);save();
+ $('#win h2').textContent=perfect?tr('★ Perfect delivery!','★ 最少步通关！'):tr('Cargo sorted!','装船成功！');
+ $('#win p').textContent=tr(n+' turns · Target '+stage.par+' · Best '+marks[index],n+' 步 · 目标 '+stage.par+' · 最佳 '+marks[index])+' · '+Object.keys(marks).length+'/15';
+ $('#again').textContent=tr('Replay','再玩一次');$('#next').textContent=last?tr('All levels','全部关卡'):tr('Next pier →','下一关 →');
+ win.showModal();$('#next').focus();
+}
+function picker(){
+ if(locked)return;
+ $('#map h2').textContent=tr('Choose a pier','选择码头');
+ $('#map>button').textContent=tr('Back','返回');$('#picker').replaceChildren();
+ stages.forEach(({par},i)=>{
+  const b=document.createElement('button');b.className=(marks[i]===par?'best':marks[i]?'done':'')+(index===i?' active':'');
+  b.textContent=String(i+1)+(marks[i]===par?'★':marks[i]?'✓':'');b.onclick=()=>{map.close();loadStage(i)};$('#picker').append(b);
+ });
+ map.showModal();
+}
+$('#map>button').onclick=()=>map.close();$('#levels').onclick=picker;
+$('#again').onclick=()=>{win.close();loadStage(index)};
+$('#next').onclick=()=>{win.close();if(index===14)picker();else loadStage(index+1)};
+win.oncancel=e=>{e.preventDefault();$('#again').click()};
+map.onclose=()=>{if(cur===stage.finish&&!win.open)finishLevel()};
+$('#lang').onclick=()=>{if(!locked){zh=!zh;draw()}};
+$('#undo').onclick=()=>{if(!locked&&historyStack.length){cur=historyStack.pop();lit=-1;draw()}};
+$('#reset').onclick=()=>loadStage(index);
+$('#hint').onclick=()=>{if(!locked)light(stage.route.get(cur)[0])};
+document.addEventListener('keydown',e=>{
+ if(locked||map.open||win.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ if(/^[1-6]$/.test(e.key)&&stage.gates[+e.key-1])turn(+e.key-1);
+ if(e.key==='h')$('#hint').click();if(e.key==='z')$('#undo').click();
+});
+loadStage(index);
+</script></body></html>
