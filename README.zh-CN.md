@@ -10,6 +10,8 @@
 
 [直接试用示例](https://cartonweave.anchunking.chatgpt.site/zh?src=github#demo) · [打开工具](https://cartonweave.anchunking.chatgpt.site/zh?src=github) · [离线版下载](https://github.com/anchunking-star/cartonweave/releases/latest) · [Excel 样表](docs/CartonWeave-sample-zh.xlsx) · [English](README.md)
 
+**收货单上没有箱号？** 用[发货收货核对表](https://cartonweave.anchunking.chatgpt.site/zh/receiving?src=github)，只填订单号、货号和件数。样例里发出 24 件，仓库也收到 24 件，分单一查，才发现一单少了 2 件，另一单多了 2 件。可在线试算，也可下载空白 Excel，每张明细最多 100 行。
+
 [整箱已报的 44 件尾箱练习](https://cartonweave.anchunking.chatgpt.site/zh/mixed-cartons?src=github) · [只下载 Excel](docs/CartonWeave-mixed-case-zh.xlsx)。把首张表 D9 的 21 改为 1，多算的 20 件应归零。实际交仓请使用当次模板。这份练习和两份随包样表分开提供。
 
 ![装箱核对示例报告](docs/example-zh.png)

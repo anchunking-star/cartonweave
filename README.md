@@ -10,6 +10,8 @@ Extract the ZIP and open `CartonWeave-en.html` in Chrome or Edge. It includes bo
 
 [Try the 192-unit example](https://cartonweave.anchunking.chatgpt.site/en?src=github#demo) · [Open the checker](https://cartonweave.anchunking.chatgpt.site/en?src=github) · [Download the offline edition](https://github.com/anchunking-star/cartonweave/releases/latest) · [中文介绍](README.zh-CN.md)
 
+**No carton numbers on the receiving report?** [Compare dispatch and receipt quantities in Excel](https://cartonweave.anchunking.chatgpt.site/en/receiving?src=github) using just order ID, SKU and units. In the example, 24 units shipped and 24 arrived. One order is two short and the other has two extra. Try the example or download the blank workbook for up to 100 rows per sheet.
+
 ![Example report showing two overages and two shortages](docs/example-en.png)
 
 ## What the example reveals
