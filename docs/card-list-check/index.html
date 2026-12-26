@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Check two card lists by edition and ID in your browser. Catch a back swap, stale revision, stray quantity or missing card without uploading artwork.">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Card list check · CartonWeave</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f8f7f3;--ink:#192747;--sub:#566175;--accent:#2a50b9;--warm:#983817;--ok:#006b55;--edge:#d9dbe1;--white:#fff;font:16px/1.5 Inter,"Segoe UI","Microsoft YaHei",Arial,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--paper);color:var(--ink)}
+button,textarea{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{padding:10px 16px;border-radius:8px;border:1px solid #c3c8d2;background:white;font-size:14px;font-weight:600;line-height:1.45}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #3165c8;outline-offset:3px}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.primary:hover{background:#173b9d;color:white}
+main{max-width:1160px;padding:0 42px 32px;margin:0 auto}
+p,h1,h2,h3{margin:0}
+header,nav,.bar,.actions,.pair,.score,.shelf,footer,.cluster{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:79px;border-bottom:1px solid var(--edge)}
+.brand{display:flex;gap:11px;align-items:center;font-weight:750;letter-spacing:-.03em;font-size:20px}
+.brand svg{width:30px;height:32px;display:block}
+nav{gap:22px;font-size:13px;color:var(--sub)}
+#lang{font-weight:600;font-size:13px;padding:6px 15px;background:transparent;color:var(--ink)}
+.shelf{padding:34px 0;gap:24px}
+.shelf .lead{flex:1 1 auto}
+.smallcaps{font-size:12px;letter-spacing:.13em;font-weight:750;color:var(--accent);text-transform:uppercase}
+h1{font-size:clamp(42px,5.2vw,64px);letter-spacing:-.055em;line-height:1.08;margin:9px 0 12px}
+html[lang^="zh"] h1{letter-spacing:-.03em}
+.lead p{font-size:17px;line-height:1.57;color:var(--sub);max-width:610px}
+.art{width:305px;max-width:32%;flex-shrink:0;height:auto;max-height:185px}
+.bar{background:#ececf0;border:1px solid #dcdde5;border-radius:11px;padding:5px;gap:6px;align-items:stretch}
+.bar button{flex:1;min-width:0;background:transparent;border-color:transparent;font-weight:600;padding:10px 7px}
+.bar button[aria-pressed=true]{color:var(--accent);background:#fff;box-shadow:0 1px 4px #0c1e481a;border-color:#d9deed}
+.score{background:#1b2b4d;color:white;padding:21px 6px;border-radius:13px;margin-top:20px;gap:0}
+.stat{flex:1;min-width:0;padding:0 26px}
+.stat+.stat{border-left:1px solid #445578}
+.stat small{color:#d0d9ec;display:block;font-size:13px}
+.stat strong{font-size:32px;letter-spacing:-.04em;display:block;line-height:1.2;margin-top:4px;overflow-wrap:anywhere}
+.hot strong{color:#ffb498}
+.ready strong{color:#91edd6}
+.box{background:var(--white);border:1px solid var(--edge);border-radius:13px;margin-top:16px;overflow:hidden}
+.box[hidden],[hidden]{display:none!important}
+.panel{padding:22px 24px 19px}
+h2{font-weight:680;font-size:21px;line-height:1.3;letter-spacing:-.025em}
+p{color:var(--sub)}
+.panel p,.instructions p{font-size:14px;max-width:720px;margin-top:5px}
+.cluster{justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.actions{align-items:flex-start}
+.actions .cluster{flex-shrink:0}
+#scope{display:inline-flex;align-items:center;font-size:14px;gap:7px;color:var(--ink);cursor:pointer}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.toolbar{padding:11px 24px;background:#fbfbfc;border-bottom:1px solid var(--edge);border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.toolbar small,.foot small,footer{color:var(--sub);font-size:13px}
+.table{display:grid;grid-template-columns:minmax(105px,.86fr) minmax(110px,1fr) minmax(100px,1.38fr) minmax(100px,1.38fr) minmax(105px,1fr);align-items:start;gap:12px;padding:15px 24px;font-size:15px}
+.table:not(:last-child){border-bottom:1px solid #e9eaf0}
+.head{color:var(--sub);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding-top:13px;padding-bottom:13px}
+.cell{overflow-wrap:anywhere;min-width:0}
+.key{font-weight:700;font-size:16px}
+.key small{font-size:12px;color:var(--sub);display:block;font-weight:500;margin-top:3px}
+.badge,.fine{display:inline-flex;background:#fcf0ea;color:var(--warm);font-weight:650;font-size:13px;border-radius:6px;padding:3px 7px;max-width:100%}
+.fine{background:#dff4eb;color:var(--ok)}
+.record .cell div+div{margin-top:6px}
+.record .cell.values{font-size:14px;font-family:Consolas,'Courier New',monospace;line-height:1.5;padding-top:2px}
+.record .values div{display:flex;align-items:baseline;min-height:24px}
+.record .got{color:var(--warm)}
+.record .expected{color:var(--ok)}
+.record .source{font-size:14px;color:var(--sub);padding-top:2px}
+.mlabel{display:none}
+#clearState{color:var(--ok);padding:28px 24px;background:#f7fcfa}
+.pager{display:flex;align-items:center;gap:10px;justify-content:flex-end;padding:13px 21px;font-size:13px;border-top:1px solid var(--edge)}
+.pager button{padding:4px 10px}
+details{margin-top:20px;border:1px solid var(--edge);background:#fff;border-radius:12px;padding:17px 22px}
+summary{font-weight:650;color:var(--accent)}
+details[open] summary{margin-bottom:10px}
+.instructions{font-size:14px;color:var(--sub);margin:9px 0}
+code{tab-size:12;font:14px/1.6 Consolas,monospace;display:block;background:#f5f6fa;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);margin:10px 0}
+.pair{align-items:start;gap:18px;margin-top:13px}
+.pair label{width:50%;min-width:0;font-weight:650;font-size:14px}
+textarea{width:100%;resize:vertical;white-space:pre;tab-size:3;line-height:1.6;font:13px/1.6 Consolas,monospace;display:block;height:160px;margin:5px 0 0;border:1px solid #acb4c3;border-radius:8px;padding:10px}
+#problem{margin:12px 0 2px;color:#953413;font-weight:600;font-size:14px}
+#edit .cluster{margin-top:14px}
+#dirty{color:#785323;font-size:13px}
+.foot{margin:18px 0 0}
+.foot p{font-size:13px;line-height:1.6}
+.foot strong{color:var(--ink)}
+footer{border-top:1px solid var(--edge);padding-top:16px;margin-top:20px;font-size:12px}
+@media(max-width:920px){main{padding:0 24px 32px}.stat{padding:0 16px}.table{padding:13px 17px}.record .source{font-size:13px}.art{width:240px}.shelf{gap:10px}.lead p{font-size:16px}.actions .cluster{flex-shrink:1;min-width:max-content;display:flex;flex-direction:column}.actions .cluster button{width:100%}}
+@media(max-width:700px){
+ main{padding:0 15px 18px}header{height:62px}.brand{font-size:18px}.brand svg{width:24px}.shelf{padding:23px 0 21px;position:relative}.art{position:absolute;width:114px;right:0;top:12px}.smallcaps{font-size:10px;letter-spacing:.07em}h1{font-size:clamp(27px,6.2vw,39px);max-width:70%;margin:6px 0 16px}.lead p{font-size:15px}.bar{display:grid;grid-template-columns:1fr 1fr;gap:4px}.bar button{font-size:13px;padding:9px 5px}
+ .stat{padding:0 12px}.stat small{font-size:12px;line-height:1.33}.stat strong{font-size:26px;margin-top:3px}.score{margin-top:13px;padding:17px 2px;display:grid;grid-template-columns:1fr 1fr;gap:13px 0}.stat:nth-child(3){border-left:none}
+ .box{margin-top:12px}.panel{padding:16px}.panel p{font-size:13px}.actions{display:block}h2{font-size:19px}.actions .cluster{margin-top:13px;display:flex;min-width:0;flex-direction:row}.actions .cluster button{width:auto;padding:8px 12px;font-size:13px}.toolbar{padding:10px 14px;gap:9px;flex-wrap:wrap}
+ .toolbar small,#scope{font-size:12px}.head{display:none}.record{padding:14px 15px;grid-template-columns:1fr 1fr;gap:9px 11px}.key{display:flex;align-items:baseline;gap:7px;grid-column:1}.key small{display:inline}.record .cell.fields{grid-column:2;text-align:right}.record .cell.fields div{display:inline;margin:0 0 0 4px}
+ .record .cell.source{grid-column:1/-1;font-size:12px}.mlabel{display:block;font:600 12px/1.4 "Segoe UI","Microsoft YaHei",Arial;color:var(--sub);margin-bottom:3px}
+ .record .cell.values{font-size:13px}.record .values div{display:block;min-height:18px}.record .cell.values div+div{margin-top:2px}
+ .pair{display:block}.pair label{display:block;width:100%}.pair label+label{margin-top:13px}details{padding:15px}.pager{justify-content:space-between;padding:13px}.pager button{font-size:12px}
+ .instructions p{font-size:13px}footer{display:block}footer span{display:block;margin-top:4px}}
+@media(max-width:445px){nav span{display:none}.art{width:95px;top:19px}h1{font-size:clamp(25px,7.4vw,32px);max-width:72%;margin-bottom:20px}.shelf{padding-top:18px}.brand{gap:7px}.lead p{font-size:14px}}
+@media(max-width:345px){.art{display:none}h1{max-width:none;margin-bottom:10px}.actions .cluster button{padding:8px}.badge{font-size:12px}}
+@media print{body{background:white}main{padding:0}.bar,header nav,.art,.toolbar,.actions .cluster,.pager,details,footer{display:none}#rangeNote{display:block}.shelf{padding:15px 0}h1{font-size:26pt}.table{break-inside:avoid}.score{background:white;color:var(--ink);border:1px solid var(--ink)}.stat strong,.stat small{color:var(--ink)}}
+</style></head><body>
+<noscript>This local comparison needs JavaScript. 请启用 JavaScript 后再核对。</noscript>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 32 34" aria-hidden="true"><g fill="none" stroke="#2a50b9" stroke-width="2.4"><rect x="2.5" y="3" width="20" height="24" rx="3"/><rect x="10" y="8" width="19" height="23" rx="3" fill="#f8f7f3"/><path d="m14 19 4 4 7-9"/></g></svg>CartonWeave</div>
+<nav><span id="privacy"></span><button type="button" id="lang" lang="zh-CN">中文</button></nav>
+</header>
+<section class="shelf">
+<div class="lead">
+<div class="smallcaps" id="category"></div>
+<h1 id="title"></h1><p id="intro"></p>
+</div>
+<svg class="art" viewBox="0 0 328 196" aria-hidden="true">
+  <defs>
+   <g id="sea" stroke-width="2" fill="none"><path d="M0 1 Q6 8 12 1Q18 8 24 1Q30 8 36 1Q42 8 48 1Q54 8 60 1Q66 8 72 1"/></g>
+   <g id="shine" stroke-linecap="round" stroke-width="2"><path d="M0 -2v-9M2 0h9M0 2v9M-2 0h-9"/></g>
+  </defs>
+  <g transform="translate(27 40) rotate(-16 49 66)">
+   <rect width="102" height="141" rx="11" fill="#dae3ff" stroke="#1b2c56" stroke-width="2"/>
+   <rect x="7" y="7" width="88" height="127" rx="6" fill="none" stroke="#3655ab" stroke-width="1.5"/>
+   <circle cx="51" cy="55" r="28" fill="#4161b7"/>
+   <path d="M51 26V73H20ZM57 41V73H78Z" fill="#f6f7fa"/><path d="M19 77H83L72 87H29Z" fill="#1b2c56"/>
+   <g stroke="#2d4c90"><use href="#sea" x="15" y="96"/><use href="#sea" x="15" y="104"/></g>
+   <circle cx="51" cy="121" r="2.5" fill="#1b2c56"/>
+  </g>
+  <g transform="translate(198 34) rotate(13 52 69)">
+   <rect width="106" height="145" rx="12" fill="#f9ae83" stroke="#192747" stroke-width="2"/>
+   <rect x="7" y="7" width="92" height="131" rx="6" fill="none" stroke="#192747" stroke-width="1.5"/>
+   <g fill="#fff0dc"><path d="M53 24 90 66 53 110 16 66Z"/></g>
+   <g fill="none" stroke="#192747" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="53" cy="48" r="6"/><path d="M53 54V89M41 60H65M29 72Q53 107 77 72 M29 80V70L38 72M77 80V70L68 72"/>
+    <path d="M44 122h18" stroke-width="2"/>
+   </g>
+  </g>
+  <g transform="translate(108 5) rotate(-2 57 79)">
+   <rect x="-3" y="4" width="115" height="158" rx="12" fill="#101f41"/>
+   <rect width="114" height="158" rx="11" fill="#2850b5" stroke="#142549" stroke-width="2"/>
+   <rect x="7" y="7" width="100" height="144" rx="7" fill="none" stroke="#a7c3fb" stroke-width="1.5"/>
+   <circle cx="57" cy="64" r="31" fill="#ffbf68"/>
+   <path d="M31 55 12 49V67L31 60ZM83 55 102 49V67L83 60Z" fill="#f7d694"/>
+   <g fill="#fff6e7" stroke="#10254c" stroke-width="2">
+    <path d="M49 60H65L73 109H41Z"/>
+    <path d="M46 43H68V60H46Z"/>
+    <path d="M41 43 57 30 73 43Z" fill="#f18254"/>
+    <rect x="42" y="58" width="30" height="6" rx="2" fill="#f18254"/>
+   </g>
+   <path d="m48 71 18-6 2 10-22 7ZM44 92l26-8 2 10-30 9Z" fill="#e3744b"/>
+   <path d="M53 47V55H61V47ZM34 106Q57 102 80 106L86 111H28Z" fill="#122751"/>
+   <g stroke="#dce8ff"><use href="#sea" x="21" y="118"/><use href="#sea" x="21" y="126"/><use href="#shine" transform="translate(23 24) scale(.55)"/><use href="#shine" transform="translate(91 29) scale(.35)"/></g>
+   <path stroke="#dce8ff" stroke-width="2" d="M45 141H69"/>
+  </g>
+</svg>
+</section>
+<div class="bar" role="group" id="cases">
+<button data-case="swap"></button><button data-case="shift"></button><button data-case="ok"></button><button data-case="manual" aria-controls="edit"></button>
+</div>
+<details id="edit">
+<summary id="summary"></summary>
+<div class="instructions"><p id="instructions"></p><code>edition	id	front	back	revision	copies</code><p id="limits"></p></div>
+<div class="pair"><label><span id="aLabel"></span><textarea id="a" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="instructions limits"></textarea></label>
+<label><span id="bLabel"></span><textarea id="b" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="instructions limits"></textarea></label></div>
+<div id="problem" role="alert" hidden></div>
+<div class="cluster"><button id="compare" class="primary"></button><button id="clear"></button><button id="undo" hidden></button><span id="dirty"></span></div>
+</details>
+<div id="report">
+<div id="stats" class="score" role="status" aria-live="polite">
+<div class="stat"><small id="sa"></small><strong id="approved"></strong></div>
+<div class="stat"><small id="sb"></small><strong id="queued"></strong></div>
+<div class="stat"><small id="sc"></small><strong id="matched"></strong></div>
+<div class="stat" id="flagBox"><small id="sd"></small><strong id="flagged"></strong></div>
+</div>
+<section class="box" aria-labelledby="resultTitle">
+<div class="panel actions"><div><h2 id="resultTitle"></h2><p id="subtitle"></p></div>
+<div class="cluster"><button id="download"></button></div>
+</div>
+<div class="toolbar"><label id="scope"><input type="checkbox" id="all"><span id="scopeText"></span></label><small id="where"></small></div>
+<div id="list" role="table" aria-labelledby="resultTitle"></div>
+<div id="clearState" hidden></div>
+<div class="pager" hidden id="pager"><button id="prev"></button><span id="range"></span><button id="next"></button></div>
+</section>
+</div>
+<div id="rangeNote" style="font-size:12px;color:var(--sub)"></div>
+<div class="foot"><p id="caveat"></p></div>
+<footer><span id="credit"></span><span>CartonWeave &nbsp;·&nbsp; 1.0</span></footer>
+</main>
+<script>
+'use strict';
+const cols=['edition','id','front','back','revision','copies'];
+const dataHeader=cols.join('\t');
+function sample(type='swap'){
+  const base=[];
+  for(const lang of ['EN','FR']){
+    ['L-01','L-02','D-01','D-02','S-01','S-02'].forEach((id,k)=>{
+      const group={L:'light',D:'dock',S:'signal'}[id[0]];
+      base.push([lang,id,lang+'_'+id+'.pdf',group+'.pdf','r03',[3,2,2,1,2,2][k]]);
+    });
+  }
+  const actual=base.map(row=>row.slice());
+  if(type==='swap'){
+    [actual[1][3],actual[2][3]]=[actual[2][3],actual[1][3]];
+    actual[11][2]='EN_S-02.pdf';
+    actual[11][4]='r02';
+  }else if(type==='shift'){
+    actual[0][5]=2;
+    actual[1][5]=3;
+    actual[7][1]='L-03';
+    actual[7][2]='FR_L-03.pdf';
+  }
+  const t=rows=>dataHeader+'\n'+rows.map(r=>r.join('\t')).join('\n');
+  return [t(base),t(actual)];
+}
+function parseList(src,which){
+  const stop=(reason,line=0,extra=0)=>{const err=new Error(reason);Object.assign(err,{reason,line,extra,which});throw err};
+  if(src.length>1500000)stop('size');
+  const lines=src.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
+  while(lines.length&&lines[lines.length-1]==='')lines.pop();
+  if(!lines.length)stop('empty');
+  let header=lines[0].toLowerCase()===dataHeader;
+  if(header)lines.shift();
+  if(!lines.length)stop('empty');
+  if(lines.length>2000)stop('size');
+  const rows=new Map();
+  let qty=0;
+  for(const [index,line] of lines.entries()){
+    const n=index+(header?2:1),parts=line.split('\t');
+    if(parts.length!==6)stop('columns',n);
+    if(parts.some(v=>v===''||v.trim()!==v||v.length>120||/[\x00-\x1F\x7F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/u.test(v)))stop('format',n);
+    if(parts.some(v=>/^[=+@\-\uFF1D\uFF0B\uFF20\uFF0D"]/.test(v)))stop('formula',n);
+    if(!/^[1-9]\d{0,3}$/.test(parts[5]))stop('number',n);
+    const key=JSON.stringify(parts.slice(0,2));
+    if(rows.has(key))stop('duplicate',n,rows.get(key).line);
+    const item={line:n};
+    cols.forEach((c,i)=>item[c]=i===5?Number(parts[i]):parts[i]);
+    qty+=item.copies;rows.set(key,item);
+  }
+  return {rows,qty};
+}
+function compare(a,b){
+  const left=parseList(a,0),right=parseList(b,1);
+  const rows=[];
+  for(const key of new Set([...left.rows.keys(),...right.rows.keys()])){
+    const ref=left.rows.get(key),got=right.rows.get(key);
+    const fields=!got?['absent']:!ref?['extra']:cols.slice(2).filter(c=>ref[c]!==got[c]);
+    rows.push({edition:(ref||got).edition,id:(ref||got).id,ref,got,fields});
+  }
+  const issues=rows.filter(r=>r.fields.length),passed=rows.filter(r=>!r.fields.length);
+  return {left,right,rows:[...issues,...passed],issues,passed};
+}
+function report(out){
+  const header=['edition','id','approved_line','print_line','field','approved','print'];
+  const lines=[header];
+  for(const row of out.issues){
+    const {edition,id,ref,got,fields}=row;
+    for(const key of fields){
+      const value=item=>item?(['absent','extra'].includes(key)?cols.slice(2).map(k=>item[k]).join(' | '):item[key]):'';
+      lines.push([edition,id,ref?.line??'',got?.line??'',key,value(ref),value(got)]);
+    }
+  }
+  return lines.map(l=>l.join('\t')).join('\r\n');
+}
+const $=s=>document.getElementById(s),put=(s,t)=>$(s).textContent=t;
+let zh=new URLSearchParams(location.search).get('lang')==='zh'||location.hash==='#zh';
+const tr=(en,cn)=>zh?cn:en;
+let mode='swap',page=0,results=null,dirty=false,own=null,undo=null,problem=null;
+const size=30;
+const inputs=()=>[$('a').value,$('b').value];
+function replace(t){$('a').value=t[0];$('b').value=t[1]}
+function node(tag,cls,text,role){
+ const el=document.createElement(tag);if(cls)el.className=cls;if(role)el.setAttribute('role',role);if(text!==undefined)el.textContent=text;return el;
+}
+function strings(){
+ document.documentElement.lang=zh?'zh-CN':'en-GB';
+ const labels={
+ privacy:['Runs on this device','仅在本机运行'],lang:['中文','English'],category:['Tabletop production','桌游印前核对'],
+ title:['Card list check','卡牌清单核对'],
+ intro:['Compare approved cards with the list prepared for print. Catch swapped backs, stale files and missing cards before the press run.','对照定稿清单和待印清单，找出配错的卡背、沿用的旧文件和漏排的卡牌。'],
+ summary:['View or edit the two lists','查看或编辑两张清单'],
+ instructions:['Paste six columns from a spreadsheet, separated by tabs. The header below is optional. Use a separate row for each edition and card ID pair. Put repeated copies in the last column.','从表格复制下列六列，列间用制表符分隔。英文表头可省略。每个语言版本与卡号组合只占一行，印几张写在最后一列。'],
+ limits:['Up to 2,000 rows and 1.5 million characters per list. Exact, case-sensitive text, 1–120 characters per cell. Copies must be 1–9999. Keep leading zeros. Use file references only. Paste labels only, with no personal data. No uploads or storage.','每份最多 2,000 行、150 万字符。每格 1 至 120 个字符，区分大小写，保留前导零，张数填 1 至 9999 的整数。只粘贴文件标识，不要填个人信息。无需上传，刷新后不保留数据。'],
+ aLabel:['Approved list (reference)','定稿清单'],bLabel:['Print list','待印清单'],compare:['Compare lists','核对清单'],clear:['Clear inputs','清空输入'],undo:['Undo clear','撤销清空'],
+ sa:['Approved copies','定稿张数'],sb:['Print copies','待印张数'],sc:['Matching entries','逐项相符的卡号'],sd:['Entries to review','待查的卡号'],
+ download:['Save issues (.tsv)','保存差异表 (.tsv)'],scopeText:['Include matches','显示相符项'],where:['Line numbers count the header if present.','有表头时，表头计入行号。'],
+ prev:['Previous','上一页'],next:['Next','下一页'],clearState:['No listed differences. Check the artwork and a physical proof separately.','两份记录相符。还需单独核对图稿和实物样张。'],
+ caveat:['This checks text in the lists only. Each edition and ID pair counts as one entry. A matching filename cannot show what is inside the file. Verify artwork, orientation, bleed, page order and physical proofs separately. Refreshing the page discards your input.','这里只核对清单文字。同一卡号的不同语言版本分开计算。文件名相同不代表内容相同。图稿、朝向、出血、页序和实物样张需要另行核对。刷新页面会清空输入。'],
+ credit:['Fictional examples and original diagrams. Created using AI.','演示数据均为虚构。示意图和工具由 AI 辅助制作。']
+ };
+ for(const [id,v] of Object.entries(labels))put(id,tr(...v));
+ $('lang').lang=zh?'en':'zh-CN';
+ document.title=$('title').textContent+' · CartonWeave';
+ $('cases').setAttribute('aria-label',tr('Examples and input','示例与输入'));
+ const cases={swap:['Swapped backs','卡背互换'],shift:['Missing card','漏排卡牌'],ok:['Corrected list','修正示例'],manual:['Use your lists','用自己的清单']};
+ document.querySelectorAll('[data-case]').forEach(b=>b.textContent=tr(...cases[b.dataset.case]));
+ render();
+}
+function errorMsg(e){
+ const errors={empty:['Paste at least one row.','至少需要一行数据。'],size:['The list exceeds the size limit.','清单超出上限。'],columns:['Expected six tab-separated columns.','应有六列，用制表符分隔。'],format:['Check blank cells, leading or trailing spaces, hidden controls and length.','检查空单元格、首尾空格、隐藏字符和长度。'],formula:['Use plain text without leading formula symbols or quotes.','请用纯文本，开头不要使用公式符号或双引号。'],number:['Copies must be an integer from 1 to 9999 with no leading zero.','数量须为 1 至 9999 的整数，不要在数量前加零。'],duplicate:['This edition and card ID already appear on line '+e.extra+'. Check the copies column.','相同语言版本和卡号已在第 '+e.extra+' 行出现。请核实印量列。']};
+ return $(e.which?'bLabel':'aLabel').textContent+(e.line?tr(', line '+e.line,'第 '+e.line+' 行'):'')+' · '+tr(...errors[e.reason]);
+}
+function render(){
+ document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===mode)));
+ $('undo').hidden=!undo||mode!=='manual';
+ put('dirty',dirty&&!problem?tr('Compare to see the updated result.','点击核对清单后查看最新结果。'):'');
+ $('report').hidden=!results||dirty||!!problem;$('problem').hidden=!problem;
+ for(const [n,id] of ['a','b'].entries())$(id).setAttribute('aria-invalid',String(problem?.which===n));
+ if(problem)put('problem',errorMsg(problem));else put('problem','');
+ if($('report').hidden)return;
+ const {left,right,issues,passed}=results;
+ put('approved',left.qty.toLocaleString('en-US'));put('queued',right.qty.toLocaleString('en-US'));
+ put('matched',String(passed.length));put('flagged',String(issues.length));
+ $('flagBox').className='stat '+(issues.length?'hot':'ready');
+ const headline=!issues.length?tr('Every listed field matches','各字段均相符'):left.qty===right.qty?tr('Same total, different cards','总数相同，明细有差异'):tr('The print quantity differs','待印张数与定稿不一致');
+ put('resultTitle',headline);
+ let message=mode==='swap'?tr('Two English cards traded backs. French S-02 points to an older English file. All three IDs have two copies each.','两张英文卡的背面互换了。法语版 S-02 指向旧版英文文件。三个卡号各印两张。'):
+ mode==='shift'?tr('One English copy moved from L-01 to L-02. French L-02 is missing, and FR L-03 has no approved entry.','英文版 L-01 少一张、L-02 多一张。法语版缺少 L-02，另有未经核准的 L-03。'):
+ mode==='ok'?tr('The same 24 copies now use the approved fronts, backs and revisions.','同样是 24 张，正面、背面和文件版本都与定稿相符。'):
+ tr('Matched by edition and card ID, regardless of row order. A missing card and an extra card count separately.','按语言版本和卡号匹配，行的先后顺序不影响结果。缺失与新增的卡号分开计数。');
+ put('subtitle',message);
+ $('download').disabled=issues.length===0;
+ const show=$('all').checked?results.rows:issues;
+ const list=$('list');put('rangeNote','');list.replaceChildren();list.hidden=!show.length;
+ $('clearState').hidden=!!show.length;
+ if(!show.length){$('pager').hidden=true;return}
+ let head=node('div','table head',undefined,'row');
+ const labels=[tr('Edition / ID','语言与卡号'),tr('Check','核对项'),tr('Approved','定稿'),tr('For print','待印'),tr('Lines · Ref / Print','行号 定稿 / 待印')];
+ for(const txt of labels)head.append(node('div','',txt,'columnheader'));
+ list.append(head);
+ const pairs={front:['Front','正面'],back:['Back','背面'],revision:['Revision','版本'],copies:['Copies','印量'],absent:['Missing','缺失'],extra:['Unlisted','未列入定稿']};
+ const first=page*size;
+ for(const r of show.slice(first,first+size)){
+   const row=node('div','record table',undefined,'row');
+   const cells=['key','fields','values expected','values got','source'].map((klass,i)=>node('div','cell '+klass,undefined,i?'cell':'rowheader'));
+   const [key,fields,a,b,source]=cells;key.append(node('span','',r.id),node('small','',r.edition));
+   for(const [col,i] of [[a,2],[b,3]])col.append(node('span','mlabel',labels[i]));
+   function add(which,col,f){
+     const val=!which?'—':f?which[f]:which.front+' · '+which.back+' · '+which.revision+' × '+which.copies;
+     col.append(node('div','',String(val)));
+   }
+   if(r.fields.length){
+     for(const f of r.fields){
+       const part=node('div','');part.append(node('span','badge',tr(...pairs[f])));fields.append(part);
+       const k=['absent','extra'].includes(f)?null:f;add(r.ref,a,k);add(r.got,b,k);
+     }
+   }else{
+     fields.append(node('span','fine',tr('Match','相符')));add(r.ref,a);add(r.got,b);b.className='cell values';
+   }
+   source.append(node('span','mlabel',labels[4]),node('span','',String(r.ref?.line??'—')+' / '+String(r.got?.line??'—')));
+   row.append(...cells);list.append(row);
+ }
+ $('pager').hidden=show.length<=size;
+ if(show.length>size)put('rangeNote',tr('Showing one page. Save the TSV for the full issue list.','当前仅展示一页。保存 TSV 可获取全部差异。'));
+ $('prev').disabled=!page;$('next').disabled=first+size>=show.length;
+ put('range',(first+1)+'–'+Math.min(first+size,show.length)+' / '+show.length);
+}
+function evaluateLists(){
+ dirty=false;page=0;problem=null;results=null;
+ try{results=compare(...inputs())}catch(e){if(!e.reason)throw e;problem=e}
+ render();
+}
+function changeMode(key){
+ if(mode==='manual')own=inputs();
+ mode=key;$('all').checked=false;$('edit').open=mode==='manual';
+ if(mode==='manual'){
+   replace(own||['','']);dirty=true;problem=null;results=null;render();
+   if(own?.every(Boolean))evaluateLists();
+   $('a').focus();
+ }else{replace(sample(mode));evaluateLists()}
+}
+for(const el of [$('a'),$('b')])el.addEventListener('input',()=>{
+  mode='manual';undo=null;dirty=true;problem=null;results=null;own=inputs();render();
+});
+for(const btn of document.querySelectorAll('[data-case]'))btn.addEventListener('click',()=>changeMode(btn.dataset.case));
+$('compare').onclick=()=>{evaluateLists();if(!problem)$('stats').scrollIntoView({block:'nearest'});else $(problem.which?'b':'a').focus()};
+$('clear').onclick=()=>{if(inputs().some(Boolean))undo=inputs();replace(['','']);mode='manual';own=null;problem=null;dirty=true;results=null;render();$('a').focus()};
+$('undo').onclick=()=>{if(undo){replace(undo);own=undo;undo=null;dirty=true;problem=null;render()}};
+$('lang').onclick=()=>{zh=!zh;strings()};
+$('all').onchange=()=>{page=0;render()};
+for(const [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>{page+=step;render();$('resultTitle').scrollIntoView({block:'start'})};
+$('download').onclick=()=>{
+ if(!results||dirty||problem||!results.issues.length)return;
+ const url=URL.createObjectURL(new Blob(['\uFEFF',report(results)],{type:'text/tab-separated-values;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download='card-list-differences.tsv';
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+strings();changeMode('swap');
+</script></body></html>

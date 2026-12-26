@@ -59,6 +59,10 @@ Two removal orders total 120 units. Only 108 shipped, and the warehouse received
 
 This is a fixed exercise with fictional records. It has no seller account connection or direct import of seller reports.
 
+## Print production example
+
+[Card list check](https://anchunking-star.github.io/cartonweave/card-list-check/) applies the same idea to tabletop production. A fictional 24-card print list has exactly the right number of each back. Two front-to-back assignments are reversed and one French entry points to an older English file. Compare two tab-separated lists locally or download the differences. The check reads labels, revisions and copy counts only. Review the actual artwork and print proofs separately.
+
 ## WPS Spreadsheets
 
 We tested the sample in WPS Spreadsheets 12.1.0.30321 on Windows. After saving the 192-unit workbook as `.xlsx`, we checked it offline in Chrome and Edge and opened the exported reports in WPS. The original report had four discrepancies. After the [sample corrections](https://anchunking-star.github.io/cartonweave/#wps-en) it had none. Both retained `00104` and showed 62 kg gross. The 150-unit and 44-unit exercise workbooks also recalculated in WPS. These checks cover the examples on this build only.
@@ -78,6 +82,7 @@ The source here builds the standalone edition. Node 20+ can rebuild both languag
 ```sh
 node --test tests/matching.test.cjs tests/writer.test.cjs
 node --test tests/reader.test.cjs
+node --test tests/card-list.test.mjs
 node src/returns-page.mjs
 ```
 
