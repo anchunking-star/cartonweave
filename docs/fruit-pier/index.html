@@ -43,7 +43,8 @@ dialog p{margin:14px auto 18px}#picker{display:grid;grid-template-columns:repeat
 #picker button{padding:5px 0}#picker .best{background:var(--sun)}#picker .done{background:#96e5b5}#picker .active{border:3px solid #e95a37}
 #next{background:var(--sun);margin-left:6px}
 @media(max-height:660px){main{gap:9px}#pip{width:50px}#help{font-size:13px}#pier{max-width:360px}footer button{min-height:38px}}
-@media(max-height:510px) and (min-width:620px){main{width:min(97vw,870px);grid-template-columns:40% 57%;gap:10px 3%}#pier{grid-column:2;grid-row:1/5;width:min(100%,105svh);max-width:415px;min-width:0;align-self:center}#pip{display:none}h1{font-size:clamp(20px,3.2vw,30px)}.stats,footer button{font-size:12px}footer svg{display:none}.turn{width:34px}}
+@media(max-height:510px) and (min-width:500px){main{width:min(97vw,870px);grid-template-columns:40% 57%;gap:10px 3%}#pier{grid-column:2;grid-row:1/5;width:min(100%,105svh);max-width:415px;min-width:0;align-self:center}#pip{display:none}h1{font-size:clamp(20px,3.2vw,30px)}.stats,footer button{font-size:12px}footer svg{display:none}.turn{width:34px}}
+@media(max-height:510px) and (min-width:500px) and (max-width:619px){main{grid-template-columns:43% 55%;gap:8px 2%}.stats{padding:5px 6px}.stats b{font-size:1.1em}#levels{padding:4px 5px}h1{-webkit-text-stroke-width:4px}header button{padding:0 7px}footer{gap:5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <body>
@@ -181,7 +182,7 @@ function finishLevel(){
  const n=historyStack.length,perfect=n===stage.par,last=index===stages.length-1;
  marks[index]=Math.min(marks[index]||Infinity,n);save();
  $('#win h2').textContent=perfect?tr('★ Perfect delivery!','★ 最少步通关！'):tr('Cargo sorted!','装船成功！');
- $('#win p').textContent=tr(n+' turns · Target '+stage.par+' · Best '+marks[index],n+' 步 · 目标 '+stage.par+' · 最佳 '+marks[index])+' · '+Object.keys(marks).length+'/15';
+ $('#win p').textContent=tr(n+(n===1?' turn':' turns')+' · Target '+stage.par+' · Best '+marks[index],n+' 步 · 目标 '+stage.par+' · 最佳 '+marks[index])+' · '+Object.keys(marks).length+'/15';
  $('#again').textContent=tr('Replay','再玩一次');$('#next').textContent=last?tr('All levels','全部关卡'):tr('Next pier →','下一关 →');
  win.showModal();$('#next').focus();
 }
