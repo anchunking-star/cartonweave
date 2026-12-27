@@ -118,3 +118,7 @@ body.playing .toolbar,body.playing #inspector,body.playing .statusline,body.play
 
 .arts{grid-template-columns:repeat(4,1fr)}.arts button{aspect-ratio:1.23}
 @media(min-width:851px) and (max-height:790px){.arts button{aspect-ratio:1.43}}
+
+.prooflink{color:var(--gold);text-underline-offset:4px;overflow-wrap:anywhere}
+.statusline .prooflink{color:#c2c5ce;text-decoration:none}.statusline .prooflink:hover{color:var(--gold)}
+@media(max-width:1060px){.statusline .prooflink{display:none}}

@@ -200,9 +200,9 @@ function explain(){
  '<p>示例使用预先创作的插画。导入新故事会重新编排组件，不会联网生成新插画。可选择本地图片替换。</p><div class="actrow"><button class="primary" data-do="close">返回作品</button></div>')
 }
 function about(){
- modal('折景 · 互动叙事工作台','<p>点左上角的作品名可切换三段原创故事。点击选项就能试读。退出试玩会回到原版本。</p>'+
+ modal('折景 · 互动叙事工作台','<p>点左上角的作品名可切换四段原创故事。点击选项就能试读。退出试玩会回到原版本。</p>'+
  '<p>可以在下方输入“选项放右边”“对白放大两号”“把标题改成「夜航」”，或打开样式面板精调。Ctrl + Z 撤回，Ctrl + Shift + Z 恢复。</p>'+
- '<p>本地原型支持常用 JSON 字段、内置主题和中文指令规则。未接入云端模型。支持 WebMCP 的浏览器可让外部助手在本页载入、修改或撤回一个版本。页面不会发送作品或编辑内容。离开前请导出 JSON，本地替换的图片需另存。</p><small>CartonWeave · 原创示例、代码及插画使用 AI 制作</small>');
+ '<p>本地原型支持常用 JSON 字段、内置主题和中文指令规则。未接入云端模型。支持 WebMCP 的浏览器可让外部助手在本页载入、修改或撤回一个版本。页面不会发送作品或编辑内容。离开前请导出 JSON，本地替换的图片需另存。</p><p><a class="prooflink" href="review.html" target="_blank" rel="noreferrer">查看八次局部修改的画面对照</a></p><p>有自己的作品格式？可以发几行虚构数据和想要的效果，先问能否适配。请勿发送未公开的稿件或人物资料。</p><p><a class="prooflink" href="mailto:cartonweave@gmail.com?subject=Fold%20editor">cartonweave@gmail.com</a></p><small>CartonWeave · 原创示例、代码及插画使用 AI 制作</small>');
 }
 function importer(){
  modal('导入作品','<p>粘贴作品设定，或选一个不超过 256 KB 的 JSON 文件。支持常用中英文字段、角色卡 data.first_mes 和下方示例格式。只用虚构内容。</p><textarea id="source" aria-label="作品 JSON" spellcheck="false"></textarea><div class="error" id="importErr" role="alert"></div><div class="actrow"><button class="ctl" data-do="loadFile">选文件</button><button class="ctl" data-do="example">填入示例</button><button class="primary" data-do="compile">生成场景</button></div>');

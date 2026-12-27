@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#100f19">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>夜归簿 · 上元一折</title>
+<meta name="description" content="亡者回家一夜，作保的人却会永远忘了她。你是守门的兄长，今夜轮到你提笔。可回到任意选择，读另一种结局。">
+<link rel="icon" href="../fold/mark.svg">
+<link rel="preload" as="image" href="../fold/tang.webp">
+<link rel="stylesheet" href="night.css"><script src="night.js" defer></script></head>
+<body>
+<main id="page" data-scene="gate">
+<div class="art" aria-hidden="true"><div class="shot gate"></div><div class="shot book"></div><div class="shot home"></div></div>
+<div class="rim" aria-hidden="true"></div>
+<header>
+ <div class="title"><span class="seal">上元</span><h1>夜归簿</h1></div>
+ <div class="place"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M21 17A10 10 0 0 1 9 4a10 10 0 1 0 12 13Z"/><path d="M18 3v8m-4-4h8"/></svg><span id="place">长安 · 望春门</span></div>
+</header>
+<nav aria-label="阅读操作">
+ <button id="rewind" aria-label="退回上一句" title="退回上一句"><svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a7 7 0 0 1 6.3 10"/></svg><span>回退</span></button>
+ <button id="log"><svg viewBox="0 0 24 24"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0zm9 1v14"/></svg>前情</button>
+</nav>
+<section class="bottom" aria-label="故事">
+ <div class="tracks"><div id="time"></div><div class="dash"></div><div id="flag"></div></div>
+ <article class="paper">
+  <div id="reading" aria-live="polite" aria-atomic="true">
+   <h2 id="actor"></h2>
+   <p id="line"></p>
+  </div>
+  <span class="cut" aria-hidden="true"></span>
+ </article>
+ <div id="actions"></div>
+ <div class="credit"><button id="info">关于这段故事</button><span id="progress"></span></div>
+</section>
+</main>
+<dialog id="sheet" aria-labelledby="label"><div class="bar"><h2 id="label"></h2><button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="inside"></div></dialog>
+<noscript>请开启 JavaScript 后阅读。</noscript>
+</body></html>
