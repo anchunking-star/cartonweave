@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Short edits · CartonWeave</title>
+<meta name="description" content="Three vertical edits from our own projects. A puzzle, a short story and a spreadsheet demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23c2f69d'/%3E%3Cpath d='M8 10h13v7H8zm10 11h14v8H18z' fill='%23131b1e'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f3f5ef;--quiet:#b0bbc0;--accent:#c2f69d;--edge:#334044;--bg:#111719;font:16px/1.5 Inter,system-ui,"Segoe UI",sans-serif}
+html,body,h1,p,figure{margin:0}
+body{background:var(--bg);color:var(--ink);min-height:100svh}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,video:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+header,main{width:min(1080px,calc(100% - 5rem));margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 20px;border-bottom:1px solid var(--edge);gap:.65rem}
+.brand{display:flex;align-items:center;gap:10px;font-weight:740;font-size:1.22rem;letter-spacing:-.035em}
+.brand svg{width:27px;color:var(--accent)}
+.subtle{color:var(--quiet);font-size:.925rem}
+main{display:grid;grid-template-columns:minmax(255px,45%) minmax(0,1fr);align-items:center;gap:clamp(34px,6.6vw,105px);padding:clamp(22px,4svh,55px) 0 38px}
+figure{justify-self:end;width:min(100%,max(278px,calc((100svh - 151px) * .5625)))}
+video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#050808;border-radius:12px;box-shadow:0 12px 38px #0005;outline:1px solid #ffffff24}
+.eyebrow{display:flex;align-items:center;gap:11px;margin-bottom:12px;font-weight:680;font-size:.89rem;color:var(--accent)}
+.eyebrow span:last-child{font-size:.9rem;font-weight:500;color:var(--quiet);font-variant-numeric:tabular-nums}
+h1{font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.06;text-wrap:balance;letter-spacing:-.045em}
+#summary{max-width:30rem;color:#d0d9d9;line-height:1.56;margin:16px 0 14px;text-wrap:pretty;font-size:1.075rem}
+#direct{font-size:.94rem;color:var(--quiet)}
+nav{margin-top:clamp(22px,4vh,44px);border-top:1px solid var(--edge)}
+nav a{display:flex;align-items:center;gap:16px;text-decoration:none;padding:10px 9px;border-bottom:1px solid var(--edge);min-height:76px;transition:background .14s}
+nav img{display:block;object-fit:cover;width:38px;height:58px;border-radius:4px;background:#263237}
+nav a:hover{background:#233035}
+nav a[aria-current]{color:var(--accent);background:#1a2728;box-shadow:inset 3px 0 var(--accent)}
+nav b{font-size:1rem;line-height:1.3;font-weight:650;display:block}
+nav small{font-size:.875rem;display:block;color:var(--quiet)}
+.time{color:var(--quiet);margin-left:auto;font-size:.9rem;font-variant-numeric:tabular-nums}
+@media(max-width:830px){main{grid-template-columns:minmax(210px,44%) 1fr;gap:30px}header,main{width:calc(100% - 3rem)}nav a{gap:10px}#summary{font-size:1rem}}
+@media(max-width:665px){
+header,main{width:min(100% - 2.5rem,31rem)}
+header{padding:14px 0}.brand{font-size:1.08rem;gap:6px}.brand svg{width:22px}.subtle{font-size:.875rem}
+main{display:flex;flex-direction:column;align-items:center;gap:25px;padding-top:17px}
+figure{width:min(100%,max(220px,calc((100svh - 167px) * .5625)))}article{width:100%}
+#summary{margin:12px 0}h1{font-size:clamp(1.875rem,8vw,2.2rem)}nav a{padding:9px 8px 9px 11px}
+.eyebrow{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M2 4h17v8H2zM13 18h17v9H13z"/></svg>CartonWeave</div>
+<span class="subtle">Short edits</span>
+</header>
+<main>
+<figure>
+<video id="film" controls playsinline preload="none" poster="pier.jpg" src="pier.mp4" aria-label="Pip’s Fruit Pier with on-screen captions">Your browser does not support video playback.</video>
+</figure>
+<article>
+<div aria-live="polite">
+<div class="eyebrow"><span id="type">Puzzle</span><span id="runtime">0:23</span></div>
+<h1 id="title">One move backwards</h1>
+<p id="summary">In our puzzle, putting fewer crates in the right place can save three moves. Watch the first turn.</p>
+</div>
+<a id="direct" href="pier.mp4">Open MP4</a>
+<nav aria-label="All three edits">
+<a href="?cut=pier" data-cut="pier" aria-current="page"><img src="pier.jpg" alt=""><span><b>Pip’s Fruit Pier</b><small>Game demo</small></span><span class="time">0:23</span></a>
+<a href="?cut=ledger" data-cut="ledger"><img src="ledger.jpg" alt=""><span><b>Night Ledger</b><small>Story</small></span><span class="time">0:25</span></a>
+<a href="?cut=receiving" data-cut="receiving"><img src="receiving.jpg" alt=""><span><b>The missing two</b><small>Product demo</small></span><span class="time">0:24</span></a>
+</nav>
+<noscript><p><a href="ledger.mp4">Night Ledger MP4</a> · <a href="receiving.mp4">The missing two MP4</a></p></noscript>
+</article>
+</main>
+<script>
+const programs = {
+ pier:['Puzzle','One move backwards','In our puzzle, putting fewer crates in the right place can save three moves. Watch the first turn.'],
+ ledger:['Fiction','Night Ledger','Someone is waiting outside the city gate. A scene from our interactive story, retold in English.'],
+ receiving:['Product demo','The missing two','The totals match, but one order is short. We used a two-order example to show how the numbers cancel out.']
+};
+const el = id => document.getElementById(id);
+const requested = new URLSearchParams(location.search).get('cut');
+const key = Object.hasOwn(programs, requested) ? requested : 'pier';
+const item = programs[key];
+const current = document.querySelector('[data-cut="'+key+'"]');
+document.querySelector('nav a[aria-current]').removeAttribute('aria-current');
+current.setAttribute('aria-current','page');
+document.title = item[1] + ' · CartonWeave';
+el('type').textContent = item[0];
+el('title').textContent = item[1];
+el('summary').textContent = item[2];
+el('runtime').textContent = current.querySelector('.time').textContent;
+el('direct').href = key+'.mp4';
+const player = el('film');
+player.setAttribute('aria-label',current.querySelector('b').textContent+' with on-screen captions');
+if (key !== 'pier') {
+ player.poster = key+'.jpg';
+ player.src = key+'.mp4';
+}
+</script>
+</body></html>
