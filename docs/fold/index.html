@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#18191b">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>折景 · 互动叙事工作台</title>
+<meta name="description" content="把作品设定排成可玩的对话场景。可换版式、改局部、回到上一版，用手机试读。内置三段原创短篇，文件在浏览器内处理。">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="scene.css">
+<script src="story.js" defer></script>
+<script src="commands.js" defer></script>
+<script src="bridge.js" defer></script>
+<script src="studio.js" defer></script>
+</head>
+<body>
+<header class="toolbar">
+  <button class="brand" data-do="about" title="关于折景" aria-label="关于折景"><img src="mark.svg" alt="">折景</button>
+  <span class="sep"></span>
+  <button data-do="works" class="works"><span id="current"></span><i data-icon="down"></i></button>
+  <button data-do="import" class="import"><i data-icon="file"></i><span>导入作品</span></button>
+  <span class="spacer"></span>
+  <div class="viewtools">
+    <button data-do="desktop" aria-pressed="true" aria-label="电脑预览" title="电脑预览"><i data-icon="desktop"></i></button>
+    <button data-do="phone" aria-pressed="false" aria-label="手机预览" title="手机预览 · 390 × 844"><i data-icon="phone"></i></button>
+  </div>
+  <span class="spacer"></span>
+  <button data-do="undo" title="撤回 Ctrl + Z" aria-label="撤回"><i data-icon="undo"></i></button>
+  <button data-do="redo" title="恢复 Ctrl + Shift + Z" aria-label="恢复"><i data-icon="redo"></i></button>
+  <button data-do="history" title="版本记录" aria-label="版本记录"><i data-icon="history"></i></button>
+  <span class="sep"></span>
+  <button class="play" data-do="play"><i data-icon="play"></i><span>试玩</span></button>
+  <button class="save" data-do="save" title="导出作品 JSON" aria-label="导出作品"><i data-icon="download"></i><span>导出</span></button>
+</header>
+<main>
+<section id="workarea" aria-label="场景预览">
+  <div class="canvas" id="canvas">
+    <div class="screen" id="screen">
+      <article id="scene">
+         <div class="backdrop"></div><div class="tint"></div>
+         <div id="heading"></div><div id="meters"></div>
+         <div id="caption"></div><div id="choices"></div>
+         <button id="bag" data-do="bag" title="查看线索" aria-label="查看线索"></button>
+      </article>
+    </div>
+  </div>
+  <div class="statusline">
+    <span><i data-icon="frame"></i><span id="geometry"></span></span>
+    <button data-do="reset"><i data-icon="reset"></i>重新开始</button>
+    <button data-do="history"><i data-icon="layers"></i><span id="count">初稿</span></button>
+  </div>
+</section>
+<aside id="inspector" aria-label="编排工具">
+  <div class="inshead"><h1>场景编排</h1><button data-do="about" title="使用说明" aria-label="使用说明"><i data-icon="help"></i></button><button class="narrow" data-do="dismiss" aria-label="收起编辑器"><i data-icon="close"></i></button></div>
+  <nav class="tabs" aria-label="调整作品"><button data-tab="theme" aria-pressed="true">主题</button><button data-tab="data">内容</button><button data-tab="style">样式</button></nav>
+  <div id="settings"></div>
+  <div class="compose">
+    <div class="cmdhead"><b>局部修改</b><button data-do="changes">修改记录</button></div>
+    <div id="feedback" aria-live="polite"></div>
+    <div id="suggest"></div>
+    <form id="command"><textarea id="edit" rows="2" maxlength="280" placeholder="试试“把对白放大两号”" aria-label="输入修改要求"></textarea><button aria-label="应用修改" title="应用修改" type="submit"><i data-icon="send"></i></button></form>
+    <small>本地指令 · 输入内容只在本页使用</small>
+  </div>
+</aside>
+</main>
+<button id="showPanel" class="narrow" data-do="panel"><i data-icon="tune"></i>编排</button>
+<button id="exit" data-do="play" title="退出试玩" aria-label="退出试玩"><i data-icon="close"></i></button>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请打开 JavaScript 后使用折景。</noscript>
+</body></html>
