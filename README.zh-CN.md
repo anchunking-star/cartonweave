@@ -8,7 +8,9 @@
 
 离线包里有两份 Excel 样表和中文说明。解压后用 Chrome 或 Edge 打开 `CartonWeave-zh.html`。也可到[下载页](https://anchunking-star.github.io/cartonweave/)或 [GitHub 发行页](https://github.com/anchunking-star/cartonweave/releases/latest)取文件。旧版用户请更新到 1.0.3，包含每箱件数与行总数互查等修正。
 
-**收货单上没有箱号？** 用[发货收货核对表](https://cartonweave.anchunking.chatgpt.site/zh/receiving?src=github)，只填订单号、货号和件数。样例里发出 24 件，仓库也收到 24 件，分单一查，才发现一单少了 2 件，另一单多了 2 件。可在线试算，也可下载空白 Excel，每张明细最多 100 行。
+**发了 24 件，也收了 24 件，哪一单少了两件？** 看[24 秒英文演示](https://anchunking-star.github.io/cartonweave/cuts/?cut=receiving)，或[下载免费核对表](https://cartonweave.anchunking.chatgpt.site/zh/receiving?src=github)自己试一遍。只填订单号、货号和件数，不用箱号。每张明细最多 100 行。
+
+**同一单发了两次，7 件加 5 件，公式为什么只查到 7 件？** 用[这个 SUMIFS 例子](https://cartonweave.anchunking.chatgpt.site/zh/receiving?src=github#formula)把两笔加起来。
 
 [整箱已报的 44 件尾箱练习](https://cartonweave.anchunking.chatgpt.site/zh/mixed-cartons?src=github) · [只下载 Excel](docs/CartonWeave-mixed-case-zh.xlsx)。把首张表 D9 的 21 改为 1，多算的 20 件应归零。实际交仓请使用当次模板。这份练习和两份随包样表分开提供。
 

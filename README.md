@@ -8,7 +8,9 @@ For warehouse follow-up, choose **Export all differences**. The spreadsheet list
 
 The ZIP contains two practice workbooks and a guide. Extract it and open `CartonWeave-en.html` in Chrome or Edge. See [downloads and instructions](https://anchunking-star.github.io/cartonweave/#en) or [GitHub Releases](https://github.com/anchunking-star/cartonweave/releases/latest). Update older copies to 1.0.3 to include cross-checks between per-carton and line-total quantities.
 
-**No carton numbers on the receiving report?** [Compare dispatch and receipt quantities in Excel](https://cartonweave.anchunking.chatgpt.site/en/receiving?src=github) using just order ID, SKU and units. In the example, 24 units shipped and 24 arrived. One order is two short and the other has two extra. Try the example or download the blank workbook for up to 100 rows per sheet.
+**24 units shipped and 24 arrived. Which order is two short?** [Watch the 24-second example](https://anchunking-star.github.io/cartonweave/cuts/?cut=receiving) or [check your own two lists in Excel](https://cartonweave.anchunking.chatgpt.site/en/receiving?src=github). You need an order ID, SKU and quantity for each row. No carton numbers required. The free workbook handles up to 100 rows per sheet.
+
+**Does your lookup return 7 when the total should be 12?** [Try this SUMIFS example](https://cartonweave.anchunking.chatgpt.site/en/receiving?src=github#formula) to add two shipments of the same item on one order.
 
 ![Example report showing two overages and two shortages](docs/example-en.png)
 
