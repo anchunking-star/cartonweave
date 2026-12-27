@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pip's Fruit Pier</title>
-<meta name="description" content="Turn four crates at a time to sort the fruit on Pip's pier. A pocket-sized puzzle with 15 levels.">
+<meta name="description" content="Tap an arrow to turn four crates. Can you sort the cherries, lemons and pears in the fewest turns on all 15 piers?">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#43bac1;color:#133653;font:700 16px "Trebuchet MS",system-ui,sans-serif;text-align:center;min-height:100svh;display:grid;place-items:center;--nav:#133653;--cream:#fff6d8;--sun:#ffcf4c}
 #sea{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
@@ -41,6 +41,10 @@ dialog{color:inherit;width:min(366px,92vw);padding:24px 18px;border:3px solid;bo
 dialog::backdrop{background:#07283980}dialog h2{font-size:27px;margin:0 0 10px;letter-spacing:-1px}
 dialog p{margin:14px auto 18px}#picker{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 6px;margin:18px auto}
 #picker button{padding:5px 0}#picker .best{background:var(--sun)}#picker .done{background:#96e5b5}#picker .active{border:3px solid #e95a37}
+#legend,#keys{font-size:14px;line-height:1.4;margin:10px auto}
+#keys{font-weight:500}#win p{white-space:pre-line;line-height:1.6}
+@media(pointer:coarse){#keys{display:none}}
+@media(max-height:420px){dialog{padding:12px 15px}dialog h2{font-size:21px}#picker{margin:10px auto}#legend,#keys{font-size:12px;margin:8px auto}}
 #next{background:var(--sun);margin-left:6px}
 @media(max-height:660px){main{gap:9px}#pip{width:50px}#help{font-size:13px}#pier{max-width:360px}footer button{min-height:38px}}
 @media(max-height:510px) and (min-width:500px){main{width:min(97vw,870px);grid-template-columns:40% 57%;gap:10px 3%}#pier{grid-column:2;grid-row:1/5;width:min(100%,105svh);max-width:415px;min-width:0;align-self:center}#pip{display:none}h1{font-size:clamp(20px,3.2vw,30px)}.stats,footer button{font-size:12px}footer svg{display:none}.turn{width:34px}}
@@ -78,8 +82,8 @@ dialog p{margin:14px auto 18px}#picker{display:grid;grid-template-columns:repeat
 <button id="reset"><svg viewBox="0 0 24 24"><path d="M5 8a9 9 0 1 1-1 8M4 3v6h6"/></svg><span></span></button>
 <button id="hint"><svg viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8ZM10 21h4"/></svg><span></span></button>
 </footer></main>
-<dialog id="map"><h2></h2><div id="picker"></div><button></button></dialog>
-<dialog id="win"><h2></h2><p></p><button id="again"></button><button id="next"></button></dialog>
+<dialog id="map" aria-labelledby="mapTitle"><h2 id="mapTitle"></h2><p id="legend"></p><div id="picker"></div><p id="keys"></p><button></button></dialog>
+<dialog id="win" aria-labelledby="winTitle" aria-describedby="winScore"><h2 id="winTitle"></h2><p id="winScore"></p><button id="again"></button><button id="next"></button></dialog>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -121,16 +125,35 @@ let stage,cur,historyStack=[],index=0,locked=false,lit=-1,marks={},zh=/^zh/i.tes
 try{const m=JSON.parse(localStorage.getItem('fruitpier-v1'));if(m&&m.scores&&stages[m.last]){marks=m.scores;index=m.last}}catch{}
 function save(){try{localStorage.setItem('fruitpier-v1',JSON.stringify({scores:marks,last:index}))}catch{}}
 const tr=(en,cn)=>zh?cn:en,board=$('#board'),dock=$('#signs'),win=$('#win'),map=$('#map');
+function position({x,y}){
+ const col=x===0?0:x===stage.w-2?2:1;
+ return tr([['top left','top centre','top right'],['bottom left','bottom centre','bottom right']][y][col],
+           [['左上','上方中间','右上'],['左下','下方中间','右下']][y][col]);
+}
+function instructions(){
+ if(cur===stage.finish)return tr('All three rows match!','三排水果都放对了！');
+ if(lit>=0){
+   if(index===0&&cur===stage.s)return tr('Tap the yellow arrow at the top right.\nThe cherry goes up and the lemon comes down.','点右上角的黄色箭头。\n樱桃往上，柠檬往下，正好归位。');
+   const spot=position(stage.gates[lit]),remaining=stage.route.get(cur)[1];
+   return tr('Tap the glowing arrow ('+spot+').\n'+(remaining===1?'That’s the last turn!':'You can finish in '+remaining+' turns from here.'),
+     '点'+spot+'发亮的箭头。\n'+(remaining===1?'再转这一次就好了！':'从这里走，最少还要 '+remaining+' 步。'));
+ }
+ const goal=tr('Match each row to the sign on the left.','每排水果都要跟左边的牌子一样。');
+ const tip=index>=5?tr('Purple arrows turn counterclockwise.','紫色箭头逆时针转，蓝色箭头顺时针转。'):tr('Each arrow turns the four crates around it.','点一个箭头，周围的四箱水果一起转。');
+ return goal+'\n'+tip;
+}
 function title(){
  document.documentElement.lang=zh?'zh-CN':'en';
  $('h1').textContent=tr('Pip’s Fruit Pier','皮普的水果码头');
+ document.title=$('h1').textContent;
  $('#lang').textContent=tr('中文','EN');
+ $('#lang').lang=tr('zh-CN','en');
  $('#levels').innerHTML='☰ '+tr('Level ','关卡 ')+'<b>'+(index+1)+'</b> / 15';
  $('#moves').innerHTML=tr('Turns ','步数 ')+'<b>'+historyStack.length+'</b>';
- $('#par').innerHTML=tr('Target ','目标 ')+'<b>'+stage.par+'</b>';
+ $('#par').innerHTML=tr('★ Goal ','★ 目标 ')+'<b>'+stage.par+'</b>';
  $('#undo span').textContent=tr('Undo','撤销');$('#reset span').textContent=tr('Restart','重来');$('#hint span').textContent=tr('Hint','提示');
  $('#undo').disabled=$('#reset').disabled=!historyStack.length;
- $('#help').textContent=tr('Match each row to its fruit sign.','把每排水果送到左边对应的标牌。')+'\n'+(lit>=0?tr('Tap the glowing arrow to turn four crates.','点发亮的箭头，转动周围四个箱子。'):index>=5?tr('Check the arrows. Purple turns left.','注意方向，紫色转盘逆时针旋转。'):tr('Tap an arrow to turn four crates.','点箭头，转动周围四个箱子。'));
+ $('#help').textContent=instructions();
 }
 function light(i){
  lit=i;board.querySelectorAll('.turn').forEach((b,j)=>b.classList.toggle('glow',i===j));
@@ -145,7 +168,10 @@ function draw(focus){
  board.setAttribute('role','group');
  gates.forEach(({x,y,d,path},i)=>{
   const b=document.createElement('button');b.className='turn'+(d<0?' left':'');b.style.left=100*(x+1)/w+'%';b.style.top=100*(y+1)/3+'%';
-  b.setAttribute('aria-label',tr('Turn ','转盘 ')+(i+1)+' '+(d>0?tr('clockwise','顺时针'):tr('counterclockwise','逆时针')));
+  const spot=position({x,y});
+  b.title=tr('Turn '+(i+1)+', '+spot+', ',(i+1)+' 号，'+spot+'，')+(d>0?tr('clockwise','顺时针'):tr('counterclockwise','逆时针'));
+  b.setAttribute('aria-label',b.title);
+  b.setAttribute('aria-keyshortcuts',String(i+1));
   b.innerHTML='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M24 18A10 10 0 1 1 23 9" stroke="currentColor" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M27 2L27 15L15 11Z" fill="currentColor"/></svg>';
   b.onclick=()=>turn(i);
   b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!locked&&lit<0)path.forEach(j=>board.children[j].classList.add('lit'))};
@@ -181,18 +207,29 @@ async function turn(i){
 function finishLevel(){
  const n=historyStack.length,perfect=n===stage.par,last=index===stages.length-1;
  marks[index]=Math.min(marks[index]||Infinity,n);save();
- $('#win h2').textContent=perfect?tr('★ Perfect delivery!','★ 最少步通关！'):tr('Cargo sorted!','装船成功！');
- $('#win p').textContent=tr(n+(n===1?' turn':' turns')+' · Target '+stage.par+' · Best '+marks[index],n+' 步 · 目标 '+stage.par+' · 最佳 '+marks[index])+' · '+Object.keys(marks).length+'/15';
+ const stars=stages.filter((s,i)=>marks[i]===s.par).length,done=Object.keys(marks).length;
+ const score=tr(n+(n===1?' turn':' turns')+' · Best '+marks[index],n+' 步 · 最佳 '+marks[index]+' 步');
+ const progress=tr(done+' of 15 piers cleared · '+stars+(stars===1?' star':' stars'),'已过 '+done+' 关，共 15 关 · 获得 '+stars+' 颗星');
+ const target=tr('Try '+stage.par+(stage.par===1?' turn':' turns')+' for a star.',stage.par+' 步过关就能拿星。');
+ $('#win h2').textContent=stars===15?tr('★ All 15 stars!','★ 15 颗星集齐了！'):perfect?tr('★ Fewest turns!','★ 刚好 '+n+' 步！'):tr('Ready to ship!','可以装船了！');
+ $('#win p').textContent=score+'\n'+progress+(marks[index]===stage.par?'':'\n'+target);
  $('#again').textContent=tr('Replay','再玩一次');$('#next').textContent=last?tr('All levels','全部关卡'):tr('Next pier →','下一关 →');
  win.showModal();$('#next').focus();
 }
 function picker(){
  if(locked)return;
- $('#map h2').textContent=tr('Choose a pier','选择码头');
+ $('#map h2').textContent=tr('Choose a pier','选择关卡');
+ $('#legend').textContent=tr('✓ Cleared　★ Fewest possible turns','✓ 已过关　★ 用最少步数过关');
+ $('#keys').textContent=tr('Keys 1–'+stage.gates.length+' turn arrows in reading order. H for a hint, Z to undo.','从左到右，先上后下，数字 1–'+stage.gates.length+' 对应各个箭头。H 提示，Z 撤销。');
  $('#map>button').textContent=tr('Back','返回');$('#picker').replaceChildren();
  stages.forEach(({par},i)=>{
   const b=document.createElement('button');b.className=(marks[i]===par?'best':marks[i]?'done':'')+(index===i?' active':'');
-  b.textContent=String(i+1)+(marks[i]===par?'★':marks[i]?'✓':'');b.onclick=()=>{map.close();loadStage(i)};$('#picker').append(b);
+  b.textContent=String(i+1)+(marks[i]===par?'★':marks[i]?'✓':'');
+  b.title=tr('Level '+(i+1)+' · Goal '+par,'第 '+(i+1)+' 关 · 目标 '+par+' 步')+(marks[i]?tr(' · Best '+marks[i],' · 最佳 '+marks[i]+' 步'):'');
+  b.setAttribute('aria-label',b.title);
+  if(index===i)b.setAttribute('aria-current','true');
+  b.onclick=()=>{map.close();if(i!==index||cur===stage.finish)loadStage(i)};
+  $('#picker').append(b);
  });
  map.showModal();
 }

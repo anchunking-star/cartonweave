@@ -337,6 +337,33 @@ td.over,td.short{font-weight:670}
 .secondary-example{text-align:center;margin:9px auto 14px}
 .secondary-example .btn{white-space:normal;height:auto;min-height:36px;font-size:13px;line-height:1.55;text-align:left}
 .secondary-example svg{flex:0 0 auto}
+.control-strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 18px}
+.qty-example{font-size:.85rem;grid-column:1;line-height:1.45}
+.btn.start{grid-area:1/2/3;align-self:center}
+.dialog-body p{overflow-wrap:anywhere}
+.lead .quick-demo{flex-shrink:0}
+.results-head .tools{max-width:100%}
+@media(max-width:760px){
+  .control-strip{grid-template-columns:minmax(0,1fr);gap:7px}
+  .btn.start{grid-area:3/1;margin-top:5px}
+  .qty-example{font-size:.8rem}
+  .service-bar a.btn{white-space:normal}
+  .loaded .group{flex-wrap:wrap}
+}
+@media screen and (max-width:720px){
+  .audit-preview{max-height:none}
+  .audit-preview table,.audit-preview tbody{display:block}
+  .audit-preview thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .audit-preview tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block-start:1px solid var(--line);gap:11px;padding:14px 16px}
+  .audit-preview tr:nth-child(even){background:#f8fbfa}
+  .audit-preview td{display:block;min-width:0;max-width:none;border:0;padding:0;font-size:.9rem;align-self:start}
+  .audit-preview td::before{content:attr(data-label);display:block;font-size:.77rem;font-weight:500;color:var(--muted);margin-bottom:3px}
+  .audit-preview td:first-child{grid-column:span 3}
+  .audit-preview td:first-child::before{display:none}
+  .audit-preview td:nth-last-child(6){grid-column-start:1}
+  .audit-preview td:nth-last-child(-n+3){font-size:.81rem}
+  .audit-preview td .pill{font-size:.79rem}
+}
 
 </style>
 </head>
@@ -345,14 +372,14 @@ td.over,td.short{font-weight:670}
   <a class="skip" href="#main">跳到工作区</a>
     <header class="nav"><div class="frame navin">
       <a class="brand" href="#top" data-act="top"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="38" viewBox="0 0 36 38" fill="none" aria-hidden="true"><path d="M18 1 34 9.6 18 18 2 9.6z" fill="#11ab87"/><path d="M2 12.5 16.6 20v16.8L2 28.5z" fill="#103f3d"/><path d="M19.4 20 34 12.5v6l-14.6 7.8z" fill="#19c79b"/><path d="M19.4 29.5 34 21.7v6.8l-14.6 8.3z" fill="#087e6b"/><path d="M9.3 5.7 25 14" stroke="#f7fffd" stroke-width="2.2"/></svg><span>CartonWeave</span></a>
-      <nav aria-label="导航"><button type="button" data-act="help" class="btn flat nav-help" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 5 2c-1.4 1.2-2 1.2-2 3m0 3h.05"/></svg>使用说明</button><button type="button" data-act="sample-file" class="btn flat no-xs" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载模板</button><button type="button" data-act="language" class="btn flat language" lang="en"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M3 12h18 M12 3Q5 12 12 21Q19 12 12 3"/></svg>EN</button></nav>
+      <nav aria-label="导航"><button type="button" data-act="help" class="btn flat nav-help" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 5 2c-1.4 1.2-2 1.2-2 3m0 3h.05"/></svg>使用说明</button><button type="button" data-act="sample-file" class="btn flat no-xs" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Excel 样表</button><button type="button" data-act="language" class="btn flat language" lang="en"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M3 12h18 M12 3Q5 12 12 21Q19 12 12 3"/></svg>EN</button></nav>
     </div></header>
     <main id="main" class="frame" tabindex="-1">
       <h1 id="headline" tabindex="-1">混装箱核对</h1>
       <div id="inputs">
         <div class="lead">
-        <p>按采购单和 SKU 核对装箱数量。同一箱有多款商品，重量和体积只算一次。</p>
-        <button type="button" data-act="demo" class="btn flat green quick-demo" id="quick-demo"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M7 4l12 8-12 8z"/></svg>试用示例</button>
+        <p>对照订单，查出哪一单少装、多装或装错箱。只有装箱单也能算件数、重量和体积。</p>
+        <button type="button" data-act="demo" class="btn flat green quick-demo" id="quick-demo"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M7 4l12 8-12 8z"/></svg>看一份差异报告</button>
         </div>
         <div class="entry-panel">
           <div class="pair">
@@ -363,7 +390,7 @@ td.over,td.short{font-weight:670}
             <div id="area-pack" class="data-area"><button type="button" class="drop" data-act="file-pack" data-drop="pack" aria-label="选择装箱明细">
     <span class="dropicon"><svg width="25" height="25" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></span>
     <span class="drop-title"><b>选择文件</b> 或拖入此处</span>
-    <span class="drop-hint">箱号、SKU、数量</span>
+    <span class="drop-hint">至少要有箱号、货号和实装件数</span>
     <span class="drop-formats">XLSX, CSV, TSV <i></i> 最大 10 MB</span>
   </button></div>
             <input type="file" id="file-pack" accept=".xlsx,.csv,.tsv,.txt" hidden>
@@ -374,7 +401,7 @@ td.over,td.short{font-weight:670}
             <div id="area-order" class="data-area"><button type="button" class="drop" data-act="file-order" data-drop="order" aria-label="选择订单">
     <span class="dropicon"><svg width="25" height="25" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M6 3h8l5 5v13H5V3h1 M14 3v6h5 M8 13h8M8 17h8 M12 13v4"/></svg></span>
     <span class="drop-title"><b>选择文件</b> 或拖入此处</span>
-    <span class="drop-hint">SKU、应发数量，可加采购单号或箱号</span>
+    <span class="drop-hint">填货号和应发件数。加箱号可逐箱核对</span>
     <span class="drop-formats">XLSX, CSV, TSV <i></i> 最大 10 MB</span>
   </button></div>
             <input type="file" id="file-order" accept=".xlsx,.csv,.tsv,.txt" hidden>
@@ -383,11 +410,12 @@ td.over,td.short{font-weight:670}
           <div class="control-strip"><div class="qty"><span id="qtylabel">连号箱数量</span>
           <div class="segment" role="group" aria-labelledby="qtylabel"><button type="button" data-act="each" class="btn seg" aria-pressed="true">每箱件数</button><button type="button" data-act="total" class="btn seg" aria-pressed="false">整行均分</button></div>
           <button type="button" data-act="rules" class="btn flat soft" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 6h3m4 0h9M4 12h10m4 0h2M4 18h5m4 0h7M7 4h4v4H7zM14 10h4v4h-4zM9 16h4v4H9z"/></svg>更多设置</button></div>
-          <button type="button" data-act="run" class="btn primary start" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M5 12l4 4L19 6"/></svg>开始核对</button></div>
+          <button type="button" data-act="run" class="btn primary start" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M5 12l4 4L19 6"/></svg>开始核对</button>
+          <p id="qty-example" role="status" class="qty-example">例如，C001~C003 填 12，每箱 12 件，共 36 件。</p></div>
           <div id="in-error" class="err" role="alert" hidden></div>
         </div>
         <div class="under"><button type="button" class="text-link" data-act="privacy"><svg width="15" height="15" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M6 10h12a1 1 0 0 1 1 1v9H5v-9a1 1 0 0 1 1-1M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg>文件只在本机处理</button><span class="under-dot">/</span>
-          <button type="button" data-act="sample-file" class="btn flat green" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 Excel 模板</button>
+          <button type="button" data-act="sample-file" class="btn flat green" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 Excel 样表</button>
           <span class="grow"></span><button type="button" data-act="clear" class="btn flat soft" hidden id="clear"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13M10 10v7M14 10v7"/></svg>清空</button>
         </div>
         <aside class="sample" id="demo">
@@ -402,20 +430,24 @@ td.over,td.short{font-weight:670}
     <g transform="translate(133 12) rotate(9 22 31)"><rect width="49" height="63" rx="5" x="1" y="4" fill="#004939" opacity=".19"/><rect width="49" height="63" rx="5" fill="white" stroke="#95cec0"/><path d="M10 15h18" stroke="#174744" stroke-width="3" stroke-linecap="round"/><path stroke="#a9d3c7" stroke-width="3" stroke-linecap="round" d="M20 26h18m-18 10h12m-12 10h16"/><path d="m9 26 2 2 4-5m-6 13 2 2 4-5" stroke="#079679" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m10 45 4 4m0-4-4 4" stroke="#df6835" stroke-width="2" stroke-linecap="round"/></g>
     <circle cx="148" cy="84" r="19" fill="#064d43" stroke="#e7faf4" stroke-width="3"/><path d="m140 84 5 5 10-11" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M52 18v13M45.5 24.5h13M185 97v9m-4.5-4.5h9" stroke="#25aa90" stroke-width="2.4" stroke-linecap="round"/></svg>
-          <div class="sample-text"><h2>都是 192 件，怎么还会发错？</h2>
-          <p>试试两张采购单、8 个箱子的示例，找出互相抵消的 4 处数量差异。</p></div>
-          <button type="button" data-act="demo" class="btn outline demo-btn" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M7 4l12 8-12 8z"/></svg>查看示例</button>
+          <div class="sample-text"><h2>装了 192 件，两张单的尺码却串了</h2>
+          <p>第一单少了两件 S 码，多了两件 M 码。第二单正好相反。打开样例，看看该复查装箱单的哪几行。</p></div>
+          <button type="button" data-act="demo" class="btn outline demo-btn" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M7 4l12 8-12 8z"/></svg>看 4 处差异</button>
         </aside>
-        <div class="secondary-example"><button type="button" data-act="demo-boxes" class="btn flat green" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M7 4l12 8-12 8z"/></svg>再试一例 · 两箱各 75 件，货号总数都对，怎么还会装错箱？</button></div>
+        <div class="secondary-example"><button type="button" data-act="demo-boxes" class="btn flat green" ><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M7 4l12 8-12 8z"/></svg>看逐箱核对样例，两箱各 75 件，10 件放错了箱</button></div>
       </div>
       <section id="results" aria-label="核对报告" hidden></section>
-      <section id="service"></section>
+      <section id="service">
+        <div class="service-bar"><div><strong>每次交货都要按客户的格式重排 Excel？</strong>
+        <p>只需核对或导出差异，用上面的免费工具就够了。客户指定了列名、箱号顺序或分组时，可以用两箱虚构数据试排。</p>
+        </div><a class="btn outline" href="https://cartonweave.anchunking.chatgpt.site/zh?src=offline&amp;job=cartons#quote" target="_blank" rel="noopener noreferrer">联网查看定制参考价</a></div>
+      </section>
       <details class="guide" id="guide">
         <summary>表格怎么填？<svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="guide-text"><h3>装箱明细</h3><p>第一行放表头。每行写箱号、SKU 和正整数件数。若同箱混装多个 SKU，逐行重复箱号。可加采购单号、整箱毛重和净重（kg）、长宽高（cm）。</p><h3>连号箱</h3><p>C001~C003 表示 3 箱。每箱 12 件时合计 36 件。若表里写的是 36 件，改选“整行均分”。分配不均要逐箱填写。箱号本身有连字符时，可在更多设置中按原样读取。</p><h3>订单或装箱计划</h3><p>至少要有 SKU 和应发数量。两表都有采购单号时，按采购单与 SKU 配对。计划表有箱号时还会逐箱核对。未提供计划表时，只汇总实装并检查异常。</p><h3>混装与重号</h3><p>一批内，每个箱号只代表一个实物箱。同箱毛重可重复填写或只填一行，数值冲突会提示。不同货件若复用箱号，请先加前缀。件数始终按明细累计。</p><h3>编码与范围</h3><p>保留大小写和前导零，去掉编码两端空白。请把编码列设为文本，避免 Excel 将箱号转成日期。先去掉小计，补齐合并行。每表最多 25,000 行、300 列、30 万个非空单元格。展开后合计最多 50,000 行、20,000 箱。</p><h3>报告</h3><p>Excel 报告是核对时的快照，不会改动源文件。报告按装箱数量减应发数量计算差额。正数为多装，负数为少装。请与实际货物和客户要求复核。</p></div>
       </details>
     </main>
-    <footer class="frame"><div class="foot-name">CartonWeave <span>v1.0.2</span></div><div class="footlinks">
+    <footer class="frame"><div class="foot-name">CartonWeave <span>v1.0.3</span></div><div class="footlinks">
 
 
       <button type="button" data-act="privacy" class="btn flat" >隐私说明</button>
@@ -2037,7 +2069,7 @@ function cwShell(lang, hosted=false){
   const zh=lang==='zh', t=(a,b)=>zh?a:b;
   const {esc,mark,icon,btn,artwork,repo}=CWView;
   const art=artwork;
-  const template=btn('sample-file',t('下载模板','Sample XLSX'),'download','flat no-xs');
+  const template=btn('sample-file',t('Excel 样表','Sample XLSX'),'download','flat no-xs');
   const support=btn('help',t('使用说明','How to use'),'help','flat nav-help');
   const consult=hosted?btn('quote',t('定制询价','Custom templates'),'','small outline contact'):'';
   const buttonLang=btn('language',t('EN','中文'),'globe','flat language',`lang="${zh?'en':'zh'}"`);
@@ -2050,8 +2082,8 @@ function cwShell(lang, hosted=false){
       <h1 id="headline" tabindex="-1">${t('混装箱核对','Packing list checker')}</h1>
       <div id="inputs">
         <div class="lead">
-        <p>${t('按采购单和 SKU 核对装箱数量。同一箱有多款商品，重量和体积只算一次。','Match packed quantities to each PO and SKU. Count each carton’s weight and volume once.')}</p>
-        ${btn('demo',t('试用示例','Try example'),'play','flat green quick-demo','id="quick-demo"')}
+        <p>${t('对照订单，查出哪一单少装、多装或装错箱。只有装箱单也能算件数、重量和体积。','Compare packed units with each order or carton plan. A packing list alone gives you counts, weights and volume.')}</p>
+        ${btn('demo',t('看一份差异报告','See a sample report'),'play','flat green quick-demo','id="quick-demo"')}
         </div>
         <div class="entry-panel">
           <div class="pair">
@@ -2066,30 +2098,35 @@ function cwShell(lang, hosted=false){
           <div class="control-strip"><div class="qty"><span id="qtylabel">${t('连号箱数量','Range quantities')}</span>
           <div class="segment" role="group" aria-labelledby="qtylabel">${btn('each',t('每箱件数','Per carton'),'','seg','aria-pressed="true"')}${btn('total',t('整行均分','Split total'),'','seg','aria-pressed="false"')}</div>
           ${btn('rules',t('更多设置','Settings'),'settings','flat soft')}</div>
-          ${btn('run',t('开始核对','Check packing list'),'check','primary start')}</div>
+          ${btn('run',t('开始核对','Check packing list'),'check','primary start')}
+          <p id="qty-example" role="status" class="qty-example">${t('例如，C001~C003 填 12，每箱 12 件，共 36 件。','For C001~C003, 12 per carton means 36 units in all.')}</p></div>
           <div id="in-error" class="err" role="alert" hidden></div>
         </div>
         <div class="under"><button type="button" class="text-link" data-act="privacy">${icon('lock',15)}${t('文件只在本机处理','Files stay on your device')}</button><span class="under-dot">/</span>
-          ${btn('sample-file',t('下载 Excel 模板','Download sample workbook'),'download','flat green')}
+          ${btn('sample-file',t('下载 Excel 样表','Download sample workbook'),'download','flat green')}
           <span class="grow"></span>${btn('clear',t('清空','Clear all'),'trash','flat soft','hidden id="clear"')}
         </div>
         <aside class="sample" id="demo">
           ${art}
-          <div class="sample-text"><h2>${t('都是 192 件，怎么还会发错？','192 ordered. 192 packed. What’s off?')}</h2>
-          <p>${t('试试两张采购单、8 个箱子的示例，找出互相抵消的 4 处数量差异。','Try two purchase orders and eight cartons. Find four differences that cancel out in the totals.')}</p></div>
-          ${btn('demo',t('查看示例','Try the example'),'play','outline demo-btn')}
+          <div class="sample-text"><h2>${t('装了 192 件，两张单的尺码却串了','192 units packed, two orders mixed up')}</h2>
+          <p>${t('第一单少了两件 S 码，多了两件 M 码。第二单正好相反。打开样例，看看该复查装箱单的哪几行。','One order is short two small shirts and has two extra mediums. The other has the opposite problem. See which packing rows to check.')}</p></div>
+          ${btn('demo',t('看 4 处差异','See all 4 differences'),'play','outline demo-btn')}
         </aside>
-        <div class="secondary-example">${btn('demo-boxes',t('再试一例 · 两箱各 75 件，货号总数都对，怎么还会装错箱？','Another example · Both cartons have 75 items. Which items are in the wrong box?'),'play','flat green')}</div>
+        <div class="secondary-example">${btn('demo-boxes',t('看逐箱核对样例，两箱各 75 件，10 件放错了箱','Check a carton plan with 10 items in the wrong boxes'),'play','flat green')}</div>
       </div>
       <section id="results" aria-label="${t('核对报告','Reconciliation report')}" hidden></section>
-      <section id="service">${hosted?`<div class="service-bar"><div><strong>${t('需要套用客户指定的 Excel 格式？','Need to match a buyer’s Excel format?')}</strong><p>${t('可先用模拟数据评估表头映射、混箱矩阵或固定版式。无需上传原表。','Explore column mapping, carton matrices or a fixed layout with sample data. Keep the original workbook private.')}</p></div>${btn('quote',t('查看参考价','See estimates'),'chat','outline')}</div>`:''}</section>
+      <section id="service">
+        <div class="service-bar"><div><strong>${t('每次交货都要按客户的格式重排 Excel？','Does your buyer need a different Excel layout?')}</strong>
+        <p>${t('只需核对或导出差异，用上面的免费工具就够了。客户指定了列名、箱号顺序或分组时，可以用两箱虚构数据试排。','Use the free report for quantity checks. If your buyer requires a specific column order or grouping, try the layout with two sample cartons first.')}</p>
+        </div>${hosted?btn('quote',t('查看参考价','See estimates'),'chat','outline'):`<a class="btn outline" href="https://cartonweave.anchunking.chatgpt.site/${lang}?src=offline&amp;job=cartons#quote" target="_blank" rel="noopener noreferrer">${t('联网查看定制参考价','See layout prices online')}</a>`}</div>
+      </section>
       <details class="guide" id="guide">
         <summary>${t('表格怎么填？','What columns do I need?')}${icon('down')}</summary>
         <div class="guide-text">${cwHelp(zh)}</div>
       </details>
     </main>
-    <footer class="frame"><div class="foot-name">CartonWeave <span>v1.0.2</span></div><div class="footlinks">
-      ${hosted?`<a href="/CartonWeave-${lang}.html?v=1.0.2" download data-act="offline">${icon('download',15)}${t('离线版','Offline copy')}</a>`:''}
+    <footer class="frame"><div class="foot-name">CartonWeave <span>v1.0.3</span></div><div class="footlinks">
+      ${hosted?`<a href="/CartonWeave-${lang}.html?v=1.0.3" download data-act="offline">${icon('download',15)}${t('离线版','Offline copy')}</a>`:''}
       ${hosted?btn('lookup',t('查询询价','Check request'),'','flat'):''}
       ${btn('privacy',t('隐私说明','Privacy'),'','flat')}
       <a href="${repo}" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -2100,7 +2137,7 @@ function cwShell(lang, hosted=false){
 }
 function cwEmpty(kind,zh) {
   const t=(a,b)=>zh?a:b,pack=kind==='pack';
-  const hint=pack?t('箱号、SKU、数量','Carton ID, SKU, quantity'):t('SKU、应发数量，可加采购单号或箱号','SKU, ordered quantity, optional PO or carton');
+  const hint=pack?t('至少要有箱号、货号和实装件数','Include carton ID, SKU and units packed'):t('填货号和应发件数。加箱号可逐箱核对','Include SKU and units ordered. Add carton IDs to check each box.');
   return `<button type="button" class="drop" data-act="file-${kind}" data-drop="${kind}" aria-label="${pack?t('选择装箱明细','Select a packing list'):t('选择订单','Select an order')}">
     <span class="dropicon">${CWView.icon(pack?'upload':'sheet',25)}</span>
     <span class="drop-title"><b>${t('选择文件','Choose a file')}</b>${t(' 或拖入此处',' or drop it here')}</span>
@@ -2226,6 +2263,11 @@ const CWSamples={"zh":"UEsDBBQAAAAIAHWZl13kilUh9AAAALYBAAAPAAAAeGwvd29ya2Jvb2sue
     }
     const rules=document.querySelector('#inputs [data-act="rules"]');
     rules.classList.toggle('active-set',Boolean(state.opts.literal||state.opts.ignorePO||state.opts.orderMode==='total'));
+    el('qty-example').textContent=state.opts.literal?
+      t('已按原样读取箱号。C001~C003 算一箱。','Literal carton IDs are on. C001~C003 counts as one box.'):
+      state.opts.qtyMode==='total'?
+      t('例如，C001~C003 填 12，三箱共 12 件，每箱 4 件。','For C001~C003, a total of 12 means 4 units in each carton.'):
+      t('例如，C001~C003 填 12，每箱 12 件，共 36 件。','For C001~C003, 12 per carton means 36 units in all.');
     if(scroll)top();
   }
   function pasted(kind,raw='',start=false) {
@@ -2253,7 +2295,7 @@ const CWSamples={"zh":"UEsDBBQAAAAIAHWZl13kilUh9AAAALYBAAAPAAAAeGwvd29ya2Jvb2sue
     const count=field(t('表头行号','Header row'),`<input type="number" id="head" min="1" max="${rows.length||1}" value="${head+1}">`);
     selection={kind,data};
     modal(t('核对列名','Review columns')+' / '+name(kind),
-      `<p>${esc(data.title)}. ${t('只读取下方选定的列。采购单列用于防止不同订单的差异相互抵消。','Only mapped columns are used. Map PO to catch differences between orders.')}</p>
+      `<p><b>${esc(data.title)}</b></p><p>${t('核对下方预览。多张采购单一起查时，两份表都要选采购单号。','Check the preview below. For multiple orders, select the PO column on both sheets.')}</p>
       <div class="form-grid">${tabs}${count}</div>
       ${textTable(rows.slice(head,head+4),4)}
       ${needs.length||!cols.length?`<div class="notice">${t('请选择正确的表头，并指定星号标出的列。','Select the header row and map the required fields.')}</div>`:''}
@@ -2292,7 +2334,9 @@ const CWSamples={"zh":"UEsDBBQAAAAIAHWZl13kilUh9AAAALYBAAAPAAAAeGwvd29ya2Jvb2sue
       if(ix>=0)assigned.add(ix);
       map[f]=ix;
     }
-    if(missing(kind,{map}).length||data.head>=data.rows.length-1)return error(t('请映射所有必填列，并确认有数据行。','Map all required columns and include rows beneath the header.'));
+    const required=missing(kind,{map}).map(key=>CWImport.label(key,lang)).join(t('、',', '));
+    if(required)return error(t('还缺'+required+'。请在带星号的下拉框里选对应的列。','Select the columns for '+required+' in the required fields above.'));
+    if(data.head>=data.rows.length-1)return error(t('表头下面没有数据。请改选表头行，或检查工作表。','There are no rows below this header. Check the header row and worksheet.'));
     if(data.book && state[kind==='pack'?'order':'pack']?.book===data.book && state[kind==='pack'?'order':'pack']?.index===data.index)
       return error(t('同一工作簿的两份明细请使用不同工作表。','Choose different worksheets for packing and order data.'));
     setData(kind,{...data,map});
@@ -2352,7 +2396,7 @@ const CWSamples={"zh":"UEsDBBQAAAAIAHWZl13kilUh9AAAALYBAAAPAAAAeGwvd29ya2Jvb2sue
     btn('close',t('取消','Cancel'),'','outline')+btn('save-rules',t('应用设置','Apply settings'),'check','primary'));
   }
   function runCheck(scroll=true) {
-    if(!state.pack)return error(t('请先选择装箱明细，或用下面的示例体验。','Select a packing list or try the example below.'));
+    if(!state.pack)return error(t('请先选择或粘贴装箱明细，至少要有箱号、货号和实装件数。','Choose a file or paste a packing list with carton ID, SKU and units packed.'));
     for(const k of ['pack','order'])if(state[k]&&missing(k,state[k]).length)return mapping(k);
     result=CWCore.run({pack:state.pack,order:state.order,lang,...state.opts});
     for(const [kind,src] of [['pack',state.pack],['order',state.order]]) {
@@ -2368,7 +2412,7 @@ const CWSamples={"zh":"UEsDBBQAAAAIAHWZl13kilUh9AAAALYBAAAPAAAAeGwvd29ya2Jvb2sue
     const status=s.errors?'error':s.diffs?'diff':s.warnings?'review':result.expected?'good':'summary';
     const title={
       error:t('请先修正源表','Fix the input before comparing'),
-      diff:t('有 '+s.diffs+' 项数量差异',s.diffs+(s.diffs>1?' discrepancies':' discrepancy')),
+      diff:t('有 '+s.diffs+' 处数量差异',s.diffs+(s.diffs>1?' discrepancies':' discrepancy')),
       review:t('有待确认项','Review the input checks'),
       good:t('核对数量相符','Quantities match'),
       summary:t('已汇总装箱明细','Packing summary ready')
@@ -2376,21 +2420,22 @@ const CWSamples={"zh":"UEsDBBQAAAAIAHWZl13kilUh9AAAALYBAAAPAAAAeGwvd29ya2Jvb2sue
     const key=[...result.byPO?[t('采购单','PO')]:[],...result.byBox?[t('箱号','Carton')]:[],'SKU'].join(' + ');
     const context=s.errors?t('数据不完整，暂不显示合计。修改后请重新核对。','Totals withheld until the input is corrected.'):
       !result.expected?t('未导入订单或计划表，仅检查了装箱明细。','Packing list only. No order was provided.'):
-      (state.demo==='boxes'&&s.diffs&&result.byBox?t('两箱各 75 件，每款共 50 件。将 2 号箱的 5 件 CAP-01 与 1 号箱的 5 件 BAG-02 对调，即可符合计划。','Both boxes have 75 units. Swap 5 CAP-01 in C02 for 5 BAG-02 in C01 to match the plan. '):
-      s.diffs&&s.units===s.ordered?t('总件数相同，多装与少装互相抵消。','Equal totals hide overages and shortages. '):'')+
+      (state.demo==='boxes'&&s.diffs&&result.byBox?t('两箱各 75 件。把 C02 的 5 件 CAP-01 和 C01 的 5 件 BAG-02 对调，两箱就都对了。','Both boxes have 75 units. Swap 5 CAP-01 in C02 for 5 BAG-02 in C01 to match the plan. '):
+      s.diffs&&s.units===s.ordered?t('总数相同，多装和少装刚好抵消。请按下表行号复查。','The extra units offset the shortages. Check the source rows below. '):'')+
       t('按 '+key+' 比对。差额为实装减应发。','Checked by '+key+'. Variance is packed minus ordered.');
     const stat=(label,n,k='')=>`<div class="bigstat ${k}"><div>${label}</div><strong>${nf(n)}</strong></div>`;
     const metric=(label,n,unit='')=>`<span class="met">${label}<b>${nf(n)}${n==null?'':' '+unit}</b></span>`;
     const block=`<div class="result-warning ${status}">${icon(['error','diff','review'].includes(status)?'warning':'circle',24)}
         <div><h2>${title}</h2><p>${esc(context)}</p></div></div>`;
-    const banner=state.demo?`<div class="demo-tag">${t('示例数据','Example data')}${btn('new',t('换成我的数据','Use my data'),'','flat green')}</div>`:'';
+    const banner=state.demo?`<div class="demo-tag">${t('虚构样例','Sample data')}${btn('new',t('查我的装箱单','Check my shipment'),'','flat green')}</div>`:'';
     el('inputs').hidden=true;el('results').hidden=false;
     el('headline').textContent=t('核对报告','Packing report');
     el('results').innerHTML=`<div class="results-head"><div class="group filetitles">${banner}
-       <span>${esc(state.pack.title)}${state.order?' / '+esc(state.order.title):''}</span></div>
+       ${state.demo?'':`<span>${esc(state.pack.title)}${state.order?' / '+esc(state.order.title):''}</span>`}</div>
        <div class="tools">${btn('back',t('修改数据','Edit inputs'),'edit','outline')}
         ${!s.errors?btn('print',t('打印','Print'),'print','outline'):''}
-        ${btn('export',s.errors?t('导出错误清单','Export errors'):t('导出 Excel','Export Excel'),'download','primary')}</div></div>
+        ${btn('export',s.errors?t('导出错误清单','Export errors'):t('完整报告 Excel','Full report (Excel)'),'download',s.diffs&&!s.errors?'outline':'primary')}
+        ${s.diffs&&!s.errors?btn('export-diffs',t('导出全部差异','Export all differences'),'download','primary'):''}</div></div>
       <section class="report-card">${block}
       ${s.errors?'':`<div class="statgrid">${result.expected?
           stat(t('订单应发','Ordered units'),s.ordered)+stat(t('实际装箱','Packed units'),s.units)+stat(t('少装件数','Short units'),s.short,s.short?'short':'')+stat(t('多装件数','Over units'),s.over,s.over?'over':''):
@@ -2403,7 +2448,7 @@ const CWSamples={"zh":"UEsDBBQAAAAIAHWZl13kilUh9AAAALYBAAAPAAAAeGwvd29ya2Jvb2sue
         <div class="tbl-wrap" id="table" tabindex="0"></div><div class="pages" id="pages"></div>
       </div><div class="under">
         ${btn(state.demo?'new':'restart',t('开始新核对','Start over'),'reset','flat soft')}
-        <span class="grow"></span>${state.demo?btn('balanced',t('看修正后的示例','See corrected example'),'circle','flat green'):''}
+        <span class="grow"></span>${state.demo&&s.diffs?btn('balanced',t('看改好后的报告','See corrected example'),'circle','flat green'):''}
         ${!s.errors && !tables.find(v=>v.id==='matrix')?`<span class="meta">${t('矩阵超过上限，请使用装箱展开。','Matrix too large. Use Packing lines.')}</span>`:''}
       </div>`;
     if(hosted && !s.errors)el('results').insertAdjacentHTML('beforeend',`<div id="feedback">${t('这份报告有帮助吗？','Was this report useful?')}${btn('useful',t('有帮助','Useful'),'','outline small')}${btn('unclear',t('还看不懂','Unclear'),'','outline small')}</div>`);
@@ -2431,7 +2476,7 @@ const CWSamples={"zh":"UEsDBBQAAAAIAHWZl13kilUh9AAAALYBAAAPAAAAeGwvd29ya2Jvb2sue
       const klass=delta&&value?(value<0?'short':'over'):'';
       const status=active.id==='audit'&&!i;
       const tag=status?(row[active.delta]<0?'short':row[active.delta]>0?'over':'matched'):'';
-      return `<td class="${typeof value==='number'?'num ':''}${klass}${active.id==='issues'&&i===5?' long':''}">${status?`<span class="pill ${tag}">${esc(value)}</span>`:(delta&&value>0?'+':'')+(value==null||value===''?'—':nf(value))}</td>`;
+      return `<td ${active.id==='audit'?`data-label="${esc(active.rows[0][i])}"`:''} class="${typeof value==='number'?'num ':''}${klass}${active.id==='issues'&&i===5?' long':''}">${status?`<span class="pill ${tag}">${esc(value)}</span>`:(delta&&value>0?'+':'')+(value==null||value===''?'—':nf(value))}</td>`;
     };
     return `<table><thead><tr>${active.rows[0].map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((v,i)=>cell(v,i,row)).join('')}</tr>`).join('')}</tbody></table>`;
   }
@@ -2440,16 +2485,22 @@ const CWSamples={"zh":"UEsDBBQAAAAIAHWZl13kilUh9AAAALYBAAAPAAAAeGwvd29ya2Jvb2sue
     const count=data.length,total=Math.max(1,Math.ceil(count/40));
     page=Math.max(0,Math.min(page,total-1));
     const start=page*40, end=Math.min(start+40,count);
+    el('table').classList.toggle('audit-preview',active.id==='audit');
     el('table').innerHTML=count?renderTable(active,data.slice(start,end)):
       `<p class="no-data">${t('没有符合条件的记录','No rows match your filters')}</p>`;
     const nav=total>1?`<div class="tools">${btn('prev',t('上一页','Previous'),'','outline small',page?'':'disabled')}${btn('next',t('下一页','Next'),'','outline small',page+1===total?'disabled':'')}</div>`:'';
     el('pages').innerHTML=`<span>${count?nf(start+1)+'–'+nf(end)+' / ':''}${nf(count)} ${t('行','rows')}${tab==='matrix'?t('，按明细首次出现的箱号排序',' in carton appearance order'):''}</span>${nav}`;
   }
-  function exportReport(){
+  function exportReport(differences=false){
     try{
-      const bytes=CWWriter.write(tables);
-      download(bytes,'CartonWeave-'+(result.stat.errors?'errors':'report')+(state.demo?'-demo':'')+'.xlsx',xlsxType);
-      toast(t('已生成核对快照。筛选条件只影响页面预览。','Snapshot created. Filters only affect the on-screen preview.'));
+      const audit=tables.find(sheet=>sheet.id==='audit');
+      if(differences&&(!audit||!result.stat.diffs||result.stat.errors))return;
+      const output=differences?[{...audit,name:t('全部数量差异','All differences'),
+        rows:audit.rows.filter((row,i)=>i===0||row[audit.delta]!==0)}]:tables;
+      const bytes=CWWriter.write(output);
+      download(bytes,'CartonWeave-'+(differences?'differences':result.stat.errors?'errors':'report')+(state.demo?'-demo':'')+'.xlsx',xlsxType);
+      toast(differences?t('已导出全部 '+result.stat.diffs+' 处差异，含原表行号。完整报告另存。','Exported all '+result.stat.diffs+' differences with source rows. Download the full report separately.'):
+        t('已导出完整报告。网页筛选不会删减导出内容。','Exported the full report, including rows hidden by filters.'));
     }catch{
       error(t('导出失败。请检查单元格内容或拆分货件，每表不超过 5 万条、整份不超过 100 万格。','Check cell contents or split the data. Limit each output sheet to 50,000 rows and the workbook to one million cells.'));
     }
@@ -2515,7 +2566,7 @@ const CWSamples={"zh":"UEsDBBQAAAAIAHWZl13kilUh9AAAALYBAAAPAAAAeGwvd29ya2Jvb2sue
     }
     switch(act){
       case 'top': if(screen==='results')inputs(true);else top();break;
-      case 'help':modal(t('使用说明','How to use'),cwHelp(zh),btn('sample-file',t('下载 Excel 模板','Sample XLSX'),'download','flat green')+optsFooter());break;
+      case 'help':modal(t('使用说明','How to use'),cwHelp(zh),btn('sample-file',t('下载 Excel 样表','Sample XLSX'),'download','flat green')+optsFooter());break;
       case 'privacy':privacy();break;
       case 'close':close();break;
       case 'language':{
@@ -2562,6 +2613,7 @@ const CWSamples={"zh":"UEsDBBQAAAAIAHWZl13kilUh9AAAALYBAAAPAAAAeGwvd29ya2Jvb2sue
       }
       case 'print':printReport();break;
       case 'export':exportReport();break;
+      case 'export-diffs':exportReport(true);break;
       default:if(hosted)await CWService.action(act,{zh,lang,t,modal,close,toast,error,el,field});
     }
   }

@@ -26,16 +26,17 @@ header{height:79px;border-bottom:1px solid var(--edge)}
 .brand svg{width:30px;height:32px;display:block}
 nav{gap:22px;font-size:13px;color:var(--sub)}
 #lang{font-weight:600;font-size:13px;padding:6px 15px;background:transparent;color:var(--ink)}
-.shelf{padding:34px 0;gap:24px}
+.shelf{padding:22px 0;gap:24px}
 .shelf .lead{flex:1 1 auto}
-.smallcaps{font-size:12px;letter-spacing:.13em;font-weight:750;color:var(--accent);text-transform:uppercase}
-h1{font-size:clamp(42px,5.2vw,64px);letter-spacing:-.055em;line-height:1.08;margin:9px 0 12px}
+h1{font-size:clamp(38px,4.6vw,52px);letter-spacing:-.045em;line-height:1.1;margin:0 0 10px}
 html[lang^="zh"] h1{letter-spacing:-.03em}
 .lead p{font-size:17px;line-height:1.57;color:var(--sub);max-width:610px}
-.art{width:305px;max-width:32%;flex-shrink:0;height:auto;max-height:185px}
-.bar{background:#ececf0;border:1px solid #dcdde5;border-radius:11px;padding:5px;gap:6px;align-items:stretch}
-.bar button{flex:1;min-width:0;background:transparent;border-color:transparent;font-weight:600;padding:10px 7px}
-.bar button[aria-pressed=true]{color:var(--accent);background:#fff;box-shadow:0 1px 4px #0c1e481a;border-color:#d9deed}
+.art{width:236px;max-width:30%;flex-shrink:0;height:auto;max-height:145px}
+.bar{justify-content:flex-start;gap:7px;flex-wrap:wrap}
+.bar #examples{color:var(--sub);font-size:14px;margin:0 3px 0 14px}
+.bar button:not(.primary){font-weight:500;padding:10px 12px;background:none;border-color:transparent}
+.bar button:not(.primary):hover{border-color:#c3c8d2}
+.bar button:not(.primary)[aria-pressed=true]{color:var(--accent);background:#e5eafe;font-weight:650}
 .score{background:#1b2b4d;color:white;padding:21px 6px;border-radius:13px;margin-top:20px;gap:0}
 .stat{flex:1;min-width:0;padding:0 26px}
 .stat+.stat{border-left:1px solid #445578}
@@ -69,7 +70,9 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:po
 .record .values div{display:flex;align-items:baseline;min-height:24px}
 .record .got{color:var(--warm)}
 .record .expected{color:var(--ok)}
-.record .source{font-size:14px;color:var(--sub);padding-top:2px}
+.record .source{font-size:14px;color:var(--sub)}
+.locate{border:0;border-radius:4px;padding:4px 6px;font-size:14px;min-width:33px;background:#f0f3fc;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.locate:hover{background:#dfe8ff}
 .mlabel{display:none}
 #clearState{color:var(--ok);padding:28px 24px;background:#f7fcfa}
 .pager{display:flex;align-items:center;gap:10px;justify-content:flex-end;padding:13px 21px;font-size:13px;border-top:1px solid var(--edge)}
@@ -78,20 +81,24 @@ details{margin-top:20px;border:1px solid var(--edge);background:#fff;border-radi
 summary{font-weight:650;color:var(--accent)}
 details[open] summary{margin-bottom:10px}
 .instructions{font-size:14px;color:var(--sub);margin:9px 0}
-code{tab-size:12;font:14px/1.6 Consolas,monospace;display:block;background:#f5f6fa;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);margin:10px 0}
+code{tab-size:10;font:14px/1.6 Consolas,monospace;display:block;background:#f5f6fa;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);margin:10px 0;user-select:all}
 .pair{align-items:start;gap:18px;margin-top:13px}
 .pair label{width:50%;min-width:0;font-weight:650;font-size:14px}
 textarea{width:100%;resize:vertical;white-space:pre;tab-size:3;line-height:1.6;font:13px/1.6 Consolas,monospace;display:block;height:160px;margin:5px 0 0;border:1px solid #acb4c3;border-radius:8px;padding:10px}
-#problem{margin:12px 0 2px;color:#953413;font-weight:600;font-size:14px}
+#problem{display:block;margin:8px 0 2px;color:#953413;font-weight:600;font-size:14px}
 #edit .cluster{margin-top:14px}
 #dirty{color:#785323;font-size:13px}
 .foot{margin:18px 0 0}
 .foot p{font-size:13px;line-height:1.6}
-.foot strong{color:var(--ink)}
+.service{margin-top:20px;border-top:1px solid var(--edge);padding-top:18px}
+.service h2{font-size:17px}
+.service p{font-size:14px;margin:5px 0}
+.service a{font-size:14px;color:var(--accent);text-underline-offset:3px}
 footer{border-top:1px solid var(--edge);padding-top:16px;margin-top:20px;font-size:12px}
 @media(max-width:920px){main{padding:0 24px 32px}.stat{padding:0 16px}.table{padding:13px 17px}.record .source{font-size:13px}.art{width:240px}.shelf{gap:10px}.lead p{font-size:16px}.actions .cluster{flex-shrink:1;min-width:max-content;display:flex;flex-direction:column}.actions .cluster button{width:100%}}
 @media(max-width:700px){
- main{padding:0 15px 18px}header{height:62px}.brand{font-size:18px}.brand svg{width:24px}.shelf{padding:23px 0 21px;position:relative}.art{position:absolute;width:114px;right:0;top:12px}.smallcaps{font-size:10px;letter-spacing:.07em}h1{font-size:clamp(27px,6.2vw,39px);max-width:70%;margin:6px 0 16px}.lead p{font-size:15px}.bar{display:grid;grid-template-columns:1fr 1fr;gap:4px}.bar button{font-size:13px;padding:9px 5px}
+ main{padding:0 15px 18px}header{height:62px}.brand{font-size:18px}.brand svg{width:24px}.shelf{padding:23px 0 16px;position:relative}.art{position:absolute;width:104px;right:0;top:8px}h1{font-size:clamp(27px,6.2vw,39px);max-width:70%;margin:6px 0 16px}.lead p{font-size:15px}
+ .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.bar .primary{grid-column:1/-1}.bar button:not(.primary){font-size:13px;padding:8px 1px}.bar #examples{display:none}.locate{min-height:32px;min-width:38px}
  .stat{padding:0 12px}.stat small{font-size:12px;line-height:1.33}.stat strong{font-size:26px;margin-top:3px}.score{margin-top:13px;padding:17px 2px;display:grid;grid-template-columns:1fr 1fr;gap:13px 0}.stat:nth-child(3){border-left:none}
  .box{margin-top:12px}.panel{padding:16px}.panel p{font-size:13px}.actions{display:block}h2{font-size:19px}.actions .cluster{margin-top:13px;display:flex;min-width:0;flex-direction:row}.actions .cluster button{width:auto;padding:8px 12px;font-size:13px}.toolbar{padding:10px 14px;gap:9px;flex-wrap:wrap}
  .toolbar small,#scope{font-size:12px}.head{display:none}.record{padding:14px 15px;grid-template-columns:1fr 1fr;gap:9px 11px}.key{display:flex;align-items:baseline;gap:7px;grid-column:1}.key small{display:inline}.record .cell.fields{grid-column:2;text-align:right}.record .cell.fields div{display:inline;margin:0 0 0 4px}
@@ -99,9 +106,9 @@ footer{border-top:1px solid var(--edge);padding-top:16px;margin-top:20px;font-si
  .record .cell.values{font-size:13px}.record .values div{display:block;min-height:18px}.record .cell.values div+div{margin-top:2px}
  .pair{display:block}.pair label{display:block;width:100%}.pair label+label{margin-top:13px}details{padding:15px}.pager{justify-content:space-between;padding:13px}.pager button{font-size:12px}
  .instructions p{font-size:13px}footer{display:block}footer span{display:block;margin-top:4px}}
-@media(max-width:445px){nav span{display:none}.art{width:95px;top:19px}h1{font-size:clamp(25px,7.4vw,32px);max-width:72%;margin-bottom:20px}.shelf{padding-top:18px}.brand{gap:7px}.lead p{font-size:14px}}
+@media(max-width:445px){nav span{display:none}.art{width:92px;top:8px}h1{font-size:clamp(25px,7.4vw,32px);max-width:72%;margin-bottom:20px}.shelf{padding-top:18px}.brand{gap:7px}.lead p{font-size:14px}}
 @media(max-width:345px){.art{display:none}h1{max-width:none;margin-bottom:10px}.actions .cluster button{padding:8px}.badge{font-size:12px}}
-@media print{body{background:white}main{padding:0}.bar,header nav,.art,.toolbar,.actions .cluster,.pager,details,footer{display:none}#rangeNote{display:block}.shelf{padding:15px 0}h1{font-size:26pt}.table{break-inside:avoid}.score{background:white;color:var(--ink);border:1px solid var(--ink)}.stat strong,.stat small{color:var(--ink)}}
+@media print{body{background:white}main{padding:0}.bar,header nav,.art,.toolbar,.actions .cluster,.pager,details,.service,footer{display:none}.locate{background:white;color:inherit;text-decoration:none}#rangeNote{display:block}.shelf{padding:15px 0}h1{font-size:26pt}.table{break-inside:avoid}.score{background:white;color:var(--ink);border:1px solid var(--ink)}.stat strong,.stat small{color:var(--ink)}}
 </style></head><body>
 <noscript>This local comparison needs JavaScript. 请启用 JavaScript 后再核对。</noscript>
 <main>
@@ -111,7 +118,6 @@ footer{border-top:1px solid var(--edge);padding-top:16px;margin-top:20px;font-si
 </header>
 <section class="shelf">
 <div class="lead">
-<div class="smallcaps" id="category"></div>
 <h1 id="title"></h1><p id="intro"></p>
 </div>
 <svg class="art" viewBox="0 0 328 196" aria-hidden="true">
@@ -156,14 +162,14 @@ footer{border-top:1px solid var(--edge);padding-top:16px;margin-top:20px;font-si
 </svg>
 </section>
 <div class="bar" role="group" id="cases">
-<button data-case="swap"></button><button data-case="shift"></button><button data-case="ok"></button><button data-case="manual" aria-controls="edit"></button>
+<button data-case="manual" class="primary" aria-controls="edit"></button>
+<span id="examples"></span><button data-case="swap"></button><button data-case="shift"></button><button data-case="ok"></button>
 </div>
 <details id="edit">
 <summary id="summary"></summary>
-<div class="instructions"><p id="instructions"></p><code>edition	id	front	back	revision	copies</code><p id="limits"></p></div>
-<div class="pair"><label><span id="aLabel"></span><textarea id="a" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="instructions limits"></textarea></label>
-<label><span id="bLabel"></span><textarea id="b" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="instructions limits"></textarea></label></div>
-<div id="problem" role="alert" hidden></div>
+<div class="instructions"><p id="instructions"></p><code id="headers"></code><p id="limits"></p></div>
+<div class="pair"><label><span id="aLabel"></span><textarea id="a" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="instructions limits" aria-errormessage="problem"></textarea><span id="problem" role="alert" hidden></span></label>
+<label><span id="bLabel"></span><textarea id="b" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="instructions limits" aria-errormessage="problem"></textarea></label></div>
 <div class="cluster"><button id="compare" class="primary"></button><button id="clear"></button><button id="undo" hidden></button><span id="dirty"></span></div>
 </details>
 <div id="report">
@@ -185,12 +191,15 @@ footer{border-top:1px solid var(--edge);padding-top:16px;margin-top:20px;font-si
 </div>
 <div id="rangeNote" style="font-size:12px;color:var(--sub)"></div>
 <div class="foot"><p id="caveat"></p></div>
-<footer><span id="credit"></span><span>CartonWeave &nbsp;·&nbsp; 1.0</span></footer>
+<section class="service"><h2 id="offer"></h2><p id="scopeNote"></p><a id="enquire" href="mailto:cartonweave@gmail.com"></a></section>
+<footer><span id="credit"></span><span>CartonWeave &nbsp;·&nbsp; 1.1</span></footer>
 </main>
 <script>
 'use strict';
 const cols=['edition','id','front','back','revision','copies'];
 const dataHeader=cols.join('\t');
+const cnCols=['语言','卡号','正面文件名','背面文件名','版号','张数'];
+const cnHeader=cnCols.join('\t');
 function sample(type='swap'){
   const base=[];
   for(const lang of ['EN','FR']){
@@ -219,7 +228,7 @@ function parseList(src,which){
   const lines=src.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
   while(lines.length&&lines[lines.length-1]==='')lines.pop();
   if(!lines.length)stop('empty');
-  let header=lines[0].toLowerCase()===dataHeader;
+  const header=lines[0].toLowerCase()===dataHeader||lines[0]===cnHeader;
   if(header)lines.shift();
   if(!lines.length)stop('empty');
   if(lines.length>2000)stop('size');
@@ -228,8 +237,10 @@ function parseList(src,which){
   for(const [index,line] of lines.entries()){
     const n=index+(header?2:1),parts=line.split('\t');
     if(parts.length!==6)stop('columns',n);
-    if(parts.some(v=>v===''||v.trim()!==v||v.length>120||/[\x00-\x1F\x7F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/u.test(v)))stop('format',n);
-    if(parts.some(v=>/^[=+@\-\uFF1D\uFF0B\uFF20\uFF0D"]/.test(v)))stop('formula',n);
+    const bad=parts.findIndex(v=>v===''||v.trim()!==v||v.length>120||/[\x00-\x1F\x7F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/u.test(v));
+    if(bad>=0)stop('format',n,bad);
+    const formula=parts.findIndex(v=>/^[=+@\-\uFF1D\uFF0B\uFF20\uFF0D"]/.test(v));
+    if(formula>=0)stop('formula',n,formula);
     if(!/^[1-9]\d{0,3}$/.test(parts[5]))stop('number',n);
     const key=JSON.stringify(parts.slice(0,2));
     if(rows.has(key))stop('duplicate',n,rows.get(key).line);
@@ -275,49 +286,65 @@ function node(tag,cls,text,role){
 function strings(){
  document.documentElement.lang=zh?'zh-CN':'en-GB';
  const labels={
- privacy:['Runs on this device','仅在本机运行'],lang:['中文','English'],category:['Tabletop production','桌游印前核对'],
- title:['Card list check','卡牌清单核对'],
- intro:['Compare approved cards with the list prepared for print. Catch swapped backs, stale files and missing cards before the press run.','对照定稿清单和待印清单，找出配错的卡背、沿用的旧文件和漏排的卡牌。'],
- summary:['View or edit the two lists','查看或编辑两张清单'],
- instructions:['Paste six columns from a spreadsheet, separated by tabs. The header below is optional. Use a separate row for each edition and card ID pair. Put repeated copies in the last column.','从表格复制下列六列，列间用制表符分隔。英文表头可省略。每个语言版本与卡号组合只占一行，印几张写在最后一列。'],
- limits:['Up to 2,000 rows and 1.5 million characters per list. Exact, case-sensitive text, 1–120 characters per cell. Copies must be 1–9999. Keep leading zeros. Use file references only. Paste labels only, with no personal data. No uploads or storage.','每份最多 2,000 行、150 万字符。每格 1 至 120 个字符，区分大小写，保留前导零，张数填 1 至 9999 的整数。只粘贴文件标识，不要填个人信息。无需上传，刷新后不保留数据。'],
- aLabel:['Approved list (reference)','定稿清单'],bLabel:['Print list','待印清单'],compare:['Compare lists','核对清单'],clear:['Clear inputs','清空输入'],undo:['Undo clear','撤销清空'],
- sa:['Approved copies','定稿张数'],sb:['Print copies','待印张数'],sc:['Matching entries','逐项相符的卡号'],sd:['Entries to review','待查的卡号'],
- download:['Save issues (.tsv)','保存差异表 (.tsv)'],scopeText:['Include matches','显示相符项'],where:['Line numbers count the header if present.','有表头时，表头计入行号。'],
- prev:['Previous','上一页'],next:['Next','下一页'],clearState:['No listed differences. Check the artwork and a physical proof separately.','两份记录相符。还需单独核对图稿和实物样张。'],
- caveat:['This checks text in the lists only. Each edition and ID pair counts as one entry. A matching filename cannot show what is inside the file. Verify artwork, orientation, bleed, page order and physical proofs separately. Refreshing the page discards your input.','这里只核对清单文字。同一卡号的不同语言版本分开计算。文件名相同不代表内容相同。图稿、朝向、出血、页序和实物样张需要另行核对。刷新页面会清空输入。'],
- credit:['Fictional examples and original diagrams. Created using AI.','演示数据均为虚构。示意图和工具由 AI 辅助制作。']
+ privacy:['Nothing uploaded','清单不上传'],lang:['中文','English'],examples:['Examples','看示例'],
+ title:['Card list check','卡牌印前核对'],
+ intro:['Paste the approved list and the printer’s list. Check the fronts, backs, revisions and copy counts before printing. Both lists stay in your browser.','粘贴定稿清单和待印清单，逐张核对正反面文件名、版号和印量。清单只在本机核对。'],
+ instructions:['Copy these six columns from your spreadsheet, in order. You can leave out the header. Use one row per edition and card ID. Enter the total copies on that row.','从 Excel 或 WPS 按下面的顺序复制六列，可以不复制表头。同一语言下，每个卡号写一行，最后一列填总张数。'],
+ headers:[dataHeader,cnHeader],
+ limits:['Keep leading zeros and letter case. Use 1–120 characters per cell and 1–9,999 copies. Each list can have up to 2,000 rows and 1.5 million characters. Leave out personal details. Reloading clears your edits.','卡号保留开头的 0，字母区分大小写。每格 1–120 个字符，张数填 1–9999 的整数。每份最多 2,000 行、150 万字符。请去掉个人信息，刷新页面会清空输入。'],
+ aLabel:['Approved list','定稿清单'],bLabel:['Print list','待印清单'],compare:['Compare lists','核对两份清单'],clear:['Clear both','清空两份清单'],undo:['Undo clear','撤销清空'],
+ sa:['Approved copies','定稿张数'],sb:['Print copies','待印张数'],sc:['Matching entries','相符条数'],sd:['Entries to check','待查条数'],
+ download:['Download differences (.tsv)','下载差异表 (.tsv)'],scopeText:['Show matches too','同时显示相符项'],where:['Select a line number to jump to it. The header counts as line 1.','点行号可回到原文。有表头时，表头算第 1 行。'],
+ prev:['Previous','上一页'],next:['Next','下一页'],clearState:['You can still check individual cards by selecting “Show matches too”.','勾选“同时显示相符项”可逐张查看。'],
+ caveat:['This checks the text in both lists. It can’t see inside the files. Check the artwork, orientation, bleed and page order on a proof before printing.','这里只比对清单文字，无法查看文件内容。开印前，请对照样张再查一遍图稿、朝向、出血和页序。'],
+ offer:['Does your printer use a different spreadsheet?','印厂的列名、顺序和你手里的不一样？'],
+ scopeNote:['If you keep rearranging columns for each print run, ask about a reusable conversion sheet. For a quote, email just the two sets of column names in the order they appear. Leave out artwork and order details.','如果每次送印都得手动调列，可以定做一张下次还能用的转换表。询价时，按原顺序写出两份表的列名即可。请勿附图稿或订单。'],
+ enquire:['Ask for a quote · cartonweave@gmail.com','邮件询价 · cartonweave@gmail.com'],
+ credit:['Fictional card lists. Built with AI assistance.','示例清单为虚构数据。工具由 AI 辅助制作。']
  };
  for(const [id,v] of Object.entries(labels))put(id,tr(...v));
+ $('enquire').href='mailto:cartonweave@gmail.com?subject='+encodeURIComponent(tr('Quote for a card list conversion sheet','卡牌清单转换表询价'));
  $('lang').lang=zh?'en':'zh-CN';
  document.title=$('title').textContent+' · CartonWeave';
  $('cases').setAttribute('aria-label',tr('Examples and input','示例与输入'));
- const cases={swap:['Swapped backs','卡背互换'],shift:['Missing card','漏排卡牌'],ok:['Corrected list','修正示例'],manual:['Use your lists','用自己的清单']};
+ const cases={swap:['Swapped backs','卡背配错'],shift:['Missing card','漏了一个卡号'],ok:['After fixes','改好后'],manual:['Paste my lists','粘贴我的清单']};
  document.querySelectorAll('[data-case]').forEach(b=>b.textContent=tr(...cases[b.dataset.case]));
  render();
 }
 function errorMsg(e){
- const errors={empty:['Paste at least one row.','至少需要一行数据。'],size:['The list exceeds the size limit.','清单超出上限。'],columns:['Expected six tab-separated columns.','应有六列，用制表符分隔。'],format:['Check blank cells, leading or trailing spaces, hidden controls and length.','检查空单元格、首尾空格、隐藏字符和长度。'],formula:['Use plain text without leading formula symbols or quotes.','请用纯文本，开头不要使用公式符号或双引号。'],number:['Copies must be an integer from 1 to 9999 with no leading zero.','数量须为 1 至 9999 的整数，不要在数量前加零。'],duplicate:['This edition and card ID already appear on line '+e.extra+'. Check the copies column.','相同语言版本和卡号已在第 '+e.extra+' 行出现。请核实印量列。']};
- return $(e.which?'bLabel':'aLabel').textContent+(e.line?tr(', line '+e.line,'第 '+e.line+' 行'):'')+' · '+tr(...errors[e.reason]);
+ const errors={empty:['Paste at least one row of card data.','请至少粘贴一行卡牌数据。'],size:['Split this list into batches of up to 2,000 rows and 1.5 million characters.','请分批核对，每份最多 2,000 行、150 万字符。'],columns:['Copy all six columns together. Separate cells with tabs.','请一次复制六列，列之间用制表符分隔。'],format:['Use 1–120 characters. Remove hidden characters and spaces at either end.','请填 1–120 个字符，去掉首尾空格和隐藏字符。'],formula:['Remove the leading formula sign or double quote.','请去掉开头的公式符号或双引号。'],number:['Enter copies as a whole number from 1 to 9,999 without a leading zero.','张数请填 1 至 9999 的整数，开头不要加 0。'],duplicate:['This edition and card ID also appear on line '+e.extra+'. Use one row with the total copies.','第 '+e.extra+' 行已有同一语言和卡号。请核实张数，只留一行。']};
+ const field=['format','formula'].includes(e.reason)?tr(', '+cols[e.extra],'「'+cnCols[e.extra]+'」'):'';
+ return $(e.which?'bLabel':'aLabel').textContent+(e.line?tr(', line '+e.line,'第 '+e.line+' 行'):'')+field+' · '+tr(...errors[e.reason]);
 }
 function render(){
  document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===mode)));
+ const keepDraft=mode!=='manual'&&(own?.some(Boolean)||!!undo);
+ $('a').readOnly=$('b').readOnly=!!keepDraft;
+ $('clear').hidden=$('compare').hidden=!!keepDraft;
+ document.querySelector('[data-case="manual"]').textContent=keepDraft?tr('Back to my lists','回到我的清单'):tr('Paste my lists','粘贴我的清单');
+ put('summary',mode==='manual'?tr('Your two lists','我的两份清单'):tr('View the sample lists','查看两份示例清单'));
  $('undo').hidden=!undo||mode!=='manual';
- put('dirty',dirty&&!problem?tr('Compare to see the updated result.','点击核对清单后查看最新结果。'):'');
+ put('dirty',keepDraft?tr('This example is read-only. Select “Back to my lists” to continue editing.','示例只供查看。点“回到我的清单”可继续编辑。'):dirty&&!problem&&inputs().every(Boolean)?tr('Compare after editing.','改完后请重新核对。'):'');
  $('report').hidden=!results||dirty||!!problem;$('problem').hidden=!problem;
  for(const [n,id] of ['a','b'].entries())$(id).setAttribute('aria-invalid',String(problem?.which===n));
- if(problem)put('problem',errorMsg(problem));else put('problem','');
+ if(problem){
+   $(problem.which?'b':'a').after($('problem'));
+   put('problem',errorMsg(problem));
+ }else put('problem','');
  if($('report').hidden)return;
  const {left,right,issues,passed}=results;
  put('approved',left.qty.toLocaleString('en-US'));put('queued',right.qty.toLocaleString('en-US'));
  put('matched',String(passed.length));put('flagged',String(issues.length));
  $('flagBox').className='stat '+(issues.length?'hot':'ready');
- const headline=!issues.length?tr('Every listed field matches','各字段均相符'):left.qty===right.qty?tr('Same total, different cards','总数相同，明细有差异'):tr('The print quantity differs','待印张数与定稿不一致');
- put('resultTitle',headline);
- let message=mode==='swap'?tr('Two English cards traded backs. French S-02 points to an older English file. All three IDs have two copies each.','两张英文卡的背面互换了。法语版 S-02 指向旧版英文文件。三个卡号各印两张。'):
- mode==='shift'?tr('One English copy moved from L-01 to L-02. French L-02 is missing, and FR L-03 has no approved entry.','英文版 L-01 少一张、L-02 多一张。法语版缺少 L-02，另有未经核准的 L-03。'):
- mode==='ok'?tr('The same 24 copies now use the approved fronts, backs and revisions.','同样是 24 张，正面、背面和文件版本都与定稿相符。'):
- tr('Matched by edition and card ID, regardless of row order. A missing card and an extra card count separately.','按语言版本和卡号匹配，行的先后顺序不影响结果。缺失与新增的卡号分开计数。');
+ const delta=right.qty-left.qty;
+ const difference=Math.abs(delta).toLocaleString('en-US');
+ const headline=!issues.length?tr('The two lists match','两份清单相符'):!delta?tr('Same total, different cards','总张数相同，明细有出入'):
+ tr('Print list has '+difference+(delta>0?' more':' fewer')+(Math.abs(delta)===1?' copy':' copies'),'待印清单比定稿'+(delta>0?'多':'少')+' '+difference+' 张');
+ put('resultTitle',(mode==='manual'?'':tr('Example · ','示例 · '))+headline);
+ let message=mode==='swap'?tr('The backs for EN L-02 and EN D-01 are switched. FR S-02 uses an English front and an older revision.','英文版 L-02 和 D-01 的卡背对调了。法语版 S-02 用了英文正面，版号也旧了一版。'):
+ mode==='shift'?tr('EN L-01 is one copy short and EN L-02 has one extra. The French list has L-03 in place of L-02.','英文版 L-01 少一张，L-02 多一张。法语版少了 L-02，多了 L-03。'):
+ mode==='ok'?tr('All 24 copies now have the approved fronts, backs and revisions.','24 张牌的正反面文件名和版号都与定稿相符。'):
+ tr('Cards are paired by edition and ID, in any order. Missing and extra cards count separately.','按语言和卡号配对，行的顺序不影响结果。少一项和多一项分开计数。');
  put('subtitle',message);
  $('download').disabled=issues.length===0;
  const show=$('all').checked?results.rows:issues;
@@ -347,13 +374,34 @@ function render(){
    }else{
      fields.append(node('span','fine',tr('Match','相符')));add(r.ref,a);add(r.got,b);b.className='cell values';
    }
-   source.append(node('span','mlabel',labels[4]),node('span','',String(r.ref?.line??'—')+' / '+String(r.got?.line??'—')));
+   source.append(node('span','mlabel',labels[4]));
+   for(const [which,item] of [r.ref,r.got].entries()){
+     if(which)source.append(' / ');
+     if(!item){source.append('—');continue}
+     const link=node('button','locate',String(item.line));
+     link.setAttribute('aria-label',$(which?'bLabel':'aLabel').textContent+tr(', line '+item.line,'第 '+item.line+' 行'));
+     link.onclick=()=>locateLine(which,item.line);
+     source.append(link);
+   }
    row.append(...cells);list.append(row);
  }
  $('pager').hidden=show.length<=size;
  if(show.length>size)put('rangeNote',tr('Showing one page. Save the TSV for the full issue list.','当前仅展示一页。保存 TSV 可获取全部差异。'));
  $('prev').disabled=!page;$('next').disabled=first+size>=show.length;
  put('range',(first+1)+'–'+Math.min(first+size,show.length)+' / '+show.length);
+}
+function locateLine(which,line){
+ $('edit').open=true;
+ const field=$(which?'b':'a');
+ field.focus({preventScroll:true});
+ if(line){
+   const rows=field.value.split('\n');
+   const start=rows.slice(0,line-1).reduce((n,s)=>n+s.length+1,0);
+   field.setSelectionRange(start,start+rows[line-1].length);
+   field.scrollTop=(line-1)*parseFloat(getComputedStyle(field).lineHeight)-field.clientHeight/3;
+   field.scrollLeft=0;
+ }
+ field.scrollIntoView({block:'center'});
 }
 function evaluateLists(){
  dirty=false;page=0;problem=null;results=null;
@@ -373,7 +421,7 @@ for(const el of [$('a'),$('b')])el.addEventListener('input',()=>{
   mode='manual';undo=null;dirty=true;problem=null;results=null;own=inputs();render();
 });
 for(const btn of document.querySelectorAll('[data-case]'))btn.addEventListener('click',()=>changeMode(btn.dataset.case));
-$('compare').onclick=()=>{evaluateLists();if(!problem)$('stats').scrollIntoView({block:'nearest'});else $(problem.which?'b':'a').focus()};
+$('compare').onclick=()=>{evaluateLists();if(!problem)$('stats').scrollIntoView({block:'start'});else locateLine(problem.which,problem.line)};
 $('clear').onclick=()=>{if(inputs().some(Boolean))undo=inputs();replace(['','']);mode='manual';own=null;problem=null;dirty=true;results=null;render();$('a').focus()};
 $('undo').onclick=()=>{if(undo){replace(undo);own=undo;undo=null;dirty=true;problem=null;render()}};
 $('lang').onclick=()=>{zh=!zh;strings()};

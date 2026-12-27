@@ -6,9 +6,9 @@ import sys
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 DOCS = Path(__file__).resolve().parent / 'docs'
-VERSION = '1.0.2'
+VERSION = '1.0.3'
 GUIDE = {
-    'zh': """CartonWeave 1.0.2   |   混装箱核对
+    'zh': """CartonWeave 1.0.3   |   混装箱核对
 =================================
 
 先解压全部文件，再用新版 Chrome 或 Edge 打开 CartonWeave-zh.html。
@@ -17,9 +17,11 @@ GUIDE = {
 
 练习一   采购单与货号
 --------------------
-将 CartonWeave-sample-zh.xlsx 拖入核对工具，检查装箱和订单工作表、
-列名和对应关系。按每箱件数核对。也可直接打开内置的 192 件示例。
+将 CartonWeave-sample-zh.xlsx 拖入工具。确认装箱明细的列名，
+再选“使用同文件的订单表”。确认订单列名，按每箱件数核对。
 预期 8 箱、192 件、6 个混装箱、4 处差异。毛重按箱计一次是 62 千克。
+选“导出全部差异”得到一张含原表行号的清单，交给仓库复查。
+要保留核对摘要和装箱矩阵，请下载完整报告。网页筛选不影响这两种导出。
 修改装箱明细，保留订单原样。C004 两种尺码各 12 件，C005~C006
 每箱 TEE-S 为 11 件、TEE-M 为 13 件。另存一份再核对，应无差异。
 
@@ -41,7 +43,7 @@ GUIDE = {
 版本与反馈  https://github.com/anchunking-star/cartonweave
 使用虚构数字描述问题。不要公开真实表格、交易、客户或联系方式。
 """,
-    'en': """CartonWeave 1.0.2   |   Mixed-carton packing list checker
+    'en': """CartonWeave 1.0.3   |   Mixed-carton packing list checker
 =========================================================
 
 Extract all files. Open CartonWeave-en.html in a recent Chrome or Edge.
@@ -50,9 +52,12 @@ Follow your workplace's policy on local web files.
 
 1   Check orders and SKUs
 -------------------------
-Load CartonWeave-sample-en.xlsx. Review Packing, Order and the column
-assignments. Use units per carton. Or open the built-in 192-unit example.
+Load CartonWeave-sample-en.xlsx. Review Packing, then select "Use order
+tab from this workbook". Confirm both sets of columns. Use Per carton.
 Expect 8 cartons, 6 mixed, 192 units, 4 differences and 62 kg gross.
+Choose "Export all differences" for the four rows and source references.
+Get the full report to keep the totals and carton matrix as well.
+Filters on the page do not change either download.
 Edit Packing only. In C004 enter 12 for each size. For C005~C006 enter
 11 TEE-S and 13 TEE-M per carton. Save a new copy. Check it again.
 You should see zero differences.
@@ -95,7 +100,7 @@ def pack(lang, check=False):
         out = BytesIO()
         with ZipFile(out, 'w') as z:
             for name, data in files.items():
-                entry = ZipInfo(name, (2026, 12, 23, 0, 0, 0))
+                entry = ZipInfo(name, (2026, 12, 27, 0, 0, 0))
                 entry.create_system = 0
                 entry.external_attr = 32
                 z.writestr(entry, data, compress_type=ZIP_DEFLATED, compresslevel=9)

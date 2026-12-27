@@ -3,7 +3,7 @@ function cwShell(lang, hosted=false){
   const zh=lang==='zh', t=(a,b)=>zh?a:b;
   const {esc,mark,icon,btn,artwork,repo}=CWView;
   const art=artwork;
-  const template=btn('sample-file',t('下载模板','Sample XLSX'),'download','flat no-xs');
+  const template=btn('sample-file',t('Excel 样表','Sample XLSX'),'download','flat no-xs');
   const support=btn('help',t('使用说明','How to use'),'help','flat nav-help');
   const consult=hosted?btn('quote',t('定制询价','Custom templates'),'','small outline contact'):'';
   const buttonLang=btn('language',t('EN','中文'),'globe','flat language',`lang="${zh?'en':'zh'}"`);
@@ -16,8 +16,8 @@ function cwShell(lang, hosted=false){
       <h1 id="headline" tabindex="-1">${t('混装箱核对','Packing list checker')}</h1>
       <div id="inputs">
         <div class="lead">
-        <p>${t('按采购单和 SKU 核对装箱数量。同一箱有多款商品，重量和体积只算一次。','Match packed quantities to each PO and SKU. Count each carton’s weight and volume once.')}</p>
-        ${btn('demo',t('试用示例','Try example'),'play','flat green quick-demo','id="quick-demo"')}
+        <p>${t('对照订单，查出哪一单少装、多装或装错箱。只有装箱单也能算件数、重量和体积。','Compare packed units with each order or carton plan. A packing list alone gives you counts, weights and volume.')}</p>
+        ${btn('demo',t('看一份差异报告','See a sample report'),'play','flat green quick-demo','id="quick-demo"')}
         </div>
         <div class="entry-panel">
           <div class="pair">
@@ -32,30 +32,35 @@ function cwShell(lang, hosted=false){
           <div class="control-strip"><div class="qty"><span id="qtylabel">${t('连号箱数量','Range quantities')}</span>
           <div class="segment" role="group" aria-labelledby="qtylabel">${btn('each',t('每箱件数','Per carton'),'','seg','aria-pressed="true"')}${btn('total',t('整行均分','Split total'),'','seg','aria-pressed="false"')}</div>
           ${btn('rules',t('更多设置','Settings'),'settings','flat soft')}</div>
-          ${btn('run',t('开始核对','Check packing list'),'check','primary start')}</div>
+          ${btn('run',t('开始核对','Check packing list'),'check','primary start')}
+          <p id="qty-example" role="status" class="qty-example">${t('例如，C001~C003 填 12，每箱 12 件，共 36 件。','For C001~C003, 12 per carton means 36 units in all.')}</p></div>
           <div id="in-error" class="err" role="alert" hidden></div>
         </div>
         <div class="under"><button type="button" class="text-link" data-act="privacy">${icon('lock',15)}${t('文件只在本机处理','Files stay on your device')}</button><span class="under-dot">/</span>
-          ${btn('sample-file',t('下载 Excel 模板','Download sample workbook'),'download','flat green')}
+          ${btn('sample-file',t('下载 Excel 样表','Download sample workbook'),'download','flat green')}
           <span class="grow"></span>${btn('clear',t('清空','Clear all'),'trash','flat soft','hidden id="clear"')}
         </div>
         <aside class="sample" id="demo">
           ${art}
-          <div class="sample-text"><h2>${t('都是 192 件，怎么还会发错？','192 ordered. 192 packed. What’s off?')}</h2>
-          <p>${t('试试两张采购单、8 个箱子的示例，找出互相抵消的 4 处数量差异。','Try two purchase orders and eight cartons. Find four differences that cancel out in the totals.')}</p></div>
-          ${btn('demo',t('查看示例','Try the example'),'play','outline demo-btn')}
+          <div class="sample-text"><h2>${t('装了 192 件，两张单的尺码却串了','192 units packed, two orders mixed up')}</h2>
+          <p>${t('第一单少了两件 S 码，多了两件 M 码。第二单正好相反。打开样例，看看该复查装箱单的哪几行。','One order is short two small shirts and has two extra mediums. The other has the opposite problem. See which packing rows to check.')}</p></div>
+          ${btn('demo',t('看 4 处差异','See all 4 differences'),'play','outline demo-btn')}
         </aside>
-        <div class="secondary-example">${btn('demo-boxes',t('再试一例 · 两箱各 75 件，货号总数都对，怎么还会装错箱？','Another example · Both cartons have 75 items. Which items are in the wrong box?'),'play','flat green')}</div>
+        <div class="secondary-example">${btn('demo-boxes',t('看逐箱核对样例，两箱各 75 件，10 件放错了箱','Check a carton plan with 10 items in the wrong boxes'),'play','flat green')}</div>
       </div>
       <section id="results" aria-label="${t('核对报告','Reconciliation report')}" hidden></section>
-      <section id="service">${hosted?`<div class="service-bar"><div><strong>${t('需要套用客户指定的 Excel 格式？','Need to match a buyer’s Excel format?')}</strong><p>${t('可先用模拟数据评估表头映射、混箱矩阵或固定版式。无需上传原表。','Explore column mapping, carton matrices or a fixed layout with sample data. Keep the original workbook private.')}</p></div>${btn('quote',t('查看参考价','See estimates'),'chat','outline')}</div>`:''}</section>
+      <section id="service">
+        <div class="service-bar"><div><strong>${t('每次交货都要按客户的格式重排 Excel？','Does your buyer need a different Excel layout?')}</strong>
+        <p>${t('只需核对或导出差异，用上面的免费工具就够了。客户指定了列名、箱号顺序或分组时，可以用两箱虚构数据试排。','Use the free report for quantity checks. If your buyer requires a specific column order or grouping, try the layout with two sample cartons first.')}</p>
+        </div>${hosted?btn('quote',t('查看参考价','See estimates'),'chat','outline'):`<a class="btn outline" href="https://cartonweave.anchunking.chatgpt.site/${lang}?src=offline&amp;job=cartons#quote" target="_blank" rel="noopener noreferrer">${t('联网查看定制参考价','See layout prices online')}</a>`}</div>
+      </section>
       <details class="guide" id="guide">
         <summary>${t('表格怎么填？','What columns do I need?')}${icon('down')}</summary>
         <div class="guide-text">${cwHelp(zh)}</div>
       </details>
     </main>
-    <footer class="frame"><div class="foot-name">CartonWeave <span>v1.0.2</span></div><div class="footlinks">
-      ${hosted?`<a href="/CartonWeave-${lang}.html?v=1.0.2" download data-act="offline">${icon('download',15)}${t('离线版','Offline copy')}</a>`:''}
+    <footer class="frame"><div class="foot-name">CartonWeave <span>v1.0.3</span></div><div class="footlinks">
+      ${hosted?`<a href="/CartonWeave-${lang}.html?v=1.0.3" download data-act="offline">${icon('download',15)}${t('离线版','Offline copy')}</a>`:''}
       ${hosted?btn('lookup',t('查询询价','Check request'),'','flat'):''}
       ${btn('privacy',t('隐私说明','Privacy'),'','flat')}
       <a href="${repo}" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -66,7 +71,7 @@ function cwShell(lang, hosted=false){
 }
 function cwEmpty(kind,zh) {
   const t=(a,b)=>zh?a:b,pack=kind==='pack';
-  const hint=pack?t('箱号、SKU、数量','Carton ID, SKU, quantity'):t('SKU、应发数量，可加采购单号或箱号','SKU, ordered quantity, optional PO or carton');
+  const hint=pack?t('至少要有箱号、货号和实装件数','Include carton ID, SKU and units packed'):t('填货号和应发件数。加箱号可逐箱核对','Include SKU and units ordered. Add carton IDs to check each box.');
   return `<button type="button" class="drop" data-act="file-${kind}" data-drop="${kind}" aria-label="${pack?t('选择装箱明细','Select a packing list'):t('选择订单','Select an order')}">
     <span class="dropicon">${CWView.icon(pack?'upload':'sheet',25)}</span>
     <span class="drop-title"><b>${t('选择文件','Choose a file')}</b>${t(' 或拖入此处',' or drop it here')}</span>

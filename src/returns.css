@@ -1,4 +1,5 @@
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 :root{font:16px/1.6 'Segoe UI',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;color:#102f32;background:#f6f9f7;font-variant-numeric:tabular-nums;--ink:#102f32;--quiet:#486460;--line:#d7e4df;--green:#006c58;--mint:#ddf5eb;--teal:#103f3d}
 body,figure,p,h1,h2{margin:0}
 header,footer{background:white}
@@ -68,6 +69,12 @@ tbody td:last-child.warn{color:#aa3e13}
 tfoot{font-weight:670;color:var(--teal);background:#eef7f4}
 .result{background:#edf9f2;color:#105a40;padding:11px 14px;border-radius:8px;font-size:.91rem;line-height:1.45}
 .result.warn{background:#fff3e4;color:#893910}
+.fee-fields{display:grid;gap:12px;min-width:0}
+.fee-fields label,.fee-buttons{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fee-fields input{font:inherit;font-weight:600;width:45%;min-width:0;max-width:175px;padding:8px 10px;border:1px solid #abc9c0;border-radius:6px;text-align:right;color:var(--ink)}
+.fee-fields input[aria-invalid="true"]{border-color:#b74c16}
+.fee-buttons button{font-size:.9rem;font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+.fee-fields .result{overflow-wrap:anywhere}
 .steps{max-width:840px;margin:50px 0;color:#334f4c}
 .steps h2,.offer h2{color:var(--ink);font-size:1.42rem}
 ol{padding-left:1.45em}
@@ -110,7 +117,7 @@ footer small{max-width:775px}
  .block,.offer{padding:22px 17px;border-radius:13px}
  .intro h2{display:block;font-size:1.23rem}
  .intro p,.intro p.hint{margin-top:10px}
- .calc{margin-top:20px}
+ .calc,.fee-fields{margin-top:20px}
  .steps{margin:30px 0}
  .offer,footer>div{display:block}
  .offer a{margin-top:16px;white-space:normal}
@@ -140,7 +147,7 @@ footer small{max-width:775px}
  .intro h2{font-size:1.04rem}
 }
 @media print{
- header,.actions,.modes,.offer,footer{display:none}
+ header,.actions,.modes,.offer,footer,.fee-buttons{display:none}
  .lead,.block{padding:9px;border:none;break-inside:avoid}
  .lead{display:block}
  figure{display:none}

@@ -22,3 +22,15 @@ assert.equal(compare(base,base.replace('r9','R9')).issues.length,1);
 assert.equal(compare(base,base.replace('EN','FR')).issues.length,2);
 assert.equal(compare(base,base.replace('4','3')).issues.length,1);
 });
+test("Recognise six Chinese column headings and retain source line numbers",()=>{
+ const header='语言\t卡号\t正面文件名\t背面文件名\t版号\t张数';
+ const row='法语\t003\t正面.pdf\t背面.pdf\tr3\t6';
+ const out=compare(header+'\r\n'+row,row.replace('r3','r4'));
+ assert.equal(out.issues.length,1);
+ assert.equal(out.issues[0].ref.line,2);
+ assert.equal(out.issues[0].got.line,1);
+ for(const [value,field,reason] of [['正面.pdf',2,'format'],['背面.pdf',3,'formula']]){
+   assert.throws(()=>parseList(header+'\n'+row.replace(value,field===2?'':'=bad'),1),
+     err=>err.reason===reason&&err.which===1&&err.line===2&&err.extra===field);
+ }
+});

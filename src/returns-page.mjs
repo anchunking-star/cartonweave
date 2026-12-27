@@ -1,4 +1,4 @@
-// The workbook and the page are fictional exercises. No inputs, shipments or credentials.
+// The workbook is a fictional exercise. A separate local calculator uses numeric inputs only.
 import {writeFileSync,readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {Script} from 'node:vm';
@@ -17,8 +17,8 @@ export function returnsPage(lang,parts={}){
   const zh=lang==='zh',t=(c,e)=>zh?c:e,other=zh?'en':'zh';
   const opts={...defaults,...parts};
   const {origin,page,home,base,aside,foot,addon,self}=opts;
-  const title=t('FBA 移除订单怎么核对海外仓实收与换标费？附 Excel 练习','FBA removal reconciliation | Warehouse receipts and relabeling fees');
-  const desc=t('申请移除 120 件，实收 108 件。用退仓实例核对已发、实收和换标作业，找到合计数隐藏的四处差异。附 Excel 和 WPS 样表。','Compare removal shipments with warehouse receipts and relabeling counts. Find four discrepancies hidden by matching totals. Free Excel and WPS exercise.');
+  const title=t('海外仓退仓核对与换标费计算器 | FBA 移除订单 Excel 样表','Warehouse relabeling fee calculator and FBA removal checks');
+  const desc=t('输入作业单件数、账单件数和换标单价，算出待核对的差额。附 FBA 移除订单和海外仓收货对账示例，可下载 Excel。','Compare billed and recorded label counts at your unit rate. Download a free worked example matching FBA removal shipments to warehouse receipts.');
   const workbook='CartonWeave-removals-'+lang+'.xlsx';
   // Standalone practice pages carry their own workbook, even with JavaScript disabled.
   const download=self?base+workbook:'data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,'+
@@ -52,10 +52,10 @@ export function returnsPage(lang,parts={}){
 <main>
 <section class="lead">
  <div>
-  <p class="tag">${t('海外仓退仓练习','Warehouse returns')} <i></i> ${t('虚构数据','Fictional example')}</p>
-  <h1>${t('申请移除 120 件，<br>只收到 108 件。<br>少了 12 件吗？','120 units requested.<br>108 received.<br>Are 12 missing?')}</h1>
-  <p>${t('8 件已取消，4 件仍在处理。发运和收货都是 108 件。但两张移除单的货号明细对不上，换标费还得另查。','Eight units were canceled and four are pending. Shipped and received totals both read 108. Four item lines still disagree, and the label bill needs a separate check.')}</p>
-  <div class="actions"><a id="workbook" class="primary" download="${workbook}" href="${download}">${icon('down')}${t('下载 Excel 练习','Get the Excel exercise')}</a><a class="jump" href="#intake">${t('网页试算','Try it here')}</a></div>
+  <p class="tag">${t('FBA 移除订单','FBA removal orders')} <i></i> ${t('虚构样例','Sample records')}</p>
+  <h1>${t('海外仓退仓对账<br>实收件数和换标费','Warehouse returns<br>and relabeling fees')}</h1>
+  <p>${t('这批货申请退 120 件，取消 8 件，还有 4 件在处理。仓库收了发出的 108 件，只给 84 件换了标，账单却按 108 件收费。','Of 120 units requested, eight were canceled and four are pending. The warehouse received all 108 shipped units. It logged 84 label changes but billed for 108.')}</p>
+  <div class="actions"><a class="primary" id="fee-link" href="#calculator" hidden>${t('算我的换标费差额','Check my label bill')}</a><a id="workbook" class="jump" download="${workbook}" href="${download}">${icon('down')}${t('下载 Excel 样例','Get the Excel example')}</a></div>
   <small>${localHint||t('无需注册。中英文样表已在 Excel 16 和 WPS 12 桌面版复测。','No sign-in. Samples tested in desktop Excel 16 and WPS 12.')}</small>
  </div>
  <figure>
@@ -70,8 +70,8 @@ export function returnsPage(lang,parts={}){
 </section>
 <section id="intake" class="block">
  <div class="intro">
- <h2>${t('总数对，货号也对吗？','Right total, right items?')}</h2>
- <p>${t('这两张单来自同一家店铺，收货仓和库存状态相同。只按移除单或货品汇总，件数都对。把移除单号和货品编码（FNSKU）一起看，才能发现错位。','One shop, receiving warehouse and stock condition. Totals by order or item alone agree. Pair each removal ID with the FNSKU to see the four gaps.')}</p>
+ <h2>${t('先按移除单分开查货号','Check each item on each order')}</h2>
+ <p>${t('看 RM-101，FX01 少了两件，FX02 多了两件。RM-102 刚好相反。对照仓库回执复点时，每张移除单上的货品编码（FNSKU）都要单独查。','On RM-101, FX01 is two short and FX02 is two over. RM-102 has the reverse. Compare each FNSKU against the warehouse receipt for that removal order.')}</p>
  <p class="hint">${t('对照表格的「收货作业」页。六次复点件数依次为 20、16、28、30、6、8。','See Intake in the workbook. Six verified counts are 20, 16, 28, 30, 6 and 8 units.')}</p>
  </div>
  <div class="calc">
@@ -83,8 +83,8 @@ export function returnsPage(lang,parts={}){
 </section>
 <section class="block" id="services">
  <div class="intro">
- <h2>${t('收了 108 件，就换 108 张标？','Did all 108 units need labels?')}</h2>
- <p>${t('作业单记了 84 件，原账单写了 108 件。样例每件 0.35 美元，要核实的是 24 件对应的作业凭据。','The work log shows 84 labels. The original bill shows 108. At a fictional $0.35 each, check the records for the other 24 units.')}</p>
+ <h2>${t('再查账单上的 24 件换标费','Check the 24 extra labels on the bill')}</h2>
+ <p>${t('按每件 0.35 美元算，24 件相差 8.40 美元。先请仓库提供这 24 件的作业记录，再确认账单要不要改。','At $0.35 each, the difference comes to $8.40. Ask the warehouse for the work slips covering those 24 units before requesting a correction.')}</p>
  <p class="hint">${t('试试「两项相抵」。即使账单和记录总金额相等，清点和上架也可能分别出现差异。','Try “Offsetting”. Counting and putaway can disagree even when both totals are identical.')}</p>
  </div>
  <div class="calc">
@@ -94,8 +94,25 @@ export function returnsPage(lang,parts={}){
  <p class="result" id="bill-result" role="status">${t('计费比记录多 24 件，差额 8.40 美元。先核对凭据。','24 more labels billed than recorded. Check the $8.40 gap.')}</p>
  </div>
 </section>
+<section class="block" id="calculator" hidden aria-labelledby="fee-title">
+ <div class="intro">
+ <h2 id="fee-title">${t('算自己的换标费差额','Check your own label bill')}</h2>
+ <p>${t('用同一时段的作业单和账单。件数只填换过标的，按同一个美元单价计算。分档收费或有最低消费时，请按合约另算。','Use the work log and bill for the same dates. Count only relabeled units at one flat USD rate. Check minimums and tiered rates separately.')}</p>
+ <p class="hint">${t('数字只在本页计算，不会上传，也不会改动上面的样例和 Excel。','The figures stay in this tab. They do not change the example or the Excel file.')}</p>
+ </div>
+ <div class="fee-fields">
+ <label>${t('作业单换标件数','Units relabeled')}<input id="fee-log" inputmode="numeric" type="text" autocomplete="off" placeholder="84"></label>
+ <label>${t('账单计费件数','Units billed')}<input id="fee-billed" inputmode="numeric" type="text" autocomplete="off" placeholder="108"></label>
+ <label>${t('每件单价（美元）','Rate per unit (USD)')}<input id="fee-rate" inputmode="decimal" type="text" autocomplete="off" placeholder="0.35"></label>
+ <div class="fee-buttons"><button type="button" id="fee-clear">${t('清空数字','Clear values')}</button><button type="button" id="fee-reset">${t('填入样例','Use example')}</button></div>
+ <p class="result" id="fee-result" role="status"></p>
+ </div>
+</section>
 <noscript>${t('可在上方下载练习表，直接查看公式。网页切换示例需要 JavaScript。','Download the workbook to see the formulas. The scenario buttons need JavaScript.')}</noscript>
-${aside}
+${aside||`<section class="offer"><div><h2>${t('每个月都要对同一套回单和账单？','Reconciling the same files every month?')}</h2>
+ <p>${t('如果仓库的列名和顺序固定，可以把发运、实收和计费三张表放在一个工作簿里。每月换掉明细，就能核对每个货号和作业项目。','For a consistent warehouse format, a reusable workbook can compare dispatch, receipts and charges by item and service whenever you replace the monthly records.')}</p>
+ <small>${t('多表定制参考价 ¥990 起。先用虚构明细确认规则。','Custom workbooks start at an estimated US$179. Check the rules with sample rows first.')}</small></div>
+ <a class="primary" href="https://cartonweave.anchunking.chatgpt.site/${lang}?src=returns&amp;case=returns&amp;job=multi#quote" target="_blank" rel="noopener noreferrer">${t('联网查看定制范围','See options online')}</a></section>`}
 <section class="steps">
  <h2>${t('怎样用表格复核','Check the workbook yourself')}</h2>
  <ol>

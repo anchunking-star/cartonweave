@@ -1,14 +1,12 @@
-# CartonWeave
+# CartonWeave packing list checker
 
-[Download the offline kit](https://github.com/anchunking-star/cartonweave/releases/latest/download/CartonWeave-offline-en.zip) · [Alternate download](https://anchunking-star.github.io/cartonweave/CartonWeave-offline-en.zip) · [Practice guide](https://anchunking-star.github.io/cartonweave/#en)
+Compare packed units with a purchase order or a carton plan. Find shortages, extras and items in the wrong box. **Checks and Excel exports are free. Files stay on your computer.**
 
-Extract the ZIP and open `CartonWeave-en.html` in Chrome or Edge. It includes both practice workbooks. In a GitHub source archive the files are inside `docs/`.
+[Check my files](https://cartonweave.anchunking.chatgpt.site/en?src=github) · [See a sample report](https://cartonweave.anchunking.chatgpt.site/en?src=github#demo) · [Download offline kit](https://anchunking-star.github.io/cartonweave/CartonWeave-offline-en.zip) · [Sample workbook](https://anchunking-star.github.io/cartonweave/CartonWeave-sample-en.xlsx) · [中文介绍](README.zh-CN.md)
 
-**Update older copies to 1.0.2 or later.** This version checks recognized per-carton and line-total quantities against each other. It includes earlier fixes for separate measurement units, loading the same sheet twice and discrepancies between the carton count and IDs.
+For warehouse follow-up, choose **Export all differences**. The spreadsheet lists only mismatches, with source row numbers from both sheets. For carton totals and the box matrix, choose **Full report (Excel)**. Search and display filters do not change either file.
 
-**Catch a wrong shipment even when every SKU total matches.** Compare a packing list with a purchase order or a carton plan in your browser. Files stay on your computer.
-
-[Try the 192-unit example](https://cartonweave.anchunking.chatgpt.site/en?src=github#demo) · [Open the checker](https://cartonweave.anchunking.chatgpt.site/en?src=github) · [Download the offline edition](https://github.com/anchunking-star/cartonweave/releases/latest) · [中文介绍](README.zh-CN.md)
+The ZIP contains two practice workbooks and a guide. Extract it and open `CartonWeave-en.html` in Chrome or Edge. See [downloads and instructions](https://anchunking-star.github.io/cartonweave/#en) or [GitHub Releases](https://github.com/anchunking-star/cartonweave/releases/latest). Update older copies to 1.0.3 to include cross-checks between per-carton and line-total quantities.
 
 **No carton numbers on the receiving report?** [Compare dispatch and receipt quantities in Excel](https://cartonweave.anchunking.chatgpt.site/en/receiving?src=github) using just order ID, SKU and units. In the example, 24 units shipped and 24 arrived. One order is two short and the other has two extra. Try the example or download the blank workbook for up to 100 rows per sheet.
 
@@ -28,7 +26,7 @@ Two orders contain 192 T-shirts and accessories. The warehouse packed 192. Even 
 
 The 8 cartons include 6 mixed cartons. Counting the gross weight on every line gives 112 kg, while counting it once per box gives **62 kg**. The volume is 0.4176 m³.
 
-[Try a second example](https://anchunking-star.github.io/cartonweave/CartonWeave-en.html#boxes) in which 10 units are in the wrong carton even though the unit count for every carton and SKU is correct. Version 1.0.2 also cross-checks recognized per-carton and line-total quantity columns.
+[Check two cartons](https://anchunking-star.github.io/cartonweave/CartonWeave-en.html#boxes) with 75 units each. Even though totals by carton and SKU match, 10 items are in the wrong box.
 
 [Download the buyer matrix exercise](docs/CartonWeave-buyer-matrix-en.xlsx). It puts C02 before C01 to match the fictional buyer’s column order. Change the five blue quantities on Packing to 50, 25, 0, 25 and 50. The formula summary should reach zero differences. The workbook covers this fixed example only. Remove zero-unit rows before importing the corrected data into the checker.
 
@@ -53,13 +51,13 @@ The 8 cartons include 6 mixed cartons. Counting the gross weight on every line g
 
 ## Warehouse returns and relabeling
 
-[Try the exercise](https://anchunking-star.github.io/cartonweave/warehouse-returns-en.html) · [Get the separate workbook](docs/CartonWeave-removals-en.xlsx)
+[Calculate a label bill difference](https://anchunking-star.github.io/cartonweave/warehouse-returns-en.html#calculator) · [Check warehouse receipts](https://anchunking-star.github.io/cartonweave/warehouse-returns-en.html) · [Get the separate workbook](docs/CartonWeave-removals-en.xlsx)
 
-The exercise page includes its own copy of the workbook. Select “Save offline page” in the [guide](https://anchunking-star.github.io/cartonweave/#returns-en) to keep both in one HTML file.
+The calculator subtracts logged units from billed units and multiplies by your flat USD rate for the same period. Numbers stay in the browser. Select “Save offline page” in the [guide](https://anchunking-star.github.io/cartonweave/#returns-en) to keep the calculator and workbook together.
 
 Two removal orders total 120 units. Only 108 shipped, and the warehouse received 108. Check cancellations and pending quantities first, then group by removal and FNSKU. On Intake, enter the six verified counts from row 15 into D4:D9. On Service bill, change cell D6 to the confirmed 84 labels. Both gap counts on Review should fall to zero. Keep original records and verify terms and dates in real work.
 
-This is a fixed exercise with fictional records. It has no seller account connection or direct import of seller reports.
+The workbook covers only the four fictional pairs in the example. It has no seller account connection or direct import of seller reports.
 
 ## Print production example
 
@@ -73,7 +71,7 @@ We tested the sample in WPS Spreadsheets 12.1.0.30321 on Windows. After saving t
 
 Download one HTML file from [Releases](https://github.com/anchunking-star/cartonweave/releases/latest). Open it in a recent Chrome or Edge browser. Examples and spreadsheet support are included. No installation, account, network access or CDN is required. After download, you can disconnect before opening it. The browser does not persist your shipment in local storage.
 
-The [hosted version](https://cartonweave.anchunking.chatgpt.site/en?src=github) also offers optional estimates for adapting an Excel layout. The free checker has no paid unlocks. Only preset selections go into a request. No original workbook or contact details are requested.
+If a buyer needs the same column names and sequence every week, try the layout with fictional rows first. [See layout options and estimates](https://cartonweave.anchunking.chatgpt.site/en?src=github&job=columns#quote). The form takes preset selections only. Keep original workbooks and contact details private.
 
 For feedback, [open an issue](https://github.com/anchunking-star/cartonweave/issues/new/choose) using a small fictional example. Issues are public. Do not post real shipments, customer names, credentials or private request codes.
 
@@ -83,11 +81,11 @@ The source here builds the standalone edition. Node 20+ can rebuild both languag
 
 ```sh
 node --test tests/matching.test.cjs tests/writer.test.cjs
-node --test tests/reader.test.cjs
+node --test tests/reader.test.cjs tests/workspace.test.cjs
 node --test tests/card-list.test.mjs
 node src/returns-page.mjs
 ```
 
-Reader tests require Playwright available to Node and a local Chrome browser. Set `CW_BROWSER=msedge` for Edge. Set `CWWRITER_STRESS=1` to include the one-million-cell export test.
+The reader and workspace tests use Playwright and a local Chrome browser. Set `CW_BROWSER=msedge` for Edge. Set `CWWRITER_STRESS=1` to include the one-million-cell export test.
 
-The application, documentation and tests were developed with OpenAI Codex. The example is synthetic. Test results do not measure customer adoption.
+The application, documentation and tests were developed with OpenAI Codex. All examples use fictional data.

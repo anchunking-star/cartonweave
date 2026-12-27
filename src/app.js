@@ -95,6 +95,11 @@
     }
     const rules=document.querySelector('#inputs [data-act="rules"]');
     rules.classList.toggle('active-set',Boolean(state.opts.literal||state.opts.ignorePO||state.opts.orderMode==='total'));
+    el('qty-example').textContent=state.opts.literal?
+      t('已按原样读取箱号。C001~C003 算一箱。','Literal carton IDs are on. C001~C003 counts as one box.'):
+      state.opts.qtyMode==='total'?
+      t('例如，C001~C003 填 12，三箱共 12 件，每箱 4 件。','For C001~C003, a total of 12 means 4 units in each carton.'):
+      t('例如，C001~C003 填 12，每箱 12 件，共 36 件。','For C001~C003, 12 per carton means 36 units in all.');
     if(scroll)top();
   }
   function pasted(kind,raw='',start=false) {
@@ -122,7 +127,7 @@
     const count=field(t('表头行号','Header row'),`<input type="number" id="head" min="1" max="${rows.length||1}" value="${head+1}">`);
     selection={kind,data};
     modal(t('核对列名','Review columns')+' / '+name(kind),
-      `<p>${esc(data.title)}. ${t('只读取下方选定的列。采购单列用于防止不同订单的差异相互抵消。','Only mapped columns are used. Map PO to catch differences between orders.')}</p>
+      `<p><b>${esc(data.title)}</b></p><p>${t('核对下方预览。多张采购单一起查时，两份表都要选采购单号。','Check the preview below. For multiple orders, select the PO column on both sheets.')}</p>
       <div class="form-grid">${tabs}${count}</div>
       ${textTable(rows.slice(head,head+4),4)}
       ${needs.length||!cols.length?`<div class="notice">${t('请选择正确的表头，并指定星号标出的列。','Select the header row and map the required fields.')}</div>`:''}
@@ -161,7 +166,9 @@
       if(ix>=0)assigned.add(ix);
       map[f]=ix;
     }
-    if(missing(kind,{map}).length||data.head>=data.rows.length-1)return error(t('请映射所有必填列，并确认有数据行。','Map all required columns and include rows beneath the header.'));
+    const required=missing(kind,{map}).map(key=>CWImport.label(key,lang)).join(t('、',', '));
+    if(required)return error(t('还缺'+required+'。请在带星号的下拉框里选对应的列。','Select the columns for '+required+' in the required fields above.'));
+    if(data.head>=data.rows.length-1)return error(t('表头下面没有数据。请改选表头行，或检查工作表。','There are no rows below this header. Check the header row and worksheet.'));
     if(data.book && state[kind==='pack'?'order':'pack']?.book===data.book && state[kind==='pack'?'order':'pack']?.index===data.index)
       return error(t('同一工作簿的两份明细请使用不同工作表。','Choose different worksheets for packing and order data.'));
     setData(kind,{...data,map});
@@ -221,7 +228,7 @@
     btn('close',t('取消','Cancel'),'','outline')+btn('save-rules',t('应用设置','Apply settings'),'check','primary'));
   }
   function runCheck(scroll=true) {
-    if(!state.pack)return error(t('请先选择装箱明细，或用下面的示例体验。','Select a packing list or try the example below.'));
+    if(!state.pack)return error(t('请先选择或粘贴装箱明细，至少要有箱号、货号和实装件数。','Choose a file or paste a packing list with carton ID, SKU and units packed.'));
     for(const k of ['pack','order'])if(state[k]&&missing(k,state[k]).length)return mapping(k);
     result=CWCore.run({pack:state.pack,order:state.order,lang,...state.opts});
     for(const [kind,src] of [['pack',state.pack],['order',state.order]]) {
@@ -237,7 +244,7 @@
     const status=s.errors?'error':s.diffs?'diff':s.warnings?'review':result.expected?'good':'summary';
     const title={
       error:t('请先修正源表','Fix the input before comparing'),
-      diff:t('有 '+s.diffs+' 项数量差异',s.diffs+(s.diffs>1?' discrepancies':' discrepancy')),
+      diff:t('有 '+s.diffs+' 处数量差异',s.diffs+(s.diffs>1?' discrepancies':' discrepancy')),
       review:t('有待确认项','Review the input checks'),
       good:t('核对数量相符','Quantities match'),
       summary:t('已汇总装箱明细','Packing summary ready')
@@ -245,21 +252,22 @@
     const key=[...result.byPO?[t('采购单','PO')]:[],...result.byBox?[t('箱号','Carton')]:[],'SKU'].join(' + ');
     const context=s.errors?t('数据不完整，暂不显示合计。修改后请重新核对。','Totals withheld until the input is corrected.'):
       !result.expected?t('未导入订单或计划表，仅检查了装箱明细。','Packing list only. No order was provided.'):
-      (state.demo==='boxes'&&s.diffs&&result.byBox?t('两箱各 75 件，每款共 50 件。将 2 号箱的 5 件 CAP-01 与 1 号箱的 5 件 BAG-02 对调，即可符合计划。','Both boxes have 75 units. Swap 5 CAP-01 in C02 for 5 BAG-02 in C01 to match the plan. '):
-      s.diffs&&s.units===s.ordered?t('总件数相同，多装与少装互相抵消。','Equal totals hide overages and shortages. '):'')+
+      (state.demo==='boxes'&&s.diffs&&result.byBox?t('两箱各 75 件。把 C02 的 5 件 CAP-01 和 C01 的 5 件 BAG-02 对调，两箱就都对了。','Both boxes have 75 units. Swap 5 CAP-01 in C02 for 5 BAG-02 in C01 to match the plan. '):
+      s.diffs&&s.units===s.ordered?t('总数相同，多装和少装刚好抵消。请按下表行号复查。','The extra units offset the shortages. Check the source rows below. '):'')+
       t('按 '+key+' 比对。差额为实装减应发。','Checked by '+key+'. Variance is packed minus ordered.');
     const stat=(label,n,k='')=>`<div class="bigstat ${k}"><div>${label}</div><strong>${nf(n)}</strong></div>`;
     const metric=(label,n,unit='')=>`<span class="met">${label}<b>${nf(n)}${n==null?'':' '+unit}</b></span>`;
     const block=`<div class="result-warning ${status}">${icon(['error','diff','review'].includes(status)?'warning':'circle',24)}
         <div><h2>${title}</h2><p>${esc(context)}</p></div></div>`;
-    const banner=state.demo?`<div class="demo-tag">${t('示例数据','Example data')}${btn('new',t('换成我的数据','Use my data'),'','flat green')}</div>`:'';
+    const banner=state.demo?`<div class="demo-tag">${t('虚构样例','Sample data')}${btn('new',t('查我的装箱单','Check my shipment'),'','flat green')}</div>`:'';
     el('inputs').hidden=true;el('results').hidden=false;
     el('headline').textContent=t('核对报告','Packing report');
     el('results').innerHTML=`<div class="results-head"><div class="group filetitles">${banner}
-       <span>${esc(state.pack.title)}${state.order?' / '+esc(state.order.title):''}</span></div>
+       ${state.demo?'':`<span>${esc(state.pack.title)}${state.order?' / '+esc(state.order.title):''}</span>`}</div>
        <div class="tools">${btn('back',t('修改数据','Edit inputs'),'edit','outline')}
         ${!s.errors?btn('print',t('打印','Print'),'print','outline'):''}
-        ${btn('export',s.errors?t('导出错误清单','Export errors'):t('导出 Excel','Export Excel'),'download','primary')}</div></div>
+        ${btn('export',s.errors?t('导出错误清单','Export errors'):t('完整报告 Excel','Full report (Excel)'),'download',s.diffs&&!s.errors?'outline':'primary')}
+        ${s.diffs&&!s.errors?btn('export-diffs',t('导出全部差异','Export all differences'),'download','primary'):''}</div></div>
       <section class="report-card">${block}
       ${s.errors?'':`<div class="statgrid">${result.expected?
           stat(t('订单应发','Ordered units'),s.ordered)+stat(t('实际装箱','Packed units'),s.units)+stat(t('少装件数','Short units'),s.short,s.short?'short':'')+stat(t('多装件数','Over units'),s.over,s.over?'over':''):
@@ -272,7 +280,7 @@
         <div class="tbl-wrap" id="table" tabindex="0"></div><div class="pages" id="pages"></div>
       </div><div class="under">
         ${btn(state.demo?'new':'restart',t('开始新核对','Start over'),'reset','flat soft')}
-        <span class="grow"></span>${state.demo?btn('balanced',t('看修正后的示例','See corrected example'),'circle','flat green'):''}
+        <span class="grow"></span>${state.demo&&s.diffs?btn('balanced',t('看改好后的报告','See corrected example'),'circle','flat green'):''}
         ${!s.errors && !tables.find(v=>v.id==='matrix')?`<span class="meta">${t('矩阵超过上限，请使用装箱展开。','Matrix too large. Use Packing lines.')}</span>`:''}
       </div>`;
     if(hosted && !s.errors)el('results').insertAdjacentHTML('beforeend',`<div id="feedback">${t('这份报告有帮助吗？','Was this report useful?')}${btn('useful',t('有帮助','Useful'),'','outline small')}${btn('unclear',t('还看不懂','Unclear'),'','outline small')}</div>`);
@@ -300,7 +308,7 @@
       const klass=delta&&value?(value<0?'short':'over'):'';
       const status=active.id==='audit'&&!i;
       const tag=status?(row[active.delta]<0?'short':row[active.delta]>0?'over':'matched'):'';
-      return `<td class="${typeof value==='number'?'num ':''}${klass}${active.id==='issues'&&i===5?' long':''}">${status?`<span class="pill ${tag}">${esc(value)}</span>`:(delta&&value>0?'+':'')+(value==null||value===''?'—':nf(value))}</td>`;
+      return `<td ${active.id==='audit'?`data-label="${esc(active.rows[0][i])}"`:''} class="${typeof value==='number'?'num ':''}${klass}${active.id==='issues'&&i===5?' long':''}">${status?`<span class="pill ${tag}">${esc(value)}</span>`:(delta&&value>0?'+':'')+(value==null||value===''?'—':nf(value))}</td>`;
     };
     return `<table><thead><tr>${active.rows[0].map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((v,i)=>cell(v,i,row)).join('')}</tr>`).join('')}</tbody></table>`;
   }
@@ -309,16 +317,22 @@
     const count=data.length,total=Math.max(1,Math.ceil(count/40));
     page=Math.max(0,Math.min(page,total-1));
     const start=page*40, end=Math.min(start+40,count);
+    el('table').classList.toggle('audit-preview',active.id==='audit');
     el('table').innerHTML=count?renderTable(active,data.slice(start,end)):
       `<p class="no-data">${t('没有符合条件的记录','No rows match your filters')}</p>`;
     const nav=total>1?`<div class="tools">${btn('prev',t('上一页','Previous'),'','outline small',page?'':'disabled')}${btn('next',t('下一页','Next'),'','outline small',page+1===total?'disabled':'')}</div>`:'';
     el('pages').innerHTML=`<span>${count?nf(start+1)+'–'+nf(end)+' / ':''}${nf(count)} ${t('行','rows')}${tab==='matrix'?t('，按明细首次出现的箱号排序',' in carton appearance order'):''}</span>${nav}`;
   }
-  function exportReport(){
+  function exportReport(differences=false){
     try{
-      const bytes=CWWriter.write(tables);
-      download(bytes,'CartonWeave-'+(result.stat.errors?'errors':'report')+(state.demo?'-demo':'')+'.xlsx',xlsxType);
-      toast(t('已生成核对快照。筛选条件只影响页面预览。','Snapshot created. Filters only affect the on-screen preview.'));
+      const audit=tables.find(sheet=>sheet.id==='audit');
+      if(differences&&(!audit||!result.stat.diffs||result.stat.errors))return;
+      const output=differences?[{...audit,name:t('全部数量差异','All differences'),
+        rows:audit.rows.filter((row,i)=>i===0||row[audit.delta]!==0)}]:tables;
+      const bytes=CWWriter.write(output);
+      download(bytes,'CartonWeave-'+(differences?'differences':result.stat.errors?'errors':'report')+(state.demo?'-demo':'')+'.xlsx',xlsxType);
+      toast(differences?t('已导出全部 '+result.stat.diffs+' 处差异，含原表行号。完整报告另存。','Exported all '+result.stat.diffs+' differences with source rows. Download the full report separately.'):
+        t('已导出完整报告。网页筛选不会删减导出内容。','Exported the full report, including rows hidden by filters.'));
     }catch{
       error(t('导出失败。请检查单元格内容或拆分货件，每表不超过 5 万条、整份不超过 100 万格。','Check cell contents or split the data. Limit each output sheet to 50,000 rows and the workbook to one million cells.'));
     }
@@ -384,7 +398,7 @@
     }
     switch(act){
       case 'top': if(screen==='results')inputs(true);else top();break;
-      case 'help':modal(t('使用说明','How to use'),cwHelp(zh),btn('sample-file',t('下载 Excel 模板','Sample XLSX'),'download','flat green')+optsFooter());break;
+      case 'help':modal(t('使用说明','How to use'),cwHelp(zh),btn('sample-file',t('下载 Excel 样表','Sample XLSX'),'download','flat green')+optsFooter());break;
       case 'privacy':privacy();break;
       case 'close':close();break;
       case 'language':{
@@ -431,6 +445,7 @@
       }
       case 'print':printReport();break;
       case 'export':exportReport();break;
+      case 'export-diffs':exportReport(true);break;
       default:if(hosted)await CWService.action(act,{zh,lang,t,modal,close,toast,error,el,field});
     }
   }
